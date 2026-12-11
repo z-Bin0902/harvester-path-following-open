@@ -1,0 +1,5 @@
+family,scene,seed,arm,samples,maxDeterministicDifference
+E1,s969937_r0001,43193,dynamic,527,0
+GJ,G_steady,26120280,dynamic,548,0
+large,R1_L_gap,26120731,dynamic,113,0
+E4,r102181_shock,46337,dynamic,1843,0

@@ -1,0 +1,11121 @@
+{
+ "sample_s": 0.2,
+ "forecast_steps": 28,
+ "value_steps": 12,
+ "discount": 0.985,
+ "warm_steps": 20,
+ "full_steps": 60,
+ "sigma_half": 0.0002,
+ "ema_rate": 0.25,
+ "advantage_slope": 5,
+ "surprise_weight": 3,
+ "residual_floor": 0.025,
+ "surprise_ratio": 3,
+ "gain_slew": 0.15,
+ "preview_steps": 10,
+ "kappa_low": 0.012,
+ "kappa_high": 0.08,
+ "shock": {
+  "step_time_s": 40,
+  "unload_time_s": 95,
+  "mass_before_kg": 200,
+  "mass_after_kg": 2100,
+  "paired_counterfactual_window_s": 6
+ },
+ "definitions": {
+  "cold_instability": "Absolute physical header error >2 m or heading error >90 degrees for 1 s, or invalid plant, at t<=6 s. Also report peak and RMS.",
+  "return_band": "After a complete turn the final contiguous suffix in the 6 s window must stay within 0.05 m for at least 1 s. Missing exits count as failures.",
+  "timing": "Measured online method elapsed time per full step. Record startup, p95, max, deadline misses, load and CPU contention. Plant/external evaluation excluded.",
+  "phase": "Full turn and middle constant arc are separate intervals. Curves with a single circular segment are identified separately from Omega turns.",
+  "independent": "probe/model/critic retain the archived ValueTrack cold probe; one uses the new passive-only stack. Each arm sees the same per-route input and starts from scratch.",
+  "nominal": "The controller assumes its fixed empty-chassis nominal snapshot independently of the hidden vehicle. Target speed 2.0 m/s."
+ },
+ "jobs": [
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0001",
+   "case": {
+    "id": "s969937_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.638239,
+     "length": 42.852991,
+     "rowSpacing": 3.018519,
+     "transitionLength": 3.125601
+    },
+    "tire": 1.044632,
+    "wn": 2.619107,
+    "zeta": 0.837533,
+    "loads": [
+     770,
+     1373,
+     1899,
+     1481
+    ],
+    "side_values": [
+     0,
+     0,
+     248,
+     -45,
+     -226,
+     -67,
+     0,
+     0
+    ],
+    "force_n": 2469,
+    "slow_phase": 4.042997,
+    "fast_phase": 3.909439,
+    "ey_m": 0.097177,
+    "heading_deg": 6.55199,
+    "seed": 225095450,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0002",
+   "case": {
+    "id": "s969937_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.283104,
+     "length": 43.689647,
+     "rowSpacing": 3.171301,
+     "transitionLength": 3.015002
+    },
+    "tire": 1.004501,
+    "wn": 2.570292,
+    "zeta": 0.545837,
+    "loads": [
+     325,
+     587,
+     660,
+     600
+    ],
+    "side_values": [
+     0,
+     0,
+     48,
+     19,
+     -85,
+     39,
+     0,
+     0
+    ],
+    "force_n": 2244,
+    "slow_phase": 5.519135,
+    "fast_phase": 5.256411,
+    "ey_m": 0.385757,
+    "heading_deg": 2.047741,
+    "seed": 71283692,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0003",
+   "case": {
+    "id": "s969937_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.485663,
+     "length": 47.99541,
+     "rowSpacing": 3.254215,
+     "transitionLength": 3.071485
+    },
+    "tire": 1.177003,
+    "wn": 1.976088,
+    "zeta": 0.544279,
+    "loads": [
+     387,
+     1638,
+     1684,
+     1866
+    ],
+    "side_values": [
+     0,
+     0,
+     -494,
+     -745,
+     193,
+     -205,
+     0,
+     0
+    ],
+    "force_n": 1060,
+    "slow_phase": 4.695607,
+    "fast_phase": 0.546682,
+    "ey_m": -0.001702,
+    "heading_deg": -4.108791,
+    "seed": 441938102,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 43193,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 50753,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s969937_r0004",
+   "case": {
+    "id": "s969937_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.262635,
+     "length": 49.365175,
+     "rowSpacing": 3.319302,
+     "transitionLength": 2.742222
+    },
+    "tire": 1.094271,
+    "wn": 2.093901,
+    "zeta": 0.704238,
+    "loads": [
+     451,
+     726,
+     1655,
+     1372
+    ],
+    "side_values": [
+     0,
+     0,
+     738,
+     -644,
+     -199,
+     688,
+     0,
+     0
+    ],
+    "force_n": 1326,
+    "slow_phase": 0.985298,
+    "fast_phase": 5.97859,
+    "ey_m": -0.114135,
+    "heading_deg": -2.367899,
+    "seed": 33072829,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 69371,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0001",
+   "case": {
+    "id": "s1159217_r0001",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.506155,
+     "length": 35.96009,
+     "rowSpacing": 3.107018,
+     "transitionLength": 2.797451
+    },
+    "tire": 1.173583,
+    "wn": 1.626748,
+    "zeta": 0.748722,
+    "loads": [
+     119,
+     130,
+     2090,
+     1533
+    ],
+    "side_values": [
+     0,
+     0,
+     -479,
+     739,
+     496,
+     -135,
+     0,
+     0
+    ],
+    "force_n": 1542,
+    "slow_phase": 3.23951,
+    "fast_phase": 4.642042,
+    "ey_m": 0.295486,
+    "heading_deg": 3.555761,
+    "seed": 353469711,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0002",
+   "case": {
+    "id": "s1159217_r0002",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.688269,
+     "length": 40.814747,
+     "rowSpacing": 3.154618,
+     "transitionLength": 2.739607
+    },
+    "tire": 1.070711,
+    "wn": 2.416164,
+    "zeta": 0.823632,
+    "loads": [
+     910,
+     1071,
+     1951,
+     136
+    ],
+    "side_values": [
+     0,
+     0,
+     375,
+     443,
+     -143,
+     314,
+     0,
+     0
+    ],
+    "force_n": 1946,
+    "slow_phase": 6.005558,
+    "fast_phase": 0.341244,
+    "ey_m": -0.445184,
+    "heading_deg": 2.455752,
+    "seed": 226658731,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0003",
+   "case": {
+    "id": "s1159217_r0003",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.347615,
+     "length": 38.76642,
+     "rowSpacing": 3.362646,
+     "transitionLength": 2.957743
+    },
+    "tire": 1.109107,
+    "wn": 1.904873,
+    "zeta": 0.673018,
+    "loads": [
+     897,
+     1947,
+     2056,
+     1030
+    ],
+    "side_values": [
+     0,
+     0,
+     -201,
+     -146,
+     214,
+     -267,
+     0,
+     0
+    ],
+    "force_n": 2109,
+    "slow_phase": 4.387803,
+    "fast_phase": 2.568256,
+    "ey_m": 0.138477,
+    "heading_deg": -3.19506,
+    "seed": 202850524,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 45019,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 57269,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "probe"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "one"
+  },
+  {
+   "family": "E1",
+   "scene": "s1159217_r0004",
+   "case": {
+    "id": "s1159217_r0004",
+    "turns": 2,
+    "geometry": {
+     "radius": 5.774834,
+     "length": 53.256336,
+     "rowSpacing": 3.074113,
+     "transitionLength": 2.982349
+    },
+    "tire": 1.033807,
+    "wn": 1.75342,
+    "zeta": 0.648905,
+    "loads": [
+     117,
+     623,
+     814,
+     1091
+    ],
+    "side_values": [
+     0,
+     0,
+     -67,
+     -40,
+     50,
+     -13,
+     0,
+     0
+    ],
+    "force_n": 2038,
+    "slow_phase": 0.089435,
+    "fast_phase": 2.675866,
+    "ey_m": -0.190279,
+    "heading_deg": 5.173356,
+    "seed": 233810868,
+    "path": "compound_omega",
+    "load_fraction": [
+     0,
+     0.3,
+     0.68,
+     1
+    ],
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "offset_deg": 0
+   },
+   "seed": 70709,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_steady",
+   "case": {
+    "id": "G_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "G_wave",
+   "case": {
+    "id": "G_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.31743,
+     "length": 46.83,
+     "rowSpacing": 3.043,
+     "transitionLength": 2.857
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120280,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 0.913,
+    "fast_phase": 2.621,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120280,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_steady",
+   "case": {
+    "id": "H_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "H_wave",
+   "case": {
+    "id": "H_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.47861,
+     "length": 53.27,
+     "rowSpacing": 3.207,
+     "transitionLength": 2.963
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120281,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 2.813,
+    "fast_phase": 0.539,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120281,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_steady",
+   "case": {
+    "id": "I_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "I_wave",
+   "case": {
+    "id": "I_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.61827,
+     "length": 44.39,
+     "rowSpacing": 3.119,
+     "transitionLength": 2.911
+    },
+    "s0": 2.0,
+    "ey_m": -0.3,
+    "heading_deg": 5.0,
+    "seed": 26120282,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 4.397,
+    "fast_phase": 5.017,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120282,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_steady",
+   "case": {
+    "id": "J_steady",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 0,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "dynamic"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "fixed"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "zero"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "one"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "half"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "three"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "schedule"
+  },
+  {
+   "family": "GJ",
+   "scene": "J_wave",
+   "case": {
+    "id": "J_wave",
+    "path": "compound_omega",
+    "speed_mps": 2.0,
+    "geometry": {
+     "radius": 5.73913,
+     "length": 50.61,
+     "rowSpacing": 3.301,
+     "transitionLength": 3.033
+    },
+    "s0": 2.0,
+    "ey_m": 0.3,
+    "heading_deg": -5.0,
+    "seed": 26120283,
+    "sensor": "SENS-IDEAL-SYNC",
+    "tire": 1.1,
+    "nom_tire": 1.1,
+    "wn": 2.217,
+    "zeta": 0.565,
+    "payload": 0.0,
+    "load_kind": "constant",
+    "side_n": 0.0,
+    "onset_s": 1.0,
+    "force_n": 3000,
+    "slow_phase": 1.547,
+    "fast_phase": 3.613,
+    "controller_level": 0,
+    "loads": [
+     0,
+     0
+    ],
+    "load_fraction": [
+     0,
+     1
+    ],
+    "side_fraction": [
+     0,
+     1
+    ],
+    "side_values": [
+     0,
+     0
+    ],
+    "offset_deg": 0
+   },
+   "seed": 26120283,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R1_L_gap",
+   "case": {
+    "id": "R1_L_gap",
+    "route": "R1_L",
+    "round": 1,
+    "condition": "gap",
+    "path": "turn_left",
+    "geometry": {
+     "radius": 5.431879,
+     "leadIn": 17.4,
+     "leadOut": 20.6
+    },
+    "speed_mps": 1.25,
+    "s0": 2.0,
+    "ey_m": -0.21,
+    "heading_deg": 3.7,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120731,
+    "noise_seed": 32612071,
+    "nom_tire": 1.08,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.64,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 480,
+    "force_n": 3000,
+    "slow_phase": 0.37,
+    "fast_phase": 1.52,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120731,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R1_O_gap",
+   "case": {
+    "id": "R1_O_gap",
+    "route": "R1_O",
+    "round": 1,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.542813,
+     "length": 33.61,
+     "rowSpacing": 3.081,
+     "transitionLength": 2.924
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.222,
+    "heading_deg": -3.9200000000000004,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120732,
+    "noise_seed": 32612072,
+    "nom_tire": 1.115,
+    "controller_level": 1,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.69,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -560,
+    "force_n": 3000,
+    "slow_phase": 1.2,
+    "fast_phase": 2.21,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120732,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R2_S_gap",
+   "case": {
+    "id": "R2_S_gap",
+    "route": "R2_S",
+    "round": 2,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.627319,
+     "leadIn": 16.3,
+     "insert": 16.8,
+     "leadOut": 19.2
+    },
+    "speed_mps": 1.0,
+    "s0": 2.0,
+    "ey_m": -0.23399999999999999,
+    "heading_deg": 4.140000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120733,
+    "noise_seed": 32612073,
+    "nom_tire": 1.12,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.74,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -660,
+    "force_n": 3000,
+    "slow_phase": 2.03,
+    "fast_phase": 2.9,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120733,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R2_R_gap",
+   "case": {
+    "id": "R2_R_gap",
+    "route": "R2_R",
+    "round": 2,
+    "condition": "gap",
+    "path": "turn_right",
+    "geometry": {
+     "radius": 5.504923,
+     "leadIn": 18.1,
+     "leadOut": 22.1
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": 0.246,
+    "heading_deg": -4.36,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120734,
+    "noise_seed": 32612074,
+    "nom_tire": 1.09,
+    "controller_level": 2,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.73,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 710,
+    "force_n": 3000,
+    "slow_phase": 2.86,
+    "fast_phase": 3.59,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120734,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R3_O_gap",
+   "case": {
+    "id": "R3_O_gap",
+    "route": "R3_O",
+    "round": 3,
+    "condition": "gap",
+    "path": "compound_omega",
+    "geometry": {
+     "radius": 5.693271,
+     "length": 37.47,
+     "rowSpacing": 3.232,
+     "transitionLength": 2.988
+    },
+    "speed_mps": 2.0,
+    "s0": 2.0,
+    "ey_m": -0.258,
+    "heading_deg": 4.58,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120735,
+    "noise_seed": 32612075,
+    "nom_tire": 1.14,
+    "controller_level": 3,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.84,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": 840,
+    "force_n": 3000,
+    "slow_phase": 3.69,
+    "fast_phase": 4.279999999999999,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120735,
+   "arm": "dynamic"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "fixed"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "zero"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "one"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "half"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "three"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "schedule"
+  },
+  {
+   "family": "large",
+   "scene": "R3_S_gap",
+   "case": {
+    "id": "R3_S_gap",
+    "route": "R3_S",
+    "round": 3,
+    "condition": "gap",
+    "path": "s_bend",
+    "geometry": {
+     "radius": 5.372917,
+     "leadIn": 17.2,
+     "insert": 14.9,
+     "leadOut": 21.3
+    },
+    "speed_mps": 0.8,
+    "s0": 2.0,
+    "ey_m": 0.27,
+    "heading_deg": -4.800000000000001,
+    "sensor": "SENS-IDEAL-SYNC",
+    "seed": 26120736,
+    "noise_seed": 32612076,
+    "nom_tire": 1.13,
+    "controller_level": 4,
+    "tire": 0.7,
+    "wn": 1.58,
+    "zeta": 0.83,
+    "loads": [
+     400,
+     1000,
+     1650,
+     2300
+    ],
+    "side_n": -880,
+    "force_n": 3000,
+    "slow_phase": 4.52,
+    "fast_phase": 4.97,
+    "offset_deg": 1.5,
+    "load_fraction": [
+     0,
+     0.3333333333333333,
+     0.6666666666666666,
+     1
+    ],
+    "load_ramp_s": 12,
+    "side_cycle_s": 20,
+    "side_fraction": [
+     0,
+     0.16,
+     0.23,
+     0.34,
+     0.49,
+     0.67,
+     0.81,
+     1
+    ],
+    "side_values": [
+     0,
+     0,
+     1000,
+     350.0,
+     -720.0,
+     580.0,
+     0,
+     0
+    ]
+   },
+   "seed": 26120736,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_adverse",
+   "case": {
+    "id": "r102181_adverse",
+    "road": 102181,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r102181_shock",
+   "case": {
+    "id": "r102181_shock",
+    "road": 102181,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_adverse",
+   "case": {
+    "id": "r116593_adverse",
+    "road": 116593,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r116593_shock",
+   "case": {
+    "id": "r116593_shock",
+    "road": 116593,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_adverse",
+   "case": {
+    "id": "r138239_adverse",
+    "road": 138239,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r138239_shock",
+   "case": {
+    "id": "r138239_shock",
+    "road": 138239,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_adverse",
+   "case": {
+    "id": "r157271_adverse",
+    "road": 157271,
+    "kind": "adverse"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 46337,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 62773,
+   "arm": "dynamic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "model"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "critic"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "zero"
+  },
+  {
+   "family": "E4",
+   "scene": "r157271_shock",
+   "case": {
+    "id": "r157271_shock",
+    "road": 157271,
+    "kind": "shock"
+   },
+   "seed": 90149,
+   "arm": "dynamic"
+  }
+ ]
+}

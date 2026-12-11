@@ -1,0 +1,7 @@
+﻿environment,baseline,roads,gain_exits,improved_roads,worse_roads,tied_roads,sign_test_p,route_differences
+adverse,model,4,4,1,2,1,1.0,0/8/-3/-1
+adverse,critic,4,6,3,1,0,0.625,1/5/-1/1
+adverse,zero,4,14,4,0,0,0.125,2/4/3/5
+shock,model,4,6,3,1,0,0.625,3/5/-3/1
+shock,critic,4,13,3,0,1,0.25,5/5/0/3
+shock,zero,4,18,4,0,0,0.125,3/4/4/7

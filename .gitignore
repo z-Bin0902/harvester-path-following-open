@@ -25,3 +25,7 @@ slprj/
 !/fresh_path_following/results/fleet_online_20261208/chain2/shared/round06/checkpoint.mat
 !/fresh_path_following/results/rl13_shared_omega_20261130/candidate.mat
 /论文/
+
+/harvester_shared_control_latex_source/
+/主论文.*
+/harvester_shared_control_paper.*

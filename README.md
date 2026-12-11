@@ -1,57 +1,56 @@
-# 收获机路径跟踪
+# 收获机路径跟踪与在线共享控制
 
-本项目用 MATLAB 和 Simulink 研究收获机割台中心沿参考路径行驶时的跟踪误差。轮式平台比较 Fixed-MPC、MHE-MPC、独立强化学习（RL）以及两种候选转角的融合控制。双履带平台用于研究长路线、车辆与地面参数失配、负载阶跃条件下的在线学习。仓库收录截至 2026 年 12 月 8 日的仿真结果。
+该项目比较少先验 MHE-MPC 与作业中在线学习的共享转向控制器。18 状态后轮转向收获机和 10 状态双履带收获机共用学习器与权限规则。每 0.2 秒，两支路各自产生候选命令，仲裁器合成后，把真正下发的命令同时写回两边。所有公开成绩来自闭环仿真。
 
-## 看实际轨迹和成绩
+## 控制效果
 
-下图为 2.0 m/s、存在车速波动时的一趟连续双 Ω 作业。两次掉头分别给出割台实际轨迹和带符号的横向误差。[逐弯成绩及回带判据](fresh_path_following/results/fusion_continuous_20261202/逐场成绩.md)
+| 工况 | 动态权限 | 同场对照 |
+|---|---|---|
+| 轮式 G–J 连续双 Ω，8 趟 | 16/16 出口持续回带，长弧 RMS 55.10 cm | 固定 50% 同为 16/16，长弧 11.79 cm |
+| 轮式复合大失配，6 趟 | 3/6 完程，1/10 出口回带 | 固定 50% 完程 6/6，回带 4/10 |
+| 履带泥地、定位失锁与载荷阶跃，12 趟 | 12/12 完程，44/72 出口回带，全程 RMS 11.10 cm | 独立响应学习 38/72，全程 RMS 7.65 cm |
 
-![连续双 Ω 作业两次掉头的实际轨迹和有符号横向误差](fresh_path_following/results/fusion_continuous_20261202/figures/G_wave_02_交接.png)
+一个出口只有在完整掉头后 6 秒观察窗内进入 ±5 cm 且连续保持至少 1 秒直到窗末才算回带。未到达的出口计入分母。
 
-| 内容 | 入口 |
+[中文结果及验收报告](fresh_path_following/results/adaptive_shared_v1/结果报告.md) · [266 趟逐场成绩](fresh_path_following/results/adaptive_shared_v1/summary/cases.csv) · [902 个计划出口](fresh_path_following/results/adaptive_shared_v1/summary/turns.csv) · [项目状态](fresh_path_following/docs/CURRENT_STATUS.md)
+
+![两次掉头的实际割台轨迹与带符号横偏](fresh_path_following/results/adaptive_shared_v1/summary/turns_xy_error.png)
+
+## 从 MATLAB 复现
+
+在 MATLAB 中进入 `fresh_path_following` 后运行下列函数。实验使用 MATLAB、Optimization Toolbox 和支持 C++17 的 MEX 编译器，在 macOS Apple Silicon 的 MATLAB R2026b 验证。Simulink 用于打开两套示例模型。画图与计分使用 Python 3.10 或更高版本及 NumPy、SciPy、Matplotlib。可用 `setenv('HARVEST_PYTHON','...')` 指向已安装这些库的解释器。
+
+| 入口 | 输出 |
 |---|---|
-| 项目进展、各阶段证据和适用范围 | [项目状态](fresh_path_following/docs/CURRENT_STATUS.md) |
-| 轮式和双履带车辆模型 | [Simulink 模型目录](fresh_path_following/models/) · [双履带模型说明](fresh_path_following/docs/DUAL_TRACK_MODEL.md) |
-| 定版独立 RL | [MATLAB 加载入口](fresh_path_following/load_final_rl_controller.m) · [版本与指纹](fresh_path_following/models/final_rl_controller.json) |
-| Fixed-MPC、MHE-MPC 定版设置 | [同场配置表](fresh_path_following/results/final_three_matrix_20261201/frozen_mpc_configurations.csv) · [MHE-MPC 冻结配置](fresh_path_following/results/mhe_mpc_freeze_j1_20261104/extract/frozen_config.json) |
-| 三个独立控制器，708 个工况 | [2,124 条逐场成绩](fresh_path_following/results/final_three_matrix_20261201/runs.csv) · [对照工作簿](fresh_path_following/results/final_three_matrix_20261201/三控制器逐场对照.xlsx) · [逐场对照图册](fresh_path_following/results/final_three_matrix_20261201/逐场对照图.pdf) |
-| 连续双 Ω，8 个工况、7 种控制方式 | [成绩与分母](fresh_path_following/results/fusion_continuous_20261202/逐场成绩.md) · [全程实轨](fresh_path_following/results/fusion_continuous_20261202/figures/G_wave_01_全程.png) · [两次掉头轨迹与有符号横偏](fresh_path_following/results/fusion_continuous_20261202/figures/G_wave_02_交接.png) |
-| 联合失配下的独立和融合 RL | [联合失配试验](fresh_path_following/results/joint_mismatch_online_20261207/结果报告.md) · [损失及价值曲线](fresh_path_following/results/joint_mismatch_online_20261207/learning_curves/损失与价值曲线.pdf) |
-| 随机起步在线学习 | [轮式持续学习](fresh_path_following/results/continual_omega_20261208/结果报告.md) · [双履带价值学习](fresh_path_following/results/dualtrack_value_20261208/结果报告.md) |
-| 两种车辆、六轮长路线和负载阶跃 | [试验报告](fresh_path_following/results/fleet_online_20261208/结果报告.md) · [四条路线的实际轨迹](fresh_path_following/results/fleet_online_20261208/figures/四条混合路线实际轨迹.png) · [逐场成绩](fresh_path_following/results/fleet_online_20261208/scores/逐场成绩.csv) |
-| 价值估计与收敛核查 | [核查报告](fresh_path_following/results/fleet_convergence_20261208/价值收敛核查.md) · [留出路线拟合损失](fresh_path_following/results/fleet_convergence_20261208/figures/实际拟合损失与留出TD误差.png) |
-
-## 在 MATLAB 中运行
-
-从仓库根目录执行下列代码。第一段加载定版 PPO15，对一组 22 维输入作一次推理。第二段运行左右履带速度指令下的车辆模型，读取物理状态的采样时间。两段可以分别运行。
+| [run_exp1_coldstart_safety](fresh_path_following/run_exp1_coldstart_safety.m) | 72 趟冷启动实测、横偏和权限曲线 |
+| [run_exp2_wheeled_large_mismatch](fresh_path_following/run_exp2_wheeled_large_mismatch.m) | 56 趟匹配对照与 42 趟全载复合失配，逐趟及分段成绩 |
+| [run_exp3_authority_ablation](fresh_path_following/run_exp3_authority_ablation.m) | 六种权限规则与 Fixed-MPC 的轨迹、带符号横偏、分权及价值曲线 |
+| [run_exp4_dualtrack_generalization](fresh_path_following/run_exp4_dualtrack_generalization.m) | 96 趟履带时变载荷与阶跃工况、同状态加卸载对照 |
 
 ```matlab
 cd fresh_path_following
-[policy, release] = load_final_rl_controller();
-disp(release.checkpoint)                                  % ppo15
-action = predict(policy.actor, dlarray(zeros(22,1,'single'), 'CB'));
-disp(extractdata(action))
+setup_adaptive_shared
+check_adaptive_shared
+run_exp1_coldstart_safety
+run_exp2_wheeled_large_mismatch
+run_exp3_authority_ablation
+run_exp4_dualtrack_generalization
 ```
 
-```matlab
-% 在 fresh_path_following 目录运行
-modelFile = build_dualtrack_harvester();
-load_system(modelFile)
-out = sim('DualTrackHarvester');
-state = out.yout.getElement(1).Values;
-disp([state.Time(1), state.Time(end), numel(state.Time)]) % 0  12  61
+E2、E3 复用同一组闭环仿真。四个入口均支持传入自选输出目录，默认写入 `results/adaptive_shared_v1`，只有已写完整结束记录的工况会跳过。每趟的 55 通道数据保存在 `runs/<实验>/<场景>/<种子>/<控制器>/trajectory.mat`。生成的数据保留在本地，公开索引列出正式记录的 SHA-256。耗时列也包含在原始文件内，在其他机器上复现时可按轨迹和命令进行数值对照。[记录索引](fresh_path_following/results/adaptive_shared_v1/evidence_index.csv)
+
+全部仿真结束后，可在 `fresh_path_following` 目录运行以下命令生成总成绩和执行器审计。安装示例为 `python3 -m pip install numpy scipy 'matplotlib>=3.8'`。
+
+```sh
+python3 tests/adaptive_shared/summarize_shared.py results/adaptive_shared_v1 0
+python3 tests/adaptive_shared/audit_shared.py results/adaptive_shared_v1
 ```
 
-这两个入口已在 Apple 芯片的 macOS 和 MATLAB R2026b 上实测。加载 PPO15 需要 Deep Learning Toolbox，车辆示例需要 Simulink。仓库附带双履带动力学的 C++ 源码及该平台的 MEX 文件，其他平台首次运行需配置 MATLAB 支持的 C++17 编译器。使用 `quadprog` 的 MPC 试验还需要 Optimization Toolbox，14 自由度轮式模型另需 Vehicle Dynamics Blockset。历史 Python 启动脚本可以通过环境变量 `MATLAB_JAVA` 指定本机使用的 Java 运行时。
+## 代码与归档
 
-## 数据和版本核对
-
-仓库提供逐场、逐弯和逐轮成绩，以及失败、约束和持续回带统计。论文稿件、排版源文件和逐拍原始记录保存在本地研究档案。报告中指向 `runs/`、`workers/` 或原生 MAT 日志的链接需要相应的本地数据才能打开。
-
-定版 PPO15 由加载器校验。双履带长期试验还提供两条训练链各自独立学习和共享学习的第六轮快照。[PPO15 版本和指纹](fresh_path_following/models/final_rl_controller.json) · [四份快照指纹](fresh_path_following/results/fleet_online_20261208/supplement_checkpoint_sha256.json)
-
-文件清单列出每个发布文件的路径、字节数及 SHA-256，清单自身除外。公开版将研究机路径改为可移植的引用，并校验随附的双履带 MEX 与源码。受这些调整影响的文件附有原归档哈希。三个试验目录内的 `*_research.json` 保留对应试验当时的源码指纹。[文件清单](文件清单.csv)
-
-## 许可证
-
-本仓库中项目作者提供的代码、模型、权重、文档和结果图表按 MIT 许可证开放。允许使用、修改、商用和再分发，复制或分发软件或其实质部分时须保留版权与许可声明。MATLAB、Simulink 和各工具箱由 MathWorks 单独授权。[MIT 许可证全文](LICENSE)
+- [四个控制模块与 MEX 内核](fresh_path_following/src/+adaptive_shared) 实现滑窗 MHE、异策略辨识、12 步 TD 价值和三因子权限。
+- [轮式物理核](fresh_path_following/src/+wheeled/wheel18.cpp)、[双履带物理核](fresh_path_following/src/+dualtrack/advance.cpp) 和 [Simulink 模型](fresh_path_following/models) 提供两套被控对象。
+- [实验协议](fresh_path_following/tests/adaptive_shared/protocol.json) 固定路径、负载、采样、种子、初始条件及对照臂。
+- [封存项目](legacy_archive/README.md) 包含原有试验入口、定版权重与结果，包括 PPO15、同策略微调、连续学习与双车共享价值研究。归档内原路径关系和文件内容完整保留。
+- [文件清单](文件清单.csv) 列出当前公开文件的路径、字节数和 SHA-256。
+- [MIT 许可证](LICENSE) 规定再分发条件。

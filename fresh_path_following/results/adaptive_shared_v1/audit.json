@@ -1,0 +1,10 @@
+{
+  "static_input_contract": true,
+  "registered_runs": 266,
+  "ticks": 236920,
+  "shared_candidate_ticks": 130334,
+  "dynamic_ticks": 58764,
+  "previous_action_max": 0.0,
+  "actuation_echo_max": 0.0,
+  "mix_max": 0.0
+}
