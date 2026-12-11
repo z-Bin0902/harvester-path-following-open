@@ -1,0 +1,1451 @@
+{
+  "declarations": 140,
+  "consistent": true,
+  "inconsistent": [],
+  "mp5h_controller_options": {
+    "enabled": true,
+    "mode": "M4",
+    "controller_authority": "MHE_MPC",
+    "estimator_profile": "JOINT_PAPER",
+    "arrival_penalty_mode": "joint",
+    "stop_at_path_end": true,
+    "input_reconstruction": "linear_measured",
+    "curvature_reconstruction": "path_station",
+    "published_state": "estimate",
+    "mpc_actuator_model": "second",
+    "actuator_identification": true,
+    "mpc_actuator_source": "mhe",
+    "actuator_identification_gate": "burst_hybrid",
+    "mpc_reference_model": "steady_state_blend"
+  },
+  "mpg_low_speed_addition": {
+    "mpc_weight_schedule": {
+      "mode": "constant",
+      "gain": 2
+    },
+    "applies_at_speed_mps_at_most": 1.25
+  },
+  "run_context": {
+    "tuning_set_id": "UNIFIED_FOUR_ALGORITHM_TEST_20261023",
+    "candidate_id": "gentle_tracking",
+    "phase": "NOMINAL_CANDIDATE",
+    "weights": {
+      "qDelta": 0.001,
+      "qDeltaDot": 0.001,
+      "qEpsi": 7.5,
+      "qEy": 6.25,
+      "qR": 4,
+      "qVy": 0.5,
+      "rDu": 200,
+      "rTerminalInput": 50,
+      "slackWeight": 100000
+    }
+  },
+  "mismatch_level_fields_excluded": [
+    "mpc_actuator_parameters",
+    "controller_calpha_scale"
+  ],
+  "mismatch_levels": [
+    {
+      "name": "mp5h_k0_s01",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s02",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s03",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s04",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s05",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s06",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s07",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s08",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s09",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s10",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s11",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s12",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s13",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s14",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s15",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k0_s16",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k1_s01",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s02",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s03",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s04",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s05",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s06",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s07",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s08",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s09",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s10",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s11",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s12",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s13",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s14",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s15",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k1_s16",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k2_s01",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s02",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s03",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s04",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s05",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s06",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s07",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s08",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s09",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s10",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s11",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s12",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s13",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s14",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s15",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k2_s16",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s01",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s02",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s03",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s04",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s05",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s06",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s07",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s08",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s09",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s10",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s11",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s12",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s13",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s14",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s15",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k3_s16",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mp5h_k4_s01",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s02",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s03",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s04",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s05",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s06",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s07",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s08",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s09",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s10",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s11",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s12",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s13",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s14",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s15",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mp5h_k4_s16",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k0_s01",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s02",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s03",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s05",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s06",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s07",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s09",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s10",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s11",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s13",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s14",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k0_s15",
+      "mismatch": "K0",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k1_s01",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s02",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s03",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s05",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s06",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s07",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s09",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s10",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s11",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s13",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s14",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k1_s15",
+      "mismatch": "K1",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 0
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k2_s01",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s02",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s03",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s05",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s06",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s07",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s09",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s10",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s11",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s13",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s14",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k2_s15",
+      "mismatch": "K2",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 0
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s01",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s02",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s03",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s05",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s06",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s07",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s09",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s10",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s11",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s13",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s14",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k3_s15",
+      "mismatch": "K3",
+      "actuator": {
+        "wn": 2.217,
+        "zeta": 0.565,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 1
+    },
+    {
+      "name": "mpg_k4_s01",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s02",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s03",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s05",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s06",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s07",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s09",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s10",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s11",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s13",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s14",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    },
+    {
+      "name": "mpg_k4_s15",
+      "mismatch": "K4",
+      "actuator": {
+        "wn": 1.5,
+        "zeta": 0.9,
+        "offset_deg": 1.5
+      },
+      "calpha_scale": 0.6
+    }
+  ],
+  "conclusion_allowed": false
+}

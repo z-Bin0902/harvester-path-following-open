@@ -1,0 +1,19 @@
+{
+  "runs": 96,
+  "distinct_routes": 6,
+  "rounds": 3,
+  "gate_pairs": 24,
+  "checkpoint_sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c",
+  "protocol_sha256": "6745363df218acd61cca40d3f0ece950e9dab8a8af12d07c49ef22be1e7fbca8",
+  "worst_preupdate_command_rad": 0.0,
+  "worst_preupdate_sensor_error_m": 0.0,
+  "native_replayed": 72,
+  "worst_actuator_command_replay_rad": 9.992007221626409e-16,
+  "native_fusion_replayed": 36,
+  "max_mix_replay_rad": 4.996003610813204e-16,
+  "max_replayed_reward_error": 2.220446049250313e-14,
+  "max_replayed_head_weight_error": 5.551115123125783e-15,
+  "carried_second_turn": 5,
+  "logged_updates": 337,
+  "total_effective_steering_ticks": 5860
+}

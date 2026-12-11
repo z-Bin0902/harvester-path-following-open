@@ -1,0 +1,313 @@
+{
+  "release": {
+    "file": "results/rl13_shared_omega_20261130/candidate.mat",
+    "sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c"
+  },
+  "actor": {
+    "file": "results/rl13_shared_omega_20261130/ppo/u15/actor.json",
+    "sha256": "e4503a76b6ec567eeddfd56ab5a68ca2dc21ffe9631d423dc927125229e249b2"
+  },
+  "seeds": [
+    41921,
+    53077,
+    64109
+  ],
+  "origins": [
+    "warm",
+    "scratch"
+  ],
+  "speed_mps": 2.0,
+  "Ts": 0.2,
+  "learner": {
+    "lag_ticks": [
+      2,
+      4,
+      10
+    ],
+    "sigma": 0.12,
+    "gamma": 0.995,
+    "clip": 0.2,
+    "rate": 0.00022,
+    "max_kl": 0.018,
+    "epochs": 3,
+    "failure": 80,
+    "exit_bonus": 4
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "val": [
+    {
+      "id": "s190735_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.517302,
+        "length": 44.110991,
+        "rowSpacing": 3.230338,
+        "transitionLength": 2.797406
+      },
+      "tire": 1.044015,
+      "wn": 2.305374,
+      "zeta": 0.836386,
+      "loads": [
+        442,
+        921,
+        1086,
+        1389
+      ],
+      "side_values": [
+        0,
+        0,
+        -565,
+        548,
+        171,
+        438,
+        0,
+        0
+      ],
+      "force_n": 1843,
+      "slow_phase": 2.00389,
+      "fast_phase": 2.355703,
+      "ey_m": -0.051811,
+      "heading_deg": 7.607758,
+      "seed": 444087343
+    },
+    {
+      "id": "s190735_r0002",
+      "turns": 3,
+      "geometry": {
+        "radius": 5.457427,
+        "length": 54.546265,
+        "rowSpacing": 3.245421,
+        "transitionLength": 2.947667
+      },
+      "tire": 1.116254,
+      "wn": 2.308398,
+      "zeta": 0.729048,
+      "loads": [
+        661,
+        1029,
+        1604,
+        410
+      ],
+      "side_values": [
+        0,
+        0,
+        260,
+        175,
+        -179,
+        -22,
+        0,
+        0
+      ],
+      "force_n": 595,
+      "slow_phase": 2.965214,
+      "fast_phase": 5.462468,
+      "ey_m": -0.109603,
+      "heading_deg": 0.846878,
+      "seed": 144498768
+    },
+    {
+      "id": "s190735_r0003",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.593636,
+        "length": 50.023438,
+        "rowSpacing": 3.003787,
+        "transitionLength": 2.963877
+      },
+      "tire": 0.975006,
+      "wn": 2.601168,
+      "zeta": 0.747185,
+      "loads": [
+        183,
+        1838,
+        1883,
+        382
+      ],
+      "side_values": [
+        0,
+        0,
+        -79,
+        188,
+        141,
+        91,
+        0,
+        0
+      ],
+      "force_n": 2818,
+      "slow_phase": 0.643933,
+      "fast_phase": 3.263885,
+      "ey_m": -0.20618,
+      "heading_deg": 2.105314,
+      "seed": 489365101
+    }
+  ],
+  "test": [
+    {
+      "id": "s291847_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.237314,
+        "length": 34.03426,
+        "rowSpacing": 3.357857,
+        "transitionLength": 3.107183
+      },
+      "tire": 1.003278,
+      "wn": 2.419424,
+      "zeta": 0.619635,
+      "loads": [
+        422,
+        606,
+        1075,
+        1303
+      ],
+      "side_values": [
+        0,
+        0,
+        -52,
+        -6,
+        147,
+        -60,
+        0,
+        0
+      ],
+      "force_n": 1163,
+      "slow_phase": 0.454574,
+      "fast_phase": 6.072574,
+      "ey_m": 0.279486,
+      "heading_deg": -1.179744,
+      "seed": 120667798
+    },
+    {
+      "id": "s291847_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.261178,
+        "length": 44.010648,
+        "rowSpacing": 3.016887,
+        "transitionLength": 2.74567
+      },
+      "tire": 1.024864,
+      "wn": 1.665823,
+      "zeta": 0.796311,
+      "loads": [
+        743,
+        1121,
+        1706,
+        793
+      ],
+      "side_values": [
+        0,
+        0,
+        -235,
+        -510,
+        103,
+        -100,
+        0,
+        0
+      ],
+      "force_n": 2357,
+      "slow_phase": 4.963049,
+      "fast_phase": 0.425302,
+      "ey_m": -0.03184,
+      "heading_deg": 5.934591,
+      "seed": 104501555
+    },
+    {
+      "id": "s291847_r0003",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.728302,
+        "length": 44.08196,
+        "rowSpacing": 3.376425,
+        "transitionLength": 3.129989
+      },
+      "tire": 1.114658,
+      "wn": 2.600465,
+      "zeta": 0.591499,
+      "loads": [
+        849,
+        973,
+        1216,
+        1192
+      ],
+      "side_values": [
+        0,
+        0,
+        -425,
+        227,
+        54,
+        189,
+        0,
+        0
+      ],
+      "force_n": 1045,
+      "slow_phase": 2.167489,
+      "fast_phase": 5.663782,
+      "ey_m": 0.467752,
+      "heading_deg": 2.030963,
+      "seed": 77090998
+    },
+    {
+      "id": "s291847_r0004",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.237371,
+        "length": 39.115071,
+        "rowSpacing": 3.321548,
+        "transitionLength": 3.096899
+      },
+      "tire": 0.966182,
+      "wn": 2.426542,
+      "zeta": 0.632022,
+      "loads": [
+        856,
+        1486,
+        1634,
+        1936
+      ],
+      "side_values": [
+        0,
+        0,
+        -90,
+        -124,
+        294,
+        406,
+        0,
+        0
+      ],
+      "force_n": 635,
+      "slow_phase": 0.477278,
+      "fast_phase": 5.342703,
+      "ey_m": 0.378129,
+      "heading_deg": 5.318823,
+      "seed": 107723955
+    }
+  ],
+  "training_stream": 750013,
+  "check_every": 5000,
+  "min_steps": 30000,
+  "max_steps": 60000,
+  "patience": 3,
+  "material_gain": 1.0,
+  "design": "One policy per origin and random replication across all joint mismatches. For a given training seed and episode ordinal, both initializations get the same complete geometry, initial state, dynamics, payload and forces and Gaussian innovations. Episode lengths follow native termination. Compare at common interaction milestones and use a common hard limit. Keep the best validation checkpoint including step zero. Adam and all layer weights persist between routes. True dynamics and disturbance parameters never enter the actor.",
+  "controller": "13 curvature previews plus measured steering and vehicle signals; 9 added sensor features at -0.4, -0.8, -2.0 s (signed lateral/heading/previous issued minus measured steering). Zero-pad unavailable start history. The three lag positions bracket the 0.8 s maximum lag correlation found on eight archived exploratory drives. Same all-layer mirror-symmetric MLP and optimizer for both starts. Warm has zero new input columns and exactly reproduces PPO15 before learning. Scratch initializes every layer independently of PPO15 with a near-neutral initial output. No global trust radius around either starting policy.",
+  "update": "On-policy full-window discounted Monte Carlo clipped PPO with standardized batch returns, no Critic. Use every valid transition since the previous gate, including approach/straight; update after each turn and its six-second exit observation, and on logical failure or terminal tail. Current sensor observation closes the previous action before sampling the next action. No past episode is replayed. Only committed updates survive a solver exception. Physical logs are for scoring only.",
+  "score": "For each validation route J=250*(1-complete)+60*(1-progress fraction)+25*(1-retained exits/planned exits)+min(observed header RMS cm,150). An unavailable truth trace scores 485. Lower is better. Equal route weighting. Every 5000 training transitions (at next episode boundary) validate deterministic copies on fixed independent routes. Stop a chain after at least 30000 transitions when no new best J by at least one point for three successive validation checkpoints, or at 60000. Stagnation at poor accuracy is not convergence. Exact data at episode boundary may exceed the budget by the length of one route.",
+  "benchmark": "After selecting all six by validation, open four independently seeded unseen joint routes. Score initial policy and selected policy without exploration. Also compare one first-bend update against the identical exploratory first bend without update and switch both to deterministic steering afterwards. Every planned exit counts. Preassigned example is first reserved two-turn route, first training seed. Confirm training, validation and blind route IDs and geometry do not overlap.",
+  "environment": "One native 18-state harvester. Tire scale 0.95–1.18, steering wn 1.6–2.65 /s, zeta 0.50–0.84; fractional load knots, independent lateral/longitudinal force profiles, two to four continuous Omega turns. Standalone policy has no MPC nominal tire parameter. Fixed controller observations/scales and physical limits. Same synchronous sensor profile; no measurement noise injection."
+}

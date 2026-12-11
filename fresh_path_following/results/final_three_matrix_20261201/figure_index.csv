@@ -1,0 +1,39 @@
+﻿file,title,source
+fig01_tracks,四类路径的割台轨迹,paper / P1B / 2.0 m/s / 4 条路径
+fig02_lateral,四类路径的有符号横向误差,paper / P1B / 2.0 m/s / 4 条路径
+fig03_paper_phases,论文 48 工况的分阶段精度,paper / 各速度下相同的四路径、三种车辆工况
+fig04_load_tire,满载与软胎相对空载的配对变化,paper / 同一路径同一速度与 K0 配对
+fig05_steering,双 Ω 的转向指令、实际轮角与车身响应,paper / P1B / 双 Ω / 2.0 m/s
+fig06_mirror,五对镜像初值的左右 90° 弯,mirror90 / R=5.8 m / 1.0 m/s / 五组镜像初值
+fig07_initial,大初始横偏和航向误差下的上线及转弯,initial / 1.0 m/s 单弯与 2.0 m/s 双 Ω / 六组初值
+fig08_physical,车辆侧失配的四阶段精度,quarter120 / 24 组左右 90° 几何与起点 × 5 车辆条件
+fig09_predictor,控制器侧参数偏差的四阶段精度,predictor / 16 个匹配路径与车速 × K0–K4；偏差施加于 MPC 预测模型
+fig10_dynamic_load,载荷增加与侧向力组合下的精度,unified / 五路径三车速 / 初始横偏 +40 cm
+fig11_omega_speed,参数匹配双 Ω 在四档速度下的表现,omegaH / 8 条路径 × 4 档目标速度 × 3 档纵向力
+fig12_switches,2.0 m/s 双 Ω 的四次换向,omegaH / 2.0 m/s / 按纵向力幅值分别配对
+fig13_omega_parts,双 Ω 的换向、长圆弧、完整掉头和出口,omegaH / 按相同阶段可用工况比较
+fig14_recovery,出弯后 6 s 是否持续回到 ±5 cm,omegaH、omegaN / 各自 8 条几何 / 末段需至少持续 1 s
+fig15_deltas,高速双 Ω 的逐工况配对误差差值,omegaH / 2.0 m/s / 各对控制器共同完成相应阶段
+fig16_wave,纵向力引起的实际车速波动与转向,omegaH / H04v4_W2 / 2.0 m/s / 3000 N
+fig17_force,侧向脉冲的新增偏差与持续回带时间,pulse / ±1000 N / 两侧相同起步；叉号为 8 s 内未确认
+fig18_force_trace,直线撤力后进入右 90° 弯的响应,pulse / 右弯 / 1.0 m/s / 直线施力 −1000 N；黄色为施力期
+fig19_completion,各试验组的运行完成、回退与双 Ω 车辆参数变化,上排为八个可重叠试验组实测计数。下排为 omega48 四种车辆设定，各 12 个同场对照。
+fig20_computing,同一仿真主机的逐拍计算耗时,paper / 48 工况 / 水平线为 200 ms；各模块分别计时
+fig21_mhe,MHE 在线参数估计的沿程变化,paper / 2.0 m/s 双 Ω / 仅有效估计 / 以名义初值归一化
+fig22_force_mirror,镜像初值与相反侧向力下的左右 90° 弯,mirror_pulse / 左 −30 cm、+5°，右 +30 cm、−5° / 弯中相反方向施力
+fig23_path_curvature,四类作业路径的有符号曲率,paper / P1B / 2.0 m/s / segments.csv 的各段长度与端点曲率
+fig24_heading,四类路径的航向跟踪误差,paper / P1B / 2.0 m/s / 四类路径的 epsi_truth_rad
+fig25_s_entry,S 弯两次入弯前后 3 s,paper / P1B / 2.0 m/s / S 弯 / 对齐每条轨迹穿越相应边界的首个控制拍
+fig26_s_exit,S 弯两次出弯后 6 s,paper / P1B / 2.0 m/s / S 弯 / 对齐每条轨迹穿越相应边界的首个控制拍
+fig27_rates,命令增量与后轮实际转向速率,paper / P1B / 2.0 m/s / 双 Ω / 控制命令以及原生 deltaDot
+fig28_sideslip,两次掉头的车身侧偏角与横摆角速度,paper / P1B / 2.0 m/s / 双 Ω / 仅完整掉头区间，实测车辆真值
+fig29_tires,软胎前后轴的侧偏角与轮胎侧向力,paper / P1B / 2.0 m/s / 双 Ω / 每个控制拍的有效侧偏角与轮胎坐标系 Fy
+fig30_tails,48 场完整弯段横向误差的尾部,paper / 每场 95 分位和绝对峰值 / 48 对三方记录
+fig31_activity,48 场弯段的转向变化率与跟踪精度,paper / 只取连续两拍均在弯内的命令差
+fig32_constraints,48 场中转向命令与实际轮角接近约束的拍数,paper / 误差容差 0.05° 或 0.05°/s / 排除各场首拍
+fig33_mhe_states,MHE 横向速度与横摆角速度估计残差,paper / P1B / 2.0 m/s / 双 Ω / estimate.valid / 估计减车辆真值
+fig34_actuator_id,双 Ω 中转向执行器的在线辨识,paper / P1B / 2.0 m/s / 双 Ω / mhe.actuator.wn、zeta、updates
+fig35_mhe_cost,沿程 MHE 到达、测量与过程代价,paper / P1B / 2.0 m/s / 双 Ω / 三项之和逐拍核对原生 objective
+fig36_case_heatmap,论文 48 场中 RL 对两套 MPC 的逐场差值,paper / 每种路径内部按 0.8、1.0、1.25、2.0 m/s 从左到右
+fig37_policy_training,冻结策略此前的闭环搜索与 PPO 更新,11 月 30 日训练 / search/u01…u12、ppo/u01…u20 的 update.json
+fig38_policy_choice,按未参与更新的开发路径选择共享权重,11 月 30 日选模 / development/*.json、lock.json / 同一组三条几何、36 个工况

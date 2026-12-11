@@ -1,0 +1,102 @@
+{
+  "expected": 16,
+  "available": 16,
+  "details": [
+    {
+      "id": "C_steady",
+      "turn": 1,
+      "checkpoint_s": 18.35,
+      "stop_s": 55.8
+    },
+    {
+      "id": "C_steady",
+      "turn": 2,
+      "checkpoint_s": 60.15,
+      "stop_s": 97.2
+    },
+    {
+      "id": "C_wave",
+      "turn": 1,
+      "checkpoint_s": 18.15,
+      "stop_s": 55.2
+    },
+    {
+      "id": "C_wave",
+      "turn": 2,
+      "checkpoint_s": 59.55,
+      "stop_s": 97.0
+    },
+    {
+      "id": "D_steady",
+      "turn": 1,
+      "checkpoint_s": 24.55,
+      "stop_s": 62.6
+    },
+    {
+      "id": "D_steady",
+      "turn": 2,
+      "checkpoint_s": 73.15,
+      "stop_s": 110.4
+    },
+    {
+      "id": "D_wave",
+      "turn": 1,
+      "checkpoint_s": 24.95,
+      "stop_s": 61.8
+    },
+    {
+      "id": "D_wave",
+      "turn": 2,
+      "checkpoint_s": 72.95,
+      "stop_s": 109.6
+    },
+    {
+      "id": "E_steady",
+      "turn": 1,
+      "checkpoint_s": 20.95,
+      "stop_s": 59.0
+    },
+    {
+      "id": "E_steady",
+      "turn": 2,
+      "checkpoint_s": 65.95,
+      "stop_s": 103.8
+    },
+    {
+      "id": "E_wave",
+      "turn": 1,
+      "checkpoint_s": 21.35,
+      "stop_s": 59.2
+    },
+    {
+      "id": "E_wave",
+      "turn": 2,
+      "checkpoint_s": 66.75,
+      "stop_s": 104.6
+    },
+    {
+      "id": "F_steady",
+      "turn": 1,
+      "checkpoint_s": 22.95,
+      "stop_s": 61.0
+    },
+    {
+      "id": "F_steady",
+      "turn": 2,
+      "checkpoint_s": 69.95,
+      "stop_s": 108.0
+    },
+    {
+      "id": "F_wave",
+      "turn": 1,
+      "checkpoint_s": 22.95,
+      "stop_s": 62.0
+    },
+    {
+      "id": "F_wave",
+      "turn": 2,
+      "checkpoint_s": 70.75,
+      "stop_s": 109.2
+    }
+  ]
+}

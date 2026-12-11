@@ -1,0 +1,11 @@
+{
+  "results/fusion_handoff_20261202/runtime/prefix_runner.m": "881ea647f7431c706e1f34b0ce28e56916602b921a3f91edda0a589a9d964244",
+  "results/fusion_handoff_20261202/runtime/prefix_case.m": "80c423f38870ef73c1e8e0ae81a713008f4bf1acdf36030a3841bf3f3e9d3ebf",
+  "tests/fusion_handoff/prefix_store_state.m": "038fe5097bab78a8eee4c9ff155235dcee7bb2dff9b70a5d3ec2009373a3db85",
+  "tests/fusion_handoff/prefix_worker.m": "5268631f48e12ec5dae7511fc231025b771141e8a56d99b82de5e623c2941122",
+  "tests/fusion_handoff/build_prefix.py": "95c01e277042aeac3afe76c74014d5d797e573a7f20808b3189c2a1cdc91a0ed",
+  "tests/fusion_handoff/handoff_step.m": "86aebd6ef2588a2e0aba5daabc0c36ff98b2f93907fdad3a68d3f1e1516fff47",
+  "tests/fusion_handoff/handoff_schedule.m": "9f5b253d1c62a2c588a80dfb89c9ef3fe025c9482e6c302098829926d38d4f89",
+  "results/fusion_handoff_20261202/protocol.json": "b69e80c96f098c33edda65fa28fc816a5bc574fe60d9c5e2017a9d19868ec59f",
+  "results/fusion_handoff_20261202/implementation.json": "d968aeb952fdb2891755f9a6f6f1e5c726ec02bb4d88e9d27329e34062ebadc4"
+}

@@ -1,0 +1,54 @@
+{
+  "method": "turn",
+  "initial": {
+    "complete": true,
+    "arc": 64.74019311460546,
+    "turn2": 40.51180065308033,
+    "whole": 32.29880627835298,
+    "recovered": 0
+  },
+  "validation": {
+    "penalty": {
+      "completions": 3,
+      "recoveries": 0,
+      "arc": 64.39062806266675,
+      "turn2": 40.316961820205634,
+      "whole": 32.815060837907026
+    },
+    "short": {
+      "completions": 3,
+      "recoveries": 0,
+      "arc": 64.39062806266675,
+      "turn2": 40.316961820205634,
+      "whole": 32.815060837907026
+    },
+    "turn": {
+      "completions": 3,
+      "recoveries": 1,
+      "arc": 63.34606312564639,
+      "turn2": 38.94908926353682,
+      "whole": 31.5037622147675
+    },
+    "critic": {
+      "completions": 3,
+      "recoveries": 2,
+      "arc": 65.39998592608195,
+      "turn2": 40.898530370021625,
+      "whole": 32.845228339204006
+    },
+    "gae": {
+      "completions": 3,
+      "recoveries": 2,
+      "arc": 65.86334512390803,
+      "turn2": 41.26364633578914,
+      "whole": 33.73120682102231
+    },
+    "band": {
+      "completions": 3,
+      "recoveries": 0,
+      "arc": 67.28355126795422,
+      "turn2": 42.886381605530595,
+      "whole": 35.299699258931135
+    }
+  }
+}

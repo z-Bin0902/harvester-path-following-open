@@ -1,0 +1,40 @@
+{
+  "role": "independent_rl",
+  "adopted_on": "2026-12-01",
+  "user_adopted_as_final": true,
+  "checkpoint": "ppo15",
+  "policy": {
+    "file": "results/rl13_shared_omega_20261130/candidate.mat",
+    "sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c"
+  },
+  "actor_weights": {
+    "file": "results/rl13_shared_omega_20261130/ppo/u15/actor.json",
+    "sha256": "e4503a76b6ec567eeddfd56ab5a68ca2dc21ffe9631d423dc927125229e249b2"
+  },
+  "runtime": [
+    {
+      "file": "results/dense_preview_90/runtime/harness/dense_runtime_controller.m",
+      "sha256": "1c050ad1806023dbfa81140f3b91ce38090c9d6048eaa3fbb6a2c2890b981f04"
+    },
+    {
+      "file": "results/dense_preview_90/runtime/harness/dense_runtime_observation.m",
+      "sha256": "e9d9f6f441eb1be51ac2187a1e6f1379e17eed9038c345f590ef14c44fd59491"
+    },
+    {
+      "file": "src/rl_td3_observation.m",
+      "sha256": "71d2d3a67a9d12f74dbc31d6b054da6988532515656fa9975be99e74f51b1435"
+    },
+    {
+      "file": "src/rl_td3_preview_action.m",
+      "sha256": "371cf112946002cae9ebe87579a8c227c994b01dac7d5e650c8f688749a53102"
+    },
+    {
+      "file": "results/rl13_speed_fluctuation_20261130/runtime/wave_rl_runner.m",
+      "sha256": "f2d0ceb19f4541af98561e67a3179df12797a6a16f0f80385eaae7527add74d8"
+    }
+  ],
+  "selection_record": "results/rl13_shared_omega_20261130/lock.json",
+  "export_record": "results/rl13_shared_omega_20261130/export_lock.json",
+  "action_replay_record": "results/rl13_shared_omega_20261130/verification/result.json",
+  "test_report": "results/rl13_shared_omega_20261130/结果报告.md"
+}

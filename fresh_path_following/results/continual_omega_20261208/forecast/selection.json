@@ -1,0 +1,63 @@
+{
+  "scores": [
+    {
+      "index": 0,
+      "passes": 1,
+      "excess": 0.07694467368296443,
+      "retained": 4,
+      "rms": 13.352856769098782
+    },
+    {
+      "index": 1,
+      "passes": 1,
+      "excess": 0.0764562625252575,
+      "retained": 4,
+      "rms": 13.09499226443327
+    },
+    {
+      "index": 2,
+      "passes": 1,
+      "excess": 0.06823576715774038,
+      "retained": 4,
+      "rms": 12.86398147791524
+    },
+    {
+      "index": 3,
+      "passes": 1,
+      "excess": 0.19034526759918308,
+      "retained": 4,
+      "rms": 13.05012047964134
+    },
+    {
+      "index": 4,
+      "passes": 1,
+      "excess": 1.0580212524370811,
+      "retained": 4,
+      "rms": 17.38824373010225
+    },
+    {
+      "index": 5,
+      "passes": 1,
+      "excess": 0.30600718882255673,
+      "retained": 3,
+      "rms": 12.436669184914555
+    }
+  ],
+  "bounded": {
+    "algorithm": "forecast",
+    "ru": 10.0,
+    "weight": 2.0,
+    "arc_weight": 2.0,
+    "spread": 0.09,
+    "preview": 28,
+    "forgetting": 0.999
+  },
+  "code": {
+    "ContinuingOmega.m": "8fa0dc4b8eb62c6782f773661a0646badecfa901482d4e04e5c2cb02e95a9065",
+    "bounded_rollout.cpp": "4a00fc6ca14ded56b5c58eba9fc338d2aa55a4727405e7f86af7969cf2f22507",
+    "continual_case.m": "045199478605bb78d08ba71f266fc50b941142562439ad59a0be68aa5ef44102",
+    "continual_worker.m": "ee2da9b9603668d2bc61fe13f635089406d2aa5c89968deb34adec226f81c365",
+    "fast_native_runner.m": "e7c3ecd0461ca501ac3252a9739ae8b7e9fcc6aceaec450d09177c8aed9e6480",
+    "fast_native_sfun.m": "fbcaa3aed3d6d176d5d5c87a3d51cc2d6da61d9a297b0a698638777e5401f24c"
+  }
+}

@@ -1,0 +1,184 @@
+function [u0, out, mem] = controller_core_step(fb, theta, mem, nom, ccfg)
+%CONTROLLER_CORE_STEP One tick of the independent Fixed-MPC core.
+%
+% This function serves Fixed-MPC only.  MHE-ANMPC has a separately
+% implemented anmpc_core_step and does not call this runtime core.
+%
+% fb: e_y, e_psi, vy, r, delta, vx, kappaPrev (1 x >= Np+1),
+%     enable
+% theta: 4x1 lumped parameters (negative, C_alpha < 0)
+% mem: [] on the first call; carries warm start, last command, fail count
+%
+% Mode select (declared hard switch): max |kappa_ref| over the lookahead
+% window > kappaSwitch -> RTI mode (successive linearization about the
+% rolled-out trajectory), else LTV mode (linearization about the
+% reference). The trigger uses path data only, so paired controllers
+% switch on the same road section.
+%
+% Fallback (declared): disabled sensor -> u = 0; QP failure -> shifted
+% previous plan for at most failMax ticks, then ramp to zero at the slew
+% limit with the fault flag raised.
+
+tStart = tic;
+timing = emptyTiming();
+if isempty(mem)
+    mem = struct('plan', zeros(ccfg.Np, 1), 'lastU', 0, ...
+        'failCount', 0, 'z0', [], 'fault', false);
+end
+
+if ~fb.enable
+    u0 = 0;
+    mem.plan = zeros(ccfg.Np, 1);
+    mem.lastU = 0;
+    mem.z0 = [];
+    timing.coreTotal = toc(tStart);
+    out = diagOut("disabled", 0, NaN, NaN, mem, timing);
+    return;
+end
+
+Np = ccfg.Np;
+kap = fb.kappaPrev(:).';
+if numel(kap) < Np + 1
+    kap = [kap, repmat(kap(end), 1, Np + 1 - numel(kap))];
+end
+nLook = min(round(ccfg.lookaheadTime / ccfg.Ts) + 1, numel(kap));
+if max(abs(kap(1:nLook))) > ccfg.kappaSwitch
+    mode = "nl";
+else
+    mode = "ltv";
+end
+
+x0 = [fb.e_y; fb.e_psi; fb.vy; fb.r; fb.delta];
+vx = max(fb.vx, ccfg.vxFloor);
+
+% Per-step affine ZOH models.
+tPrediction = tic;
+Ad = zeros(5, 5, Np);
+Bd = zeros(5, Np);
+wd = zeros(5, Np);
+if mode == "ltv"
+    % Linearize about the reference (zero error, zero command) at each
+    % step's curvature; A weakly depends on kappa, so linearizing per k
+    % keeps the model exact at the operating point rather than reusing the
+    % kappa = 0 pair.
+    for k = 1:Np
+        [Ad(:,:,k), Bd(:,k), wd(:,k)] = ...
+            controller_prediction_linearize(zeros(5,1),0,kap(k), ...
+                theta,vx,nom,ccfg);
+    end
+else
+    % RTI rollout along the previous plan (shifted), then linearize.
+    uBar = [mem.plan(2:end); mem.plan(end)];
+    xBar = x0;
+    for k = 1:Np
+        [Ad(:,:,k), Bd(:,k), wd(:,k)] = ...
+            controller_prediction_linearize(xBar,uBar(k),kap(k), ...
+                theta,vx,nom,ccfg);
+        xBar = controller_prediction_step(xBar,uBar(k),kap(k),theta,vx,nom,ccfg);
+    end
+end
+timing.predictionBuild = toc(tPrediction);
+
+% State reference: track the path yaw rate r_ref = vx*kappa.
+xref = zeros(5, Np);
+xref(4, :) = vx * kap(1:Np);
+
+% Terminal weight from the LTV pair, built on the declared speed grid so
+% the Riccati solve is cached across ticks instead of re-run on every
+% noisy vx sample (it is the dominant per-tick cost otherwise).
+vxP = max(round(vx / ccfg.terminalSpeedQuantum) * ...
+    ccfg.terminalSpeedQuantum, ccfg.vxFloor);
+tTerminalPair = tic;
+[AdT, BdT] = controller_prediction_linearize(zeros(5,1),0,0, ...
+    theta,vxP,nom,ccfg);
+timing.terminalPair = toc(tTerminalPair);
+Q = diag([ccfg.qEy, ccfg.qEpsi, ccfg.qVy, ccfg.qR, ...
+    ccfg.qDelta]);
+[P, terminalInfo] = controller_terminal_weight( ...
+    AdT, BdT, Q, ccfg.rTerminalInput, ...
+    [vxP; theta(:)]);
+timing.terminalWeight = terminalInfo.seconds;
+timing.terminalCacheStatus = terminalInfo.cacheStatus;
+timing.terminalIterations = terminalInfo.iterations;
+timing.terminalVxKey = vxP;
+
+sol = controller_qp(x0, Ad, Bd, wd, xref, P, mem.lastU, mem.z0, ccfg);
+timing.qpAssembly = sol.qpAssemblyTime;
+timing.quadprog = sol.quadprogTime;
+timing.qpTotal = sol.qpTotalTime;
+timing.qpIterations = sol.iterations;
+timing.warmStartBuild = sol.warmStartBuildTime;
+
+if sol.success
+    u0 = sol.u0;
+    mem.plan = sol.uSeq;
+    mem.z0 = sol.z;
+    mem.failCount = 0;
+    mem.fault = false;
+    status = mode;
+else
+    mem.failCount = mem.failCount + 1;
+    if mem.failCount <= ccfg.failMax
+        mem.plan = [mem.plan(2:end); mem.plan(end)];
+        u0 = mem.plan(1);
+        status = "fallback_shift";
+    else
+        step = ccfg.rateMax * ccfg.Ts;
+        u0 = mem.lastU - sign(mem.lastU) * min(abs(mem.lastU), step);
+        mem.plan = u0 * ones(ccfg.Np, 1);
+        mem.fault = true;
+        status = "fallback_ramp";
+    end
+    % Keep optimizer history synchronized with the actually committed
+    % fallback plan. The next shared warm-start call shifts this plan and
+    % recomputes all three slacks against the new QP.
+    mem.z0 = [mem.plan; zeros(3, 1)];
+end
+u0 = min(max(u0, -ccfg.uMax), ccfg.uMax);
+mem.lastU = u0;
+
+timing.coreTotal = toc(tStart);
+out = diagOut(status, double(mode == "nl"), sol.cost, sol.exitflag, ...
+    mem, timing);
+out.slack = sol.slack;
+out.warmStart = sol.warmStartInfo;
+out.iterationLimitHit = sol.iterationLimitHit;
+out.fallbackCode = double(status == "fallback_shift") + ...
+    2 * double(status == "fallback_ramp");
+if isfield(ccfg, 'captureQpSnapshots') && ccfg.captureQpSnapshots
+    out.qpSnapshot = sol;
+end
+end
+
+function timing = emptyTiming()
+timing.coreTotal = 0;
+timing.predictionBuild = 0;
+timing.terminalPair = 0;
+timing.terminalWeight = 0;
+timing.terminalCacheStatus = -1;
+timing.terminalIterations = 0;
+timing.qpAssembly = 0;
+timing.quadprog = 0;
+timing.qpTotal = 0;
+timing.qpIterations = 0;
+timing.terminalVxKey = NaN;
+timing.warmStartBuild = 0;
+end
+
+function out = diagOut(status, nlMode, cost, exitflag, mem, timing)
+out.status = string(status);
+out.nlMode = nlMode;
+out.cost = cost;
+out.exitflag = exitflag;
+out.failCount = mem.failCount;
+out.fault = mem.fault;
+out.solveTime = timing.coreTotal;
+out.timing = timing;
+out.slack = nan(3, 1);
+out.warmStart = struct('previousValid', false, 'coldStart', false, ...
+    'shiftApplied', false, 'maxViolation', NaN, ...
+    'hardMaxViolation', NaN, 'feasible', false, ...
+    'commandInfNorm', NaN, 'ruleId', "");
+out.iterationLimitHit = false;
+out.fallbackCode = 0;
+end

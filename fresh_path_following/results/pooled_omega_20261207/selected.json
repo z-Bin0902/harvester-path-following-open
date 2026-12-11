@@ -1,0 +1,122 @@
+[
+  {
+    "origin": "warm",
+    "seed": 41921,
+    "best": {
+      "target": 10000,
+      "steps": 10995,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/warm/41921/e0016/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 3,
+        "planned": 9,
+        "retained": 5,
+        "rms": 17.53044403180908,
+        "arc": 20.84260288390118,
+        "objective": 30.03044403180908,
+        "progress": 1.0
+      }
+    },
+    "stop": "validation_plateau"
+  },
+  {
+    "origin": "scratch",
+    "seed": 41921,
+    "best": {
+      "target": 35000,
+      "steps": 35059,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/scratch/41921/e0379/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 0,
+        "planned": 9,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 386.8887803567697,
+        "progress": 0.17223882044168257
+      }
+    },
+    "stop": "validation_plateau"
+  },
+  {
+    "origin": "warm",
+    "seed": 53077,
+    "best": {
+      "target": 15000,
+      "steps": 15712,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/warm/53077/e0029/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 3,
+        "planned": 9,
+        "retained": 0,
+        "rms": 17.98197112795855,
+        "arc": 18.30860031430508,
+        "objective": 42.98197112795855,
+        "progress": 1.0
+      }
+    },
+    "stop": "validation_plateau"
+  },
+  {
+    "origin": "scratch",
+    "seed": 53077,
+    "best": {
+      "target": 20000,
+      "steps": 20009,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/scratch/53077/e0358/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 0,
+        "planned": 9,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 393.8609309788394,
+        "progress": 0.06835527847389263
+      }
+    },
+    "stop": "validation_plateau"
+  },
+  {
+    "origin": "warm",
+    "seed": 64109,
+    "best": {
+      "target": 15000,
+      "steps": 15551,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/warm/64109/e0026/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 3,
+        "planned": 9,
+        "retained": 7,
+        "rms": 15.585096312168787,
+        "arc": 16.25263382732699,
+        "objective": 19.751762978835455,
+        "progress": 1.0
+      }
+    },
+    "stop": "validation_plateau"
+  },
+  {
+    "origin": "scratch",
+    "seed": 64109,
+    "best": {
+      "target": 35000,
+      "steps": 35008,
+      "checkpoint": "results/pooled_omega_20261207/runs/train/scratch/64109/e0509/state.mat",
+      "score": {
+        "n": 3,
+        "complete": 0,
+        "planned": 9,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 395.82121134715635,
+        "progress": 0.07131440795291988
+      }
+    },
+    "stop": "validation_plateau"
+  }
+]

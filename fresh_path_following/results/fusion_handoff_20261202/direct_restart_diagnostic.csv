@@ -1,0 +1,15 @@
+﻿id,turn,status,max_lateral_difference_cm,first_unequal_gate_s,reason
+C_steady,turn1,completed,19.991047615423096,24.2,
+C_steady,turn2,completed,0.0009213835400399134,,
+C_wave,turn1,completed,0.0015498509975953034,,
+C_wave,turn2,native error,,,"错误使用 handoff_case (第 29 行)
+仿真模型 'PFCS_FusionHandoff20261202' 时，求解器在时间 83.599926544597466 处遇到错
+误，无法继续。请检查模型是否有错误。 Nonlinear iteration is not converging with step
+size reduced to hmin (2.97007E-13) at time 83.5999.  Try reducing the minimum
+step size and/or relax the relative error tolerance.
+
+出错 handoff_worker (第 30 行)
+            handoff_case(job,policy,release,out);
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+D_steady,turn1,completed,46.2010474652777,30.2,
+D_steady,turn2,completed,0.02883484191560093,,

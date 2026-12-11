@@ -1,0 +1,14 @@
+{
+  "conditions": 96,
+  "runs": 384,
+  "usable_native_logs": 383,
+  "paired_path_and_initial_state": true,
+  "policy_actions_replayed": 191663,
+  "max_action_replay_diff_deg": 1.3828277587890627e-06,
+  "truth_error_reconstruction_m": 3.312627949725311e-14,
+  "freeze_before_blind": true,
+  "protocol_sha256": "8f273f3f8e73769bb9946b3a74cd1bc8071d027cd7ce7ac77ce36f71a0abecd7",
+  "protected_cells_passed": 30,
+  "protected_cells": 30,
+  "mat_sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c"
+}

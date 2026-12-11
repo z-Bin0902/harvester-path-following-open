@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "target_mps": 2,
+  "period_s": 0.2,
+  "plant_step_s": 0.01,
+  "training_or_tuning": "No tracked-vehicle data are used to fit the initial policy or choose hyperparameters. The unchanged standard wheel-vehicle ForecastOmega setting is the principal method. Development geometry 16011 is reserved for wiring and model verification.",
+  "development_geometry": 16011,
+  "evaluation_geometries": [
+    17333,
+    31991,
+    58271,
+    79133
+  ],
+  "initialization_seeds": [
+    34123,
+    54881,
+    81931
+  ],
+  "route_lengths": [
+    2,
+    6
+  ],
+  "models": [
+    "base",
+    "mechanical",
+    "adverse"
+  ],
+  "arms": [
+    "online",
+    "freeze20",
+    "io",
+    "io20",
+    "geometry"
+  ],
+  "diagnostic_arms": "On every six-turn road with the first seed repeat both continuous learners under shifted vehicle plus changing soil only, and shifted vehicle plus adverse navigation only. Compare to mechanical and adverse under identical seed and map. The IO freeze20 and IO diagnostic arms were added after the wiring/development road and before formal runs.",
+  "geometry": "The two-turn course is the exact prefix of the six-turn course through 32 m beyond exit two. The longer course has independent radii/spacing/ramps for later turns, longer rows and S-connectors. Both lengths use the same full physical terrain map.",
+  "plant": "Ten dynamic states. Four distributed contacts, longitudinal slip, lateral scrub, smooth friction ellipse, belt inertia, independent lagged and saturated drive forces. No farm calibration.",
+  "interface": "Public reference geometry, 5 Hz causal header navigation, gyro and two belt encoders, issued commands and limits. No soil, vehicle vector, payload, true pose or propagation equations available to the policy. Positive differential means right track faster.",
+  "input_limits": {
+    "half_difference_mps": 1.05,
+    "half_difference_rate_mps2": 0.525,
+    "mean_command_rate_mps2": 0.45,
+    "each_belt_mps": [
+      0.25,
+      3.75
+    ],
+    "each_belt_rate_mps2": 0.975
+  },
+  "comparison": "All arms share scenario, start, sensor stream, governor and command constraints. Online and freeze20 use the same initial excitation and state updates through 20 s. The fixed geometric comparator has no identification.",
+  "stopping": "A lateral deviation above 2 m or absolute heading error above 90 degrees for 1 s ends the run; solver/nonfinite errors and timeout count as failures. Finish within 0.12 m of the end projection and below 2 m Euclidean endpoint distance.",
+  "acceptance": "Complete, whole-route and every middle long arc RMS <= 15 cm, every complete turn exit remains within 5 cm to the end of the six-second window for at least the final one second, zero command limit violations or fallback. All planned exits and all attempts stay in denominators.",
+  "reference_methods": [
+    "../continual_omega/forecast/ForecastOmega.m",
+    "../continual_omega/forecast/forecast_model.hpp"
+  ]
+}

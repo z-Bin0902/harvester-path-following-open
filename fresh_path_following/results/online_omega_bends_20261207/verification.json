@@ -1,0 +1,10 @@
+{
+  "native_runs": 259,
+  "complete": 258,
+  "planned_turns": 574,
+  "first_gate_pairs": 76,
+  "max_prefix_state": 0.0,
+  "max_prefix_command_rad": 0.0,
+  "fit_batches": 415,
+  "commands_and_returns_recomputed": true
+}

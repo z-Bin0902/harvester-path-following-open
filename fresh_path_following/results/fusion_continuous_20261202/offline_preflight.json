@@ -1,0 +1,15 @@
+{
+  "source": "results/fusion_handoff_20261202/runs",
+  "archived_native_runs": 32,
+  "archived_6s_windows": 64,
+  "archived_phase_rms_compared": 192,
+  "max_phase_rms_difference_cm": 4.973799150320701e-13,
+  "archived_fusion_ticks": 4643,
+  "max_plant_input_residual_rad": 4.779510121011299e-14,
+  "max_actuator_shaper_residual_rad": 8.459156179974059e-07,
+  "max_archived_geometry_station_difference_m": 1.6200374375330284e-12,
+  "tested_recovery_edges": 6,
+  "archived_measurement_traces_checked_for_exit_schedule": 8,
+  "planned_reference_turns": 8,
+  "new_driving_outcomes_in_this_check": 0
+}

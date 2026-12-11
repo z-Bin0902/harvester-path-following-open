@@ -1,0 +1,29 @@
+{
+  "learner": {
+    "random_scale": 0.004,
+    "ridge_act": 1E-5,
+    "ridge_body": [
+      0.0003,
+      0.001,
+      0.001
+    ],
+    "forgetting": 0.99,
+    "stride": 10,
+    "gamma": 0.985,
+    "horizon": 22,
+    "qy": 25,
+    "qh": 0.18,
+    "ru": 2,
+    "probe_end": 4,
+    "probe_rad": 0.044
+  },
+  "selection": {
+    "algorithm": "forecast",
+    "ru": 10,
+    "weight": 2,
+    "arc_weight": 2,
+    "spread": 0.09,
+    "preview": 28,
+    "forgetting": 0.999
+  }
+}

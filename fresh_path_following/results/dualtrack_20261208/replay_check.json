@@ -1,0 +1,49 @@
+{
+  "causalReplay": [
+    {
+      "arm": "online",
+      "ticks": 1408,
+      "maxDifference": 0
+    },
+    {
+      "arm": "freeze20",
+      "ticks": 1414,
+      "maxDifference": 0
+    },
+    {
+      "arm": "io",
+      "ticks": 1833,
+      "maxDifference": 0
+    },
+    {
+      "arm": "io20",
+      "ticks": 1838,
+      "maxDifference": 0
+    },
+    {
+      "arm": "geometry",
+      "ticks": 179,
+      "maxDifference": 0
+    }
+  ],
+  "simulink": [
+    {
+      "case": "base",
+      "ticks": 1831,
+      "maxStateNavigationContactDifference": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "adverse",
+      "ticks": 1408,
+      "maxStateNavigationContactDifference": [
+        0,
+        1.1102230246251565E-16,
+        0
+      ]
+    }
+  ]
+}

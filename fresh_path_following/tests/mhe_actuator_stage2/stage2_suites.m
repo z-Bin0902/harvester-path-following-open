@@ -1,0 +1,6 @@
+function suites=stage2_suites()
+%STAGE2_SUITES The nine zero-Plant suites of the stage-2 protocol.
+suites=["mheJointEstimatorTest","mheRuntimeContractTest","mheSensitiveJacobianTest", ...
+    "anmpcIndependentControllerTest","fusionSharedRlInterfaceTest","fixedMpcInitialParameterSnapshotTest", ...
+    "fusionInterfaceTest","paperPredictionAlignmentTest","test_pfcs_controller_config_fingerprint"];
+end

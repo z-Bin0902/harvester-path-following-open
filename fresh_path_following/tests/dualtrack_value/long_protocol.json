@@ -1,0 +1,8 @@
+{
+  "reason": "Supplementary experiment registered after the primary 0-240 second results failed to reach the 9/12 accuracy target. No controller parameter is changed.",
+  "geometry": "Extend each new six-Omega road with the next two registered geometries in cyclic order; join the three sectors by 180 m straight rows. The reference grid, vehicle, ground parameters, noise stream, controller state and time continue across all 18 turns. Check the common original prefix numerically.",
+  "learning_seconds": [360,720,1080],
+  "frozen_evaluation": "Use exactly the original six-Omega probe road, same unknown vehicle and seed + 27183 used by the short-budget tests. If the training vehicle leaves the path before a checkpoint, retain the failed attempt and all its subsequent unavailable probes in their planned denominators. No restarting a failed drive.",
+  "arms": ["model","critic","active","both"],
+  "target": "At least 9 of 12 frozen probes meet the original whole-route, each-long-arc, every-exit, completion and command constraints."
+}

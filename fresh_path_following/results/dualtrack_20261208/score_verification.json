@@ -1,0 +1,14 @@
+{
+  "formal": 360,
+  "diagnostic": 16,
+  "physical_early_stops": 52,
+  "numeric_errors": 0,
+  "command_violations": 0,
+  "fallbacks": 0,
+  "maximum_input_echo_error": 0.0,
+  "short_long_prefix_pairs": 180,
+  "short_long_prefix_max_abs": 0.0,
+  "learning_budget_pairs": 144,
+  "budget_prefix_max_abs": 0.0,
+  "source_digest_record": "1d6ad7657eaa6a3db563b49ef202c2aa3b4804ba5eba9c5df2fb0936a0cf780e"
+}

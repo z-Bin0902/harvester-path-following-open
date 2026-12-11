@@ -1,0 +1,8 @@
+{
+  "native_runs": 48,
+  "same_parent_pairs": 24,
+  "complete": 48,
+  "max_first_gate_state_and_command_difference": 0.0,
+  "readout_exploration_zero_verified": true,
+  "incidents": []
+}

@@ -1,0 +1,83 @@
+{
+  "scenes": [
+    {
+      "id": "s305814_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.697687,
+        "length": 34.16715,
+        "rowSpacing": 3.322326,
+        "transitionLength": 3.016139
+      },
+      "tire": 1.030865,
+      "wn": 1.877913,
+      "zeta": 0.826676,
+      "loads": [
+        343,
+        820,
+        1254,
+        161
+      ],
+      "side_values": [
+        0,
+        0,
+        466,
+        86,
+        -296,
+        -293,
+        0,
+        0
+      ],
+      "force_n": 1939,
+      "slow_phase": 2.407892,
+      "fast_phase": 5.310665,
+      "ey_m": 0.410765,
+      "heading_deg": -7.973616,
+      "seed": 31400394
+    },
+    {
+      "id": "s305814_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.314727,
+        "length": 42.545506,
+        "rowSpacing": 3.164648,
+        "transitionLength": 3.09072
+      },
+      "tire": 1.000456,
+      "wn": 1.970497,
+      "zeta": 0.79378,
+      "loads": [
+        144,
+        178,
+        834,
+        1975
+      ],
+      "side_values": [
+        0,
+        0,
+        -264,
+        60,
+        84,
+        48,
+        0,
+        0
+      ],
+      "force_n": 2366,
+      "slow_phase": 6.135726,
+      "fast_phase": 4.888558,
+      "ey_m": -0.196616,
+      "heading_deg": 4.842608,
+      "seed": 115484392
+    }
+  ],
+  "seed": 41921,
+  "candidates_ru": [
+    2,
+    60,
+    300,
+    1500,
+    6000
+  ],
+  "choice": "Minimize the mean pre-existing completion/exit/progress/RMS score across the two development routes. Break ties in favor of the smaller increment cost."
+}

@@ -1,0 +1,32 @@
+{
+  "test_roads": [
+    278017,
+    278029
+  ],
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "tests": 112,
+  "completed": 112,
+  "added_vehicle_tests": 64,
+  "value_forecast_seconds": 80.0,
+  "discount": 0.985,
+  "omitted_tail_discount": 0.002368602585701616,
+  "max_RMSE_difference_to_actual_remaining_return": 0.03517777118081611,
+  "forgetting": 0.9985,
+  "one_observation_half_life_s": 92.35029201491832,
+  "weight_at_10_min": 0.011071529464453684,
+  "maximum_reconstructed_weight_mass_error": 3.7971403799019754e-11,
+  "training_checkpoints_verified": 24,
+  "fixed_probe_states": {
+    "双履带": 22913,
+    "轮式": 23005
+  },
+  "conclusion_basis": "Repeated predictions on identical states, actual rolling return, regularized training objective and original online control metrics; no retrospectively chosen pass threshold."
+}

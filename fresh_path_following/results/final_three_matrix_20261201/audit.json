@@ -1,0 +1,14 @@
+{
+  "unique_cases": 708,
+  "runs": 2124,
+  "usable_logs": 2123,
+  "initial_state_and_segments_paired": true,
+  "reconstructed_header_max_m": 7.021466741363724e-14,
+  "verified_policy_actions": 418424,
+  "max_policy_action_deviation": 6.854534149169922e-07,
+  "protocol_hashes": [
+    "1e3a799425c710ee31e5e80a4e852cff5ed05eeefc7bd876c0323a084606b987",
+    "c6b8867dc1b23452611bc37d5dab761e595ae2e222d0bfe483862dcc83cdc8e8",
+    "6344b58fa3cf5d1d085e3f7a3255605e3dfe8ef20d688c60b83f33dca1407aef"
+  ]
+}

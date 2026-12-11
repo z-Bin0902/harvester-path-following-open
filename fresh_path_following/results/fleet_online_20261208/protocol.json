@@ -1,0 +1,20 @@
+{
+  "policy_seeds": [36713, 48247],
+  "training_environments": [[214189,214223,214237,214267,214279,214283],[235099,235111,235159,235171,235177,235181]],
+  "test_environments": [278017,278029],
+  "checkpoints_for_test": [0,3,6],
+  "training_rounds": 6,
+  "target_speed_mps": 2,
+  "sample_s": 0.2,
+  "minimum_training_seconds_per_vehicle_per_round": 900,
+  "training_distance_m": [4200,4750],
+  "geometries": ["Omega turn", "U turn", "S bend", "quarter turn", "straight"],
+  "arms": ["independent","shared"],
+  "shared_parameters": "Only the 16-dimensional terminal cost and its fit statistics. Each vehicle retains a separate online response model. All valid rows from the same tick enter one equally weighted fit before either new action.",
+  "test_protocol": "Paired, new environment and new noise stream for both chains and arms. Copies of checkpoints continue online in test; test experience never feeds training. No hyperparameter selection using test.",
+  "training_reentry": "One second continuously beyond 2 m or 90 degrees, or an invalid plant, ends the uninterrupted attempt. Training restarts at the last measured-progress station, logging the break. No update target crosses it. Test terminates on first failure. Training watchdog=route.length/1.10+90 s; test same.",
+  "load": "Eight to twelve alternating zero-order-hold load/unload steps planned at reference travel times in each route, low 40-350 kg / high 1500-2250 kg. Inter-event windows never overlap. No mass schedule supplied to learner.",
+  "recovery": "Absolute true header cross-track error <=0.05 m continuously to the end of the 6-second window, including at least one second. Planned exits missing because of failure count as misses.",
+  "predeclared_primary": ["uninterrupted completions/planned routes", "Omega long-arc coverage and RMS", "sustained returns/all planned Omega exits", "first six seconds after each payload shock", "full observed cross-track RMS and paired-common support"],
+  "shock_counterfactual": "At each reached test load step in the final-checkpoint shared arm, fork both vehicles and their online learners for 6 s, suppress only that step. Same starting state, sensor noise and subsequent paired feedback; discard branch data after window."
+}

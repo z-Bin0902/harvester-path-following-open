@@ -1,0 +1,355 @@
+{
+  "speed_mps": 2,
+  "Ts": 0.2,
+  "seeds": [
+    41921,
+    53077,
+    64109
+  ],
+  "scene_stream": 623107,
+  "scenes": [
+    {
+      "id": "s623107_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.442198,
+        "length": 45.716926,
+        "rowSpacing": 3.32228,
+        "transitionLength": 3.080071
+      },
+      "tire": 1.072468,
+      "wn": 2.412385,
+      "zeta": 0.75817,
+      "loads": [
+        671,
+        716,
+        1859,
+        1361
+      ],
+      "side_values": [
+        0,
+        0,
+        121,
+        -218,
+        -79,
+        -330,
+        0,
+        0
+      ],
+      "force_n": 1324,
+      "slow_phase": 3.636174,
+      "fast_phase": 1.120129,
+      "ey_m": 0.280138,
+      "heading_deg": 3.05316,
+      "seed": 2948217
+    },
+    {
+      "id": "s623107_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.790547,
+        "length": 37.632256,
+        "rowSpacing": 3.017249,
+        "transitionLength": 3.132487
+      },
+      "tire": 0.99393,
+      "wn": 1.688352,
+      "zeta": 0.817948,
+      "loads": [
+        131,
+        678,
+        1942,
+        976
+      ],
+      "side_values": [
+        0,
+        0,
+        -135,
+        173,
+        73,
+        140,
+        0,
+        0
+      ],
+      "force_n": 2960,
+      "slow_phase": 2.536811,
+      "fast_phase": 2.260075,
+      "ey_m": -0.183562,
+      "heading_deg": -5.016145,
+      "seed": 352971312
+    },
+    {
+      "id": "s623107_r0003",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.762225,
+        "length": 43.13037,
+        "rowSpacing": 3.147938,
+        "transitionLength": 2.887571
+      },
+      "tire": 1.14115,
+      "wn": 1.946224,
+      "zeta": 0.650331,
+      "loads": [
+        493,
+        1307,
+        1329,
+        1644
+      ],
+      "side_values": [
+        0,
+        0,
+        116,
+        -304,
+        -266,
+        -611,
+        0,
+        0
+      ],
+      "force_n": 2076,
+      "slow_phase": 5.267414,
+      "fast_phase": 3.345758,
+      "ey_m": 0.055779,
+      "heading_deg": 6.239177,
+      "seed": 242642477
+    },
+    {
+      "id": "s623107_r0004",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.457247,
+        "length": 35.687826,
+        "rowSpacing": 3.25287,
+        "transitionLength": 2.929348
+      },
+      "tire": 0.96564,
+      "wn": 1.975621,
+      "zeta": 0.805845,
+      "loads": [
+        298,
+        734,
+        1232,
+        1226
+      ],
+      "side_values": [
+        0,
+        0,
+        632,
+        -392,
+        -564,
+        -618,
+        0,
+        0
+      ],
+      "force_n": 1003,
+      "slow_phase": 3.969065,
+      "fast_phase": 2.406589,
+      "ey_m": -0.129668,
+      "heading_deg": -0.730483,
+      "seed": 340860187
+    }
+  ],
+  "pilot": {
+    "id": "s305814_r0001",
+    "turns": 2,
+    "geometry": {
+      "radius": 5.697687,
+      "length": 34.16715,
+      "rowSpacing": 3.322326,
+      "transitionLength": 3.016139
+    },
+    "tire": 1.030865,
+    "wn": 1.877913,
+    "zeta": 0.826676,
+    "loads": [
+      343,
+      820,
+      1254,
+      161
+    ],
+    "side_values": [
+      0,
+      0,
+      466,
+      86,
+      -296,
+      -293,
+      0,
+      0
+    ],
+    "force_n": 1939,
+    "slow_phase": 2.407892,
+    "fast_phase": 5.310665,
+    "ey_m": 0.410765,
+    "heading_deg": -7.973616,
+    "seed": 31400394
+  },
+  "learner": {
+    "random_scale": 0.004,
+    "ridge_act": 1e-05,
+    "ridge_body": [
+      0.0003,
+      0.001,
+      0.001
+    ],
+    "forgetting": 0.99,
+    "stride": 10,
+    "gamma": 0.985,
+    "horizon": 22,
+    "qy": 25,
+    "qh": 0.18,
+    "ru": 1200,
+    "probe_end": 4,
+    "probe_rad": 0.044,
+    "course_weight": 25
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "budgets": {
+    "none": 0,
+    "s02": 2,
+    "s06": 6,
+    "s20": 20,
+    "turn_in": 1000,
+    "turn_out": 1000,
+    "online": 1000
+  },
+  "decision": {
+    "whole_rms_cm": 15,
+    "each_arc_rms_cm": 15,
+    "each_exit_band_cm": 5,
+    "exit_window_s": 6,
+    "retention_s": 1,
+    "require_complete": true,
+    "require_zero_violations": true,
+    "group_pass": "All four routes pass in at least two of three initial random seeds per route"
+  },
+  "protocol": "Each route starts a new random policy with no previous data. The route, plant, seed, actuator, sensors, load and disturbances match within a comparison. After its budget expires a policy keeps the last committed gain. All policies receive the same initial external excitation. Every route is run continuously with no turn reset. Zero training on the pilot is transferred to the formal runs.",
+  "development": [
+    {
+      "id": "s305814_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.697687,
+        "length": 34.16715,
+        "rowSpacing": 3.322326,
+        "transitionLength": 3.016139
+      },
+      "tire": 1.030865,
+      "wn": 1.877913,
+      "zeta": 0.826676,
+      "loads": [
+        343,
+        820,
+        1254,
+        161
+      ],
+      "side_values": [
+        0,
+        0,
+        466,
+        86,
+        -296,
+        -293,
+        0,
+        0
+      ],
+      "force_n": 1939,
+      "slow_phase": 2.407892,
+      "fast_phase": 5.310665,
+      "ey_m": 0.410765,
+      "heading_deg": -7.973616,
+      "seed": 31400394
+    },
+    {
+      "id": "s305814_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.314727,
+        "length": 42.545506,
+        "rowSpacing": 3.164648,
+        "transitionLength": 3.09072
+      },
+      "tire": 1.000456,
+      "wn": 1.970497,
+      "zeta": 0.79378,
+      "loads": [
+        144,
+        178,
+        834,
+        1975
+      ],
+      "side_values": [
+        0,
+        0,
+        -264,
+        60,
+        84,
+        48,
+        0,
+        0
+      ],
+      "force_n": 2366,
+      "slow_phase": 6.135726,
+      "fast_phase": 4.888558,
+      "ey_m": -0.196616,
+      "heading_deg": 4.842608,
+      "seed": 115484392
+    }
+  ],
+  "candidates": [
+    [
+      200,
+      5
+    ],
+    [
+      200,
+      25
+    ],
+    [
+      200,
+      100
+    ],
+    [
+      600,
+      5
+    ],
+    [
+      600,
+      25
+    ],
+    [
+      600,
+      100
+    ],
+    [
+      1200,
+      5
+    ],
+    [
+      1200,
+      25
+    ],
+    [
+      1200,
+      100
+    ]
+  ],
+  "selection": "Maximize number passing the registered engineering gates on the two development cases, then retained exits, then minimize the mean preregistered completion-penalized tracking score; break ties by candidate registration order. Evaluate on a new route stream.",
+  "old_ru": 1500,
+  "design": "The same random policy is improved on the opening straight and then drives unchanged throughout the first turn and its six-second exit. A shadow model uses the applied actions and identical measurements. At the common fork only the adopt arm switches to the shadow policy. Both stop improving after the fork. Also test the previous objective on exactly these routes and seeds."
+}

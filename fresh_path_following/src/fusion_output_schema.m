@@ -1,0 +1,16 @@
+function s=fusion_output_schema()
+%FUSION_OUTPUT_SCHEMA Trace of base, residual, physical histories and feedback.
+s.schema_code=5101;
+s.names={'schemaCode','time_s','tick','base_command_rad','actor_normalized', ...
+    'requested_residual_rad','admissible_residual_rad','alpha_used','alpha_next', ...
+    'weighted_correction_rad','command_rad','previous_applied_rad', ...
+    'mpc_lastU_next_rad','previous_measured_delta_rad','theta_source_code', ...
+    'mhe_state_used','residual_enabled','residual_projected','base_projection_rad', ...
+    'disabled_code','trust_window_count','trust_rms'};
+for k=1:4, s.names{end+1}=sprintf('theta_control_%d',k); end
+for k=1:4, s.names{end+1}=sprintf('state_control_%d',k); end
+for k=1:10, s.names{end+1}=sprintf('actor_observation_%d',k); end
+s.width=numel(s.names);
+for k=1:s.width, s.index.(s.names{k})=k; end
+s.theta=23:26; s.xi=27:30; s.observation=31:40;
+end

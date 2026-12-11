@@ -1,0 +1,12 @@
+{
+  "training_runs": 48,
+  "planned_probes": 144,
+  "budget_not_reached": 8,
+  "actual_probe_runs": 136,
+  "violations": 0,
+  "fallbacks": 0,
+  "actuator_echo": 0.0,
+  "prefix_pairs": 48,
+  "maximum_prefix_difference": 0.0,
+  "original_end_exclusion_m": 25
+}

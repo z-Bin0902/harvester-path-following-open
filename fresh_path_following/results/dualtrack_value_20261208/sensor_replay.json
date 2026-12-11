@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "model",
+    "ticks": 1838,
+    "maximum_replay_difference": 0,
+    "maximum_measured_stage_cost_difference": 3.5527136788005009E-15
+  },
+  {
+    "arm": "critic",
+    "ticks": 1838,
+    "maximum_replay_difference": 0,
+    "maximum_measured_stage_cost_difference": 7.1054273576010019E-15
+  },
+  {
+    "arm": "active",
+    "ticks": 1838,
+    "maximum_replay_difference": 0,
+    "maximum_measured_stage_cost_difference": 3.5527136788005009E-15
+  },
+  {
+    "arm": "both",
+    "ticks": 1838,
+    "maximum_replay_difference": 0,
+    "maximum_measured_stage_cost_difference": 7.1054273576010019E-15
+  }
+]

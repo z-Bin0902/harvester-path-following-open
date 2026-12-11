@@ -1,0 +1,318 @@
+{
+  "starting_policy": {
+    "file": "results/rl13_shared_omega_20261130/candidate.mat",
+    "sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c"
+  },
+  "actor": {
+    "file": "results/rl13_shared_omega_20261130/ppo/u15/actor.json",
+    "sha256": "e4503a76b6ec567eeddfd56ab5a68ca2dc21ffe9631d423dc927125229e249b2"
+  },
+  "learner": {
+    "window": 20,
+    "min_samples": 4,
+    "gamma": 0.97,
+    "sigma": 0.07,
+    "epochs": 3,
+    "clip": 0.2,
+    "learning_rate": 0.004,
+    "max_kl": 0.018,
+    "max_head_norm": 0.12
+  },
+  "old_error": {
+    "initial": 0.2,
+    "cap": 0.8,
+    "window": 3,
+    "weights": [
+      1,
+      4
+    ],
+    "threshold": 0.5,
+    "eta": 0.1,
+    "timing": "use current alpha, update for next sample"
+  },
+  "preview": {
+    "speed_low_mps": 1.25,
+    "speed_high_mps": 2.0,
+    "max_alpha": 0.8,
+    "preview_samples": 13,
+    "speed": "linear clipped measured speed",
+    "curvature": "max(0,min(sign(k0)*k)/max(abs(k))) over current plus thirteen forward samples; zero on a straight",
+    "slew": "immediate decrease; at most 0.8/13 increase per 0.2 s"
+  },
+  "half": 0.5,
+  "scales": {
+    "2.0": 0.3114818980211695,
+    "0.8": 1.881673761666466,
+    "1.0": 1.699603970490948,
+    "1.25": 1.2589539053092853
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "side_shape": [
+    0,
+    0,
+    1,
+    0.35,
+    -0.72,
+    0.58,
+    0,
+    0
+  ],
+  "seeds": [
+    12761,
+    23063,
+    34919,
+    45137,
+    56209
+  ],
+  "families": [
+    "fusion",
+    "rl"
+  ],
+  "train": [
+    "T1_L",
+    "T2_O",
+    "T3_S",
+    "T4_O"
+  ],
+  "evaluation": [
+    "E1_O",
+    "E2_R"
+  ],
+  "checkpoints": [
+    0,
+    2,
+    4
+  ],
+  "scenes": {
+    "T1_L": {
+      "id": "T1_L",
+      "route": "T1_L",
+      "round": 1,
+      "condition": "gap",
+      "path": "turn_left",
+      "geometry": {
+        "radius": 5.473182,
+        "leadIn": 18.61,
+        "leadOut": 20.16
+      },
+      "speed_mps": 1.25,
+      "s0": 2.0,
+      "ey_m": -0.1995,
+      "heading_deg": 3.478,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170710,
+      "noise_seed": 0,
+      "nom_tire": 1.08432,
+      "controller_level": 1,
+      "tire": 1.03584,
+      "wn": 2.0706,
+      "zeta": 0.63104,
+      "loads": [
+        410,
+        742,
+        1005,
+        1347
+      ],
+      "side_n": 468,
+      "force_n": 1420,
+      "slow_phase": 0.32,
+      "fast_phase": 0.94
+    },
+    "T2_O": {
+      "id": "T2_O",
+      "route": "T2_O",
+      "round": 1,
+      "condition": "gap",
+      "path": "compound_omega",
+      "geometry": {
+        "radius": 5.581724,
+        "length": 34.16,
+        "rowSpacing": 3.107,
+        "transitionLength": 2.937
+      },
+      "speed_mps": 2.0,
+      "s0": 2.0,
+      "ey_m": 0.2109,
+      "heading_deg": -3.6848,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170711,
+      "noise_seed": 0,
+      "nom_tire": 1.12024,
+      "controller_level": 1,
+      "tire": 1.0149,
+      "wn": 2.01168,
+      "zeta": 0.68034,
+      "loads": [
+        629,
+        983,
+        1032,
+        1465
+      ],
+      "side_n": -552,
+      "force_n": 1832,
+      "slow_phase": 1.0,
+      "fast_phase": 1.5099999999999998
+    },
+    "T3_S": {
+      "id": "T3_S",
+      "route": "T3_S",
+      "round": 2,
+      "condition": "gap",
+      "path": "s_bend",
+      "geometry": {
+        "radius": 5.638417,
+        "leadIn": 15.92,
+        "insert": 17.14,
+        "leadOut": 20.08
+      },
+      "speed_mps": 1.0,
+      "s0": 2.0,
+      "ey_m": -0.2223,
+      "heading_deg": 3.8916,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170712,
+      "noise_seed": 0,
+      "nom_tire": 1.126048,
+      "controller_level": 2,
+      "tire": 0.96915,
+      "wn": 1.8306,
+      "zeta": 0.72964,
+      "loads": [
+        812,
+        1129,
+        1416,
+        1742
+      ],
+      "side_n": -656,
+      "force_n": 1840,
+      "slow_phase": 1.6800000000000002,
+      "fast_phase": 2.08
+    },
+    "T4_O": {
+      "id": "T4_O",
+      "route": "T4_O",
+      "round": 3,
+      "condition": "gap",
+      "path": "compound_omega",
+      "geometry": {
+        "radius": 5.746239,
+        "length": 35.82,
+        "rowSpacing": 3.185,
+        "transitionLength": 2.981
+      },
+      "speed_mps": 2.0,
+      "s0": 2.0,
+      "ey_m": -0.2451,
+      "heading_deg": 4.3052,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170713,
+      "noise_seed": 0,
+      "nom_tire": 1.146954,
+      "controller_level": 3,
+      "tire": 0.941364,
+      "wn": 1.60844,
+      "zeta": 0.82824,
+      "loads": [
+        1166,
+        1555,
+        1874,
+        2213
+      ],
+      "side_n": 843,
+      "force_n": 2462,
+      "slow_phase": 2.36,
+      "fast_phase": 2.65
+    },
+    "E1_O": {
+      "id": "E1_O",
+      "route": "E1_O",
+      "round": 1,
+      "condition": "gap",
+      "path": "compound_omega",
+      "geometry": {
+        "radius": 5.603851,
+        "length": 36.24,
+        "rowSpacing": 3.152,
+        "transitionLength": 2.963
+      },
+      "speed_mps": 2.0,
+      "s0": 2.0,
+      "ey_m": 0.2109,
+      "heading_deg": -3.6848,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170714,
+      "noise_seed": 0,
+      "nom_tire": 1.122582,
+      "controller_level": 1,
+      "tire": 1.01184,
+      "wn": 2.01762,
+      "zeta": 0.68034,
+      "loads": [
+        643,
+        1004,
+        1054,
+        1496
+      ],
+      "side_n": -567,
+      "force_n": 1854,
+      "slow_phase": 3.04,
+      "fast_phase": 3.2199999999999998
+    },
+    "E2_R": {
+      "id": "E2_R",
+      "route": "E2_R",
+      "round": 2,
+      "condition": "gap",
+      "path": "turn_right",
+      "geometry": {
+        "radius": 5.524138,
+        "leadIn": 17.76,
+        "leadOut": 21.38
+      },
+      "speed_mps": 1.25,
+      "s0": 2.0,
+      "ey_m": 0.2337,
+      "heading_deg": -4.0984,
+      "sensor": "SENS-IDEAL-SYNC",
+      "seed": 4170715,
+      "noise_seed": 0,
+      "nom_tire": 1.098175,
+      "controller_level": 2,
+      "tire": 1.002892,
+      "wn": 1.8972,
+      "zeta": 0.71978,
+      "loads": [
+        920,
+        1324,
+        1355,
+        1840
+      ],
+      "side_n": 725,
+      "force_n": 2068,
+      "slow_phase": 3.72,
+      "fast_phase": 3.7899999999999996
+    }
+  },
+  "source_protocol_sha256": "6745363df218acd61cca40d3f0ece950e9dab8a8af12d07c49ef22be1e7fbca8",
+  "heldout_check": "All six radii disjoint from each other and from prior registered protocol/geometry manifests.",
+  "learning": "Five paired exploration seeds. In each chain, learn the 65 output-layer coefficients on four successive routes. Every next route inherits the last causally available head. The trust radius remains anchored at released PPO15. Each vehicle, estimator and window start afresh on a new route. Initial checkpoint shared across seeds.",
+  "test": "After 0, 2 and 4 training routes, run a separate deterministic copy from each checkpoint on both fixed routes; no exploration or updates in these copies. Test data never enter the chain. MHE-MPC on the same two routes.",
+  "score": "Sum of all measured, undiscounted prefix-cost increments, minus 1000 times the released speed scale on failure to finish. If an exception has no logged reward, the observed sum is zero. Also publish raw return, completions, incidents, RMS and six-second exit recovery. No terminal penalty is added to online training.",
+  "clock": "Count completed native 0.2 s transitions up to logical termination. Without a logical stop use the last committed learner tick. Unknown termination carries the previous head unchanged. Never count evaluation steps.",
+  "aggregation": "Equal route weights within seed. Show individual evaluation points at true training steps; checkpoint mean x is mean actual training steps. Vertical spread is sample SD across five seeds. No smoothing, no checkpoint selection."
+}

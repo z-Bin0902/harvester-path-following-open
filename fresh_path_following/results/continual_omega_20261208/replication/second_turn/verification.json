@@ -1,0 +1,5 @@
+{
+  "pairs": 24,
+  "identical_state_and_actions_through_gate": true,
+  "max_paired_command_error_rad": 0
+}

@@ -1,0 +1,15 @@
+{
+  "main": 144,
+  "branches": 72,
+  "probes": 288,
+  "archive_pairs": 12,
+  "archive_max_difference": 0.0,
+  "fork_pair_checks": 48,
+  "fork_prefix_max_difference": 0.0,
+  "physical_stops": 50,
+  "fallbacks": 0,
+  "command_violations": 0,
+  "maximum_actuator_echo": 0.0,
+  "numeric_or_missing": 0,
+  "budget_not_reached": 2
+}

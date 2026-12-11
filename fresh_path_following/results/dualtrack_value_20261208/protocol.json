@@ -1,0 +1,19 @@
+{
+  "development_roads": [16011, 24049, 36319],
+  "development_seed": 41257,
+  "old_roads": [17333, 31991, 58271, 79133],
+  "old_seeds": [34123, 54881, 81931],
+  "new_roads": [102181, 116593, 138239, 157271],
+  "new_seeds": [46337, 62773, 90149],
+  "arms": ["model", "critic", "active", "both"],
+  "critic_weights_for_development": [0.35, 1.0],
+  "explore_cost_margins_for_development": [0.035, 0.14],
+  "selection": "Use all three development six-turn adverse cases. For critic and exploration independently rank by completed trips, accepted trips, retained exits, over-threshold arcs, then completed aggregate long-arc RMS. No new-road result is inspected until both settings and source hashes are recorded.",
+  "full": "All four arms, six uninterrupted turns at 2.0 m/s. Historical and new roads in adverse conditions, 3 seeds per road. New mechanical-mismatch firm roads use the same 3 seeds as a precision control. Evaluate all planned trials/exits with legacy physical scoring.",
+  "branch": "On each adverse old and new road and each seed, shadow-learn the value during the original controller's first bend. At its exact complete exit (first control sample after crossing), clone the full vehicle, navigation history, planner, online model, and action/observation history. Compare zero terminal value, fixed value saved upon first bend entry, and fixed value learned through exit. All continue the same dynamics learner, with passive exploration. Score turn two only. Share the indexed noise sequence and private world map.",
+  "budgets_s": [0, 10, 20, 60, 120, 240],
+  "budget": "Evaluate a frozen copy of every new adverse full-run arm at each achieved budget on the same six-turn vehicle and route with an independent initial state and noise stream (seed + 27183), resetting transient controller state. No updates or exploration during probe. An unachieved budget counts as failure. Probe time is excluded from learning exposure. Measure fraction meeting existing strict criterion; group target is at least 9/12. Also report nonmonotone performance and censored cases.",
+  "example": "First new adverse road and first new seed. No choice based on effect size.",
+  "discount": 0.985,
+  "td_steps": 12
+}

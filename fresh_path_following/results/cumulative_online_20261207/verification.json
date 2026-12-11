@@ -1,0 +1,16 @@
+{
+  "runs": 86,
+  "train": 40,
+  "eval": 46,
+  "updates": 496,
+  "changes_used_in_chain": 496,
+  "verified_native_runs": 86,
+  "total_training_transitions": 10795,
+  "actor_batches_with_gradient_check": 40,
+  "max_gradient_error": 2.6011381937252054e-10,
+  "max_head_replay_error": 1.199040866595169e-14,
+  "max_reward_replay_error": 7.993605777301127e-14,
+  "max_actuator_replay_rad": 1.0269562977782698e-15,
+  "max_fusion_mix_rad": 4.996003610813204e-16,
+  "protocol_sha256": "fffb26497cf1be39edc67b546bdae92ef58fad3cc5f94a575267e697c6dea97a"
+}

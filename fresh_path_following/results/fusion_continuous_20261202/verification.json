@@ -1,0 +1,16 @@
+{
+  "runs": 56,
+  "completed": 56,
+  "planned_turns": 112,
+  "observed_6s_exits": 112,
+  "native_fusion_runs": 32,
+  "fusion_ticks": 18347,
+  "mixed_ticks": 16089,
+  "distinct_mixed_ticks": 14740,
+  "actuator_intervals": 18315,
+  "worst_command_residual_rad": 9.575673587391975e-15,
+  "worst_actuator_shaper_residual_rad": 4.464880150267803e-06,
+  "max_header_residual_m": 6.576683642123271e-14,
+  "max_weight_residual": 5.551115123125783e-16,
+  "max_actor_residual": 4.861173229508964e-07
+}

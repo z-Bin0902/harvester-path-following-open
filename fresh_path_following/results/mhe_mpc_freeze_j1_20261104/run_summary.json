@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "step": "extract",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 12.64383602142334,
+      "status": "RETURNED"
+    },
+    {
+      "step": "reg_mp5h_k4_s16",
+      "passed": true,
+      "comparison": {
+        "truth_max_abs_difference": 0,
+        "controller_max_abs_difference": 0,
+        "applied_max_abs_difference": 0,
+        "mhe_estimate_max_abs_difference": 0,
+        "actuator_max_abs_difference": 0,
+        "passed": true
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 148.90665078163147,
+      "status": "RETURNED"
+    },
+    {
+      "step": "reg_mpg_k3_s01",
+      "passed": true,
+      "comparison": {
+        "truth_max_abs_difference": 0,
+        "controller_max_abs_difference": 0,
+        "applied_max_abs_difference": 0,
+        "mhe_estimate_max_abs_difference": 0,
+        "actuator_max_abs_difference": 0,
+        "passed": true
+      },
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 92.68538689613342,
+      "status": "RETURNED"
+    }
+  ],
+  "stop_reason": "",
+  "src_unchanged_during_run": true,
+  "matlab_ledger_seconds": 274.2158169746399,
+  "cap_seconds": 600
+}

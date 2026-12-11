@@ -1,0 +1,7 @@
+{
+  "runs": 48,
+  "identical_prefix_pairs": 24,
+  "min_common_ticks": 2,
+  "max_common_ticks": 10,
+  "no_new_probe": true
+}

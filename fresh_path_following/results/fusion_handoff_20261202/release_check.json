@@ -1,0 +1,12 @@
+{
+  "independent_case_phase_scores": 288,
+  "maximum_rms_difference_cm": 2.842170943040401e-14,
+  "full_route_command_samples": 4643,
+  "full_route_mixed_samples": 4497,
+  "full_route_max_command_error_rad": 5.551115123125783e-16,
+  "native_continuous_operating_points": 80,
+  "valid_png": 20,
+  "valid_svg": 20,
+  "actual_track_and_error_plots": 16,
+  "checked_local_links": 46
+}

@@ -1,0 +1,80 @@
+{
+  "checked_initial_states": 112,
+  "shared_synchronous_vehicle_ticks": 313115,
+  "shared_valid_value_rows": 626793,
+  "both_vehicles_contributed_same_tick": 312779,
+  "largest_shared_sync_difference": 0,
+  "final_training_counters": {
+    "chain1/independent": {
+      "local_samples": [
+        65752,
+        66049
+      ],
+      "value_rows": [
+        65686,
+        65983
+      ],
+      "value_updates": [
+        6567,
+        6597
+      ]
+    },
+    "chain1/shared": {
+      "local_samples": [
+        65756,
+        66054
+      ],
+      "value_rows": [
+        131678,
+        131678
+      ],
+      "value_updates": [
+        6597,
+        6597
+      ]
+    },
+    "chain2/independent": {
+      "local_samples": [
+        65989,
+        66209
+      ],
+      "value_rows": [
+        65923,
+        66143
+      ],
+      "value_updates": [
+        6591,
+        6613
+      ]
+    },
+    "chain2/shared": {
+      "local_samples": [
+        65989,
+        66212
+      ],
+      "value_rows": [
+        132069,
+        132069
+      ],
+      "value_updates": [
+        6613,
+        6613
+      ]
+    }
+  },
+  "worst_shared_final": {
+    "chain": 1,
+    "arm": "shared",
+    "round": 6,
+    "environment": 278029,
+    "vehicle": "双履带",
+    "first_20s_cm": 14.995076820170768,
+    "first_minute_cm": 9.134171095447858,
+    "after_15min_cm": 8.876387039631283,
+    "time": 1899.2,
+    "station_m": 3816.7029035791293,
+    "signed_cm": 151.25147892207454,
+    "section": "Ω 掉头"
+  },
+  "supplement_checkpoints_sha256_unchanged": 4
+}

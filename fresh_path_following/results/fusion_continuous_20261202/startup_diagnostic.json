@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "status": "NOT_STARTED_AWAITING_MATHWORKS_EMAIL_REVERIFICATION",
+  "registered_conditions": 8,
+  "planned_runs": 56,
+  "launched_simulations": 0,
+  "completed_simulations": 0,
+  "planned_exits": 112,
+  "observed_exits": 0,
+  "controller_failures_observable": false,
+  "protocol_sha256": "bc3eb5bd9583d5395950f624d7beae8c2339a3938209999e24c83a3c55ebf675",
+  "matlab_version_target": "R2026b",
+  "startup_attempts": [
+    {
+      "record": "workers/session01/end.json",
+      "stage": "sandbox MATLAB startup",
+      "workers_ready": 0,
+      "detail": "Incompatible processor. This Qt build requires the following features: neon"
+    },
+    {
+      "record": "workers/session02/end.json",
+      "stage": "native MATLAB startup outside sandbox",
+      "workers_ready": 0,
+      "detail": "No ready.json or simulation request before process exit"
+    }
+  ],
+  "single_matlab_probe": {
+    "command": "matlab -singleCompThread -batch \"disp(version); disp(license('test','Simulink'));\"",
+    "exit_code": 1,
+    "batch_output": ""
+  },
+  "local_authentication_log": "MathWorksServiceHost_client-v1_20261202_3262.log",
+  "authentication_error_excerpt": "std::exception::what: 428: Email to be reverified. (428)",
+  "mathworks_shared_engine_sessions": [],
+  "matlab_main_processes_after_probe": 0,
+  "external_dependency": "User currently unable to reverify email."
+}

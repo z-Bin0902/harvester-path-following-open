@@ -1,0 +1,2 @@
+﻿section,case,arm,path,termination,complete,fallback,faults,violations
+train,T1,critic,runs/train/critic/s17831/t1,SIMULATION_EXCEPTION,False,,,

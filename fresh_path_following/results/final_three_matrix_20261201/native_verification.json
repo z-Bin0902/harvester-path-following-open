@@ -1,0 +1,21 @@
+{
+  "new_raw": 2124,
+  "unique_sha256": 2124,
+  "all_input_hashes_verified": true,
+  "total_native_bytes": 17663009458,
+  "verified_frozen_mpc_configurations": 1416,
+  "H_records": 288,
+  "H_both_logged": 287,
+  "H_identical_series": 287,
+  "H_changed_completion": 0,
+  "H_max_common_ey_m": 0.0,
+  "unrounded_wave_cases": 128,
+  "preliminary_rounded_runs": 12,
+  "largest_preliminary_difference_cm": 0.0023073473122497967,
+  "predictor_only_rl_max_ey_m": 0.0,
+  "predictor_only_rl_max_command_rad": 0.0,
+  "terminations_by_cause": {
+    "REFERENCE_INVALID": 33,
+    "ODE_SOLVER_NONCONVERGENCE": 1
+  }
+}

@@ -1,0 +1,9 @@
+﻿id,arm,version_first_exit,version_second_entry
+R1_O_nom,rl_online,9,13
+R1_O_nom,fusion_online,8,11
+R1_O_gap,rl_online,,
+R1_O_gap,fusion_online,8,11
+R3_O_nom,rl_online,9,14
+R3_O_nom,fusion_online,8,12
+R3_O_gap,rl_online,,
+R3_O_gap,fusion_online,,

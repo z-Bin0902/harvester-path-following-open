@@ -1,0 +1,20 @@
+{
+  "states": 16,
+  "registered_states": 16,
+  "baseline_routes": 32,
+  "baseline_arrivals": 32,
+  "diagonal_replays": 16,
+  "timing_replays": 64,
+  "independently_checked_RL_actions": 15135,
+  "maximum_action_error": 5.376677970070354e-07,
+  "maximum_weight_error": 8.881784197001252e-16,
+  "maximum_applied_command_error_rad": 5.134781488891349e-14,
+  "max_first_state_diff": 0.0,
+  "max_internal_state_difference": 0.0,
+  "max_prefix_signal_difference": 0.0,
+  "min_public_state_elements": 9863,
+  "maximum_diagonal_lateral_difference_cm": 0.0,
+  "maximum_diagonal_command_difference_deg": 0.0,
+  "maximum_step_deg": 3.2000000000001445,
+  "maximum_wheel_rate_deg_s": 16
+}

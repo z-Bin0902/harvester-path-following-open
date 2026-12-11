@@ -1,0 +1,20 @@
+{
+  "independent": {
+    "peak_signed_cm": 31.02952321836768,
+    "time": 1898.18,
+    "station_m": 3813.561330961762,
+    "relative_to_exit_s": -2.230335532690333,
+    "long_end_station_m": 3803.1350047455003,
+    "full_exit_station_m": 3818.1449560706865,
+    "return_s": null
+  },
+  "shared": {
+    "peak_signed_cm": 151.5679674171828,
+    "time": 1899.29,
+    "station_m": 3816.8948131323223,
+    "relative_to_exit_s": -0.5986075615685422,
+    "long_end_station_m": 3803.1350047455003,
+    "full_exit_station_m": 3818.1449560706865,
+    "return_s": 4.530142343851139
+  }
+}

@@ -1,0 +1,137 @@
+function varargout = mhe_actuator_identify(action, cfg, varargin)
+%MHE_ACTUATOR_IDENTIFY Causal sliding-window steering-actuator identification.
+% Opt-in companion of the joint MHE (2026-10-23 design). From the command
+% applied on each prior tick and the measured steering angle it fits the
+% ANMPC second-order actuator structure
+%   deltaDDot = wn^2*(u + offset - delta) - 2*zeta*wn*deltaDot,
+% with the declared slew and angle limits, by bounded nonlinear least
+% squares over the last cfg.windowTicks ticks. Updates run every
+% cfg.updateEvery ticks and only when the command range in the window is at
+% least cfg.minCommandRange; otherwise the last accepted estimate is held.
+% The structure intentionally omits the Plant play state: the identified
+% values are the effective parameters of the model the MPC actually uses.
+%   cfg = mhe_actuator_identify("config", nominal)
+%   s   = mhe_actuator_identify("init", cfg)
+%   v   = mhe_actuator_identify("pack", cfg, s)
+%   s   = mhe_actuator_identify("unpack", cfg, v)
+%   [s, estimate] = mhe_actuator_identify("step", cfg, s, uPrev, deltaMeas)
+%   estimate = mhe_actuator_identify("estimate", cfg, s)
+%   r   = mhe_actuator_identify("simulate", cfg, p, u, delta0, deltaDot0)
+switch string(action)
+    case "config"
+        varargout = {configure(cfg)};
+    case "init"
+        varargout = {initState(cfg)};
+    case "pack"
+        s = varargin{1};
+        varargout = {[s.count; s.ticksSinceUpdate; s.updates; double(s.valid); ...
+            s.params; s.fitRms; s.excitation; s.u; s.delta]};
+    case "unpack"
+        v = varargin{1}; n = cfg.windowTicks;
+        s.count = v(1); s.ticksSinceUpdate = v(2); s.updates = v(3);
+        s.valid = v(4) > .5; s.params = v(5:8); s.fitRms = v(9);
+        s.excitation = v(10); s.u = v(11:10+n); s.delta = v(11+n:11+2*n);
+        varargout = {s};
+    case "step"
+        [varargout{1:2}] = step(cfg, varargin{:});
+    case "estimate"
+        s = varargin{1};
+        varargout = {estimateVector(s, min(s.count - 1, cfg.windowTicks))};
+    case "simulate"
+        varargout = {simulate(cfg, varargin{:})};
+    otherwise
+        error('PFCS:MheActuator:Action', 'Unknown actuator-identification action.');
+end
+end
+
+function cfg = configure(nominal)
+cfg.schema = "PFCS_MHE_ACTUATOR_CONFIG_V1";
+cfg.Ts = nominal.Ts;
+cfg.windowTicks = 75;                 % 15 s at 5 Hz
+cfg.minTicks = 25;                    % 5 s before the first attempt
+cfg.updateEvery = 5;                  % one attempt per second
+cfg.minCommandRange = deg2rad(2.0);   % excitation gate on the command
+cfg.substeps = 20;
+cfg.rate = nominal.rate;              % declared slew, not identified here
+cfg.angleMax = nominal.angleMax;
+cfg.nominal = [nominal.wn; nominal.zeta; 0];
+cfg.lower = [1.0; 0.2; -deg2rad(3)];
+cfg.upper = [4.0; 1.0; deg2rad(3)];
+cfg.maxFitRms = deg2rad(1.0);         % reject fits worse than 1 deg RMS
+cfg.maxIterations = 40;
+end
+
+function s = initState(cfg)
+s.count = 0; s.ticksSinceUpdate = 0; s.updates = 0; s.valid = false;
+s.params = [cfg.nominal; cfg.rate];
+s.fitRms = NaN; s.excitation = 0;
+s.u = zeros(cfg.windowTicks, 1); s.delta = zeros(cfg.windowTicks + 1, 1);
+end
+
+function [s, estimate] = step(cfg, s, uPrev, deltaMeas)
+% uPrev was applied over the interval that ended at this tick's deltaMeas.
+n = cfg.windowTicks;
+if s.count == 0
+    s.delta(end) = deltaMeas;
+else
+    s.u = [s.u(2:end); uPrev];
+    s.delta = [s.delta(2:end); deltaMeas];
+end
+s.count = s.count + 1;                % ticks consumed (unbounded)
+s.ticksSinceUpdate = s.ticksSinceUpdate + 1;
+available = min(s.count - 1, n);      % recorded intervals in the window
+if available >= cfg.minTicks && mod(s.count - 1, cfg.updateEvery) == 0
+    u = s.u(end-available+1:end); delta = s.delta(end-available:end);
+    s.excitation = max(u) - min(u);
+    if s.excitation >= cfg.minCommandRange
+        [p, fitRms, ok] = fit(cfg, u, delta, s.params(1:3));
+        s.fitRms = fitRms;
+        if ok
+            s.params(1:3) = p(1:3); s.valid = true;
+            s.updates = s.updates + 1; s.ticksSinceUpdate = 0;
+        end
+    end
+end
+estimate = estimateVector(s, available);
+end
+
+function estimate = estimateVector(s, available)
+schema = mhe_actuator_output_schema();
+estimate = zeros(schema.estimateWidth, 1);
+estimate(1) = schema.schema_code; estimate(2) = double(s.valid);
+estimate(3:6) = [s.params(1); s.params(2); s.params(4); s.params(3)];
+estimate(7) = rad2deg(s.fitRms); estimate(8) = rad2deg(s.excitation);
+estimate(9) = s.ticksSinceUpdate; estimate(10) = s.updates;
+estimate(11) = max(available, 0);
+end
+
+function [p, fitRms, ok] = fit(cfg, u, delta, start)
+deltaDot0 = (delta(2) - delta(1)) / cfg.Ts;
+x0 = [min(max(start, cfg.lower), cfg.upper); deltaDot0];
+lb = [cfg.lower; -cfg.rate]; ub = [cfg.upper; cfg.rate];
+options = optimoptions('lsqnonlin', 'Display', 'off', ...
+    'Algorithm', 'trust-region-reflective', 'MaxIterations', cfg.maxIterations, ...
+    'FunctionTolerance', 1e-12, 'StepTolerance', 1e-10);
+residual = @(q) simulate(cfg, q(1:3), u, delta(1), q(4)) - delta(2:end);
+[p, ~, r, exitflag] = lsqnonlin(residual, x0, lb, ub, options);
+fitRms = sqrt(mean(r.^2));
+ok = exitflag > 0 && all(isfinite(p)) && fitRms <= cfg.maxFitRms;
+end
+
+function out = simulate(cfg, p, u, delta0, deltaDot0)
+% Semi-implicit Euler on a Ts/substeps grid; angle at every tick end.
+wn = p(1); zeta = p(2); offset = p(3);
+h = cfg.Ts / cfg.substeps; d = delta0; w = deltaDot0;
+out = zeros(numel(u), 1);
+for k = 1:numel(u)
+    for j = 1:cfg.substeps
+        acc = wn^2 * (u(k) + offset - d) - 2 * zeta * wn * w;
+        if (w >= cfg.rate && acc > 0) || (w <= -cfg.rate && acc < 0), acc = 0; end
+        w = min(max(w + h * acc, -cfg.rate), cfg.rate);
+        d = d + h * w;
+        if d > cfg.angleMax, d = cfg.angleMax; w = min(w, 0); end
+        if d < -cfg.angleMax, d = -cfg.angleMax; w = max(w, 0); end
+    end
+    out(k) = d;
+end
+end

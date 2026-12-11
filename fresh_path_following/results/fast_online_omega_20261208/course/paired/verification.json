@@ -1,0 +1,123 @@
+{
+  "pairs": 12,
+  "runs": 48,
+  "max_native_command_difference_rad": 0,
+  "faults": 0,
+  "fallbacks": 0,
+  "violations": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "by_pair": [
+    {
+      "case": "s623107_r0001",
+      "seed": 41921,
+      "fork_s": 48.800000000000004,
+      "truth_times": 9252,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0001",
+      "seed": 53077,
+      "fork_s": 49.0,
+      "truth_times": 9229,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0001",
+      "seed": 64109,
+      "fork_s": 49.2,
+      "truth_times": 9208,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0002",
+      "seed": 41921,
+      "fork_s": 46.6,
+      "truth_times": 8573,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0002",
+      "seed": 53077,
+      "fork_s": 46.400000000000006,
+      "truth_times": 8517,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0002",
+      "seed": 64109,
+      "fork_s": 46.400000000000006,
+      "truth_times": 8593,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0003",
+      "seed": 41921,
+      "fork_s": 48.400000000000006,
+      "truth_times": 8623,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0003",
+      "seed": 53077,
+      "fork_s": 49.0,
+      "truth_times": 9546,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0003",
+      "seed": 64109,
+      "fork_s": 49.0,
+      "truth_times": 9143,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0004",
+      "seed": 41921,
+      "fork_s": 44.6,
+      "truth_times": 8965,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0004",
+      "seed": 53077,
+      "fork_s": 44.800000000000004,
+      "truth_times": 9128,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    },
+    {
+      "case": "s623107_r0004",
+      "seed": 64109,
+      "fork_s": 44.400000000000006,
+      "truth_times": 9075,
+      "pre_fork_all_truth_max_abs": 0.0,
+      "fork_all_truth_max_abs": 0.0,
+      "fork_18_state_max_abs": 0.0
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "episodes": 112,
+  "training_pairs": 24,
+  "training_length": [
+    4238.872513147536,
+    4645.706442133715
+  ],
+  "training_actual": [
+    4238.81502122372,
+    4648.365810033478
+  ],
+  "training_minutes": [
+    35.15,
+    38.70666666666667
+  ],
+  "training_steps": [
+    10545,
+    11612
+  ],
+  "train_completions": 48,
+  "training_jumps": 544,
+  "training_jump_range": [
+    1215,
+    2190
+  ],
+  "omega_range": [
+    5,
+    11
+  ],
+  "invalid": 0,
+  "reentries": 0,
+  "violations": 0,
+  "max_echo": 0.0,
+  "projected_cm": 3.0468072509393096e-11,
+  "replay_xy_m": 2.2737367544323206e-13,
+  "mass_kg": 9.094947017729282e-13,
+  "heldout": [
+    {
+      "stage": "留出",
+      "round": 0,
+      "arm": "independent",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.1270157746913405,
+      "arc_cm": 5.784566679179086,
+      "max_peak_cm": 56.225397963221546,
+      "arc_pass": 40,
+      "retained": 28,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 0,
+      "arm": "independent",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.42560179486084,
+      "arc_cm": 13.234303031385297,
+      "max_peak_cm": 92.80805123855232,
+      "arc_pass": 29,
+      "retained": 16,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 0,
+      "arm": "shared",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.447180439754565,
+      "arc_cm": 6.110282000584125,
+      "max_peak_cm": 54.40813389529453,
+      "arc_pass": 40,
+      "retained": 28,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 0,
+      "arm": "shared",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.574916903120993,
+      "arc_cm": 13.504505276166398,
+      "max_peak_cm": 95.65497552920007,
+      "arc_pass": 29,
+      "retained": 14,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 3,
+      "arm": "independent",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.901296522902615,
+      "arc_cm": 6.100165516038468,
+      "max_peak_cm": 158.42856582735968,
+      "arc_pass": 40,
+      "retained": 22,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 3,
+      "arm": "independent",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.251349967869583,
+      "arc_cm": 13.392212860140567,
+      "max_peak_cm": 84.49702869409408,
+      "arc_pass": 28,
+      "retained": 13,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 3,
+      "arm": "shared",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.674676764133165,
+      "arc_cm": 5.9799909532227264,
+      "max_peak_cm": 116.33000336377035,
+      "arc_pass": 40,
+      "retained": 27,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 3,
+      "arm": "shared",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.35444853153462,
+      "arc_cm": 13.846614546730247,
+      "max_peak_cm": 61.24637678812724,
+      "arc_pass": 25,
+      "retained": 16,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 1,
+      "rms_cm": 4.982915226230694,
+      "arc_cm": 5.317985838950683,
+      "max_peak_cm": 65.67625285329424,
+      "arc_pass": 40,
+      "retained": 28,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.396411922532424,
+      "arc_cm": 12.906837245866448,
+      "max_peak_cm": 109.34468227215093,
+      "arc_pass": 28,
+      "retained": 17,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.786805009608069,
+      "arc_cm": 6.308539835249638,
+      "max_peak_cm": 151.5679674171828,
+      "arc_pass": 40,
+      "retained": 21,
+      "omega": 40,
+      "observed": 40
+    },
+    {
+      "stage": "留出",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 9.281428863092136,
+      "arc_cm": 13.28016615306485,
+      "max_peak_cm": 71.07989818955856,
+      "arc_pass": 25,
+      "retained": 10,
+      "omega": 40,
+      "observed": 40
+    }
+  ],
+  "counterfactual": [
+    {
+      "batch": "首批",
+      "vehicle": "双履带",
+      "n": 48,
+      "forks": 48,
+      "actual_cm": 4.169670925906353,
+      "held_cm": 4.2101624103846005,
+      "mean_delta": -0.04049148447824678,
+      "max_abs_delta": 3.4502931682578186,
+      "recovery": 28,
+      "in_band_at_shock": 33,
+      "worst_peak_cm": 15.544059147268255,
+      "by_sign": [
+        {
+          "direction": "加",
+          "n": 24,
+          "delta_cm": 0.22112657418979328
+        },
+        {
+          "direction": "卸",
+          "n": 24,
+          "delta_cm": -0.30210954314628674
+        }
+      ]
+    },
+    {
+      "batch": "首批",
+      "vehicle": "轮式",
+      "n": 48,
+      "forks": 48,
+      "actual_cm": 8.710651544929885,
+      "held_cm": 8.515073546744015,
+      "mean_delta": 0.19557799818587066,
+      "max_abs_delta": 6.4947168165279425,
+      "recovery": 17,
+      "in_band_at_shock": 17,
+      "worst_peak_cm": 31.786769972478158,
+      "by_sign": [
+        {
+          "direction": "加",
+          "n": 24,
+          "delta_cm": 0.5001853281461277
+        },
+        {
+          "direction": "卸",
+          "n": 24,
+          "delta_cm": -0.10902933177438645
+        }
+      ]
+    }
+  ],
+  "supplement_shocks": [
+    {
+      "batch": "变弯数补测",
+      "vehicle": "双履带",
+      "n": 40,
+      "forks": 40,
+      "actual_cm": 4.865080818655768,
+      "held_cm": 4.674582529484718,
+      "mean_delta": 0.1904982891710501,
+      "max_abs_delta": 6.8129325648598265,
+      "recovery": 22,
+      "in_band_at_shock": 27,
+      "worst_peak_cm": 51.30672661632869,
+      "by_sign": [
+        {
+          "direction": "加",
+          "n": 20,
+          "delta_cm": 0.23668763519431754
+        },
+        {
+          "direction": "卸",
+          "n": 20,
+          "delta_cm": 0.1443089431477826
+        }
+      ]
+    },
+    {
+      "batch": "变弯数补测",
+      "vehicle": "轮式",
+      "n": 40,
+      "forks": 40,
+      "actual_cm": 6.104540334399931,
+      "held_cm": 5.617427206451698,
+      "mean_delta": 0.4871131279482337,
+      "max_abs_delta": 6.165179524555122,
+      "recovery": 15,
+      "in_band_at_shock": 18,
+      "worst_peak_cm": 22.817045842551405,
+      "by_sign": [
+        {
+          "direction": "加",
+          "n": 20,
+          "delta_cm": 0.7828073964131782
+        },
+        {
+          "direction": "卸",
+          "n": 20,
+          "delta_cm": 0.19141885948328907
+        }
+      ]
+    }
+  ],
+  "supplement": [
+    {
+      "stage": "变弯数补测",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 4.869032548663552,
+      "arc_cm": 6.117576178838533,
+      "max_peak_cm": 56.88516600853837,
+      "arc_pass": 26,
+      "retained": 19,
+      "omega": 26,
+      "observed": 26
+    },
+    {
+      "stage": "变弯数补测",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 6.1952220383760634,
+      "arc_cm": 9.948799939646277,
+      "max_peak_cm": 56.63565747977387,
+      "arc_pass": 26,
+      "retained": 14,
+      "omega": 26,
+      "observed": 26
+    },
+    {
+      "stage": "变弯数补测",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "双履带",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 5.0289149941339835,
+      "arc_cm": 6.182001055580949,
+      "max_peak_cm": 65.46396763754791,
+      "arc_pass": 26,
+      "retained": 19,
+      "omega": 26,
+      "observed": 26
+    },
+    {
+      "stage": "变弯数补测",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "轮式",
+      "n": 4,
+      "complete": 4,
+      "accepted": 0,
+      "rms_cm": 6.546223172321378,
+      "arc_cm": 9.957876324339995,
+      "max_peak_cm": 77.60975133694753,
+      "arc_pass": 24,
+      "retained": 14,
+      "omega": 26,
+      "observed": 26
+    }
+  ],
+  "combined": [
+    {
+      "stage": "四路合计",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "双履带",
+      "n": 8,
+      "complete": 8,
+      "accepted": 1,
+      "rms_cm": 4.925973887447123,
+      "arc_cm": 5.717781008894608,
+      "max_peak_cm": 65.67625285329424,
+      "arc_pass": 66,
+      "retained": 47,
+      "omega": 66,
+      "observed": 66
+    },
+    {
+      "stage": "四路合计",
+      "round": 6,
+      "arm": "independent",
+      "vehicle": "轮式",
+      "n": 8,
+      "complete": 8,
+      "accepted": 0,
+      "rms_cm": 7.795816980454243,
+      "arc_cm": 11.427818592756362,
+      "max_peak_cm": 109.34468227215093,
+      "arc_pass": 54,
+      "retained": 31,
+      "omega": 66,
+      "observed": 66
+    },
+    {
+      "stage": "四路合计",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "双履带",
+      "n": 8,
+      "complete": 8,
+      "accepted": 0,
+      "rms_cm": 5.407860001871026,
+      "arc_cm": 6.245270445415294,
+      "max_peak_cm": 151.5679674171828,
+      "arc_pass": 66,
+      "retained": 40,
+      "omega": 66,
+      "observed": 66
+    },
+    {
+      "stage": "四路合计",
+      "round": 6,
+      "arm": "shared",
+      "vehicle": "轮式",
+      "n": 8,
+      "complete": 8,
+      "accepted": 0,
+      "rms_cm": 7.913826017706757,
+      "arc_cm": 11.619021238702423,
+      "max_peak_cm": 77.60975133694753,
+      "arc_pass": 49,
+      "retained": 24,
+      "omega": 66,
+      "observed": 66
+    }
+  ]
+}

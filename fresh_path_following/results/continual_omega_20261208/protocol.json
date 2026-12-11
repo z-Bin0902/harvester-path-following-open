@@ -1,0 +1,1293 @@
+{
+  "speed_mps": 2,
+  "Ts": 0.2,
+  "seeds": [
+    43193,
+    50753,
+    69371
+  ],
+  "learner": {
+    "random_scale": 0.004,
+    "ridge_act": 1e-05,
+    "ridge_body": [
+      0.0003,
+      0.001,
+      0.001
+    ],
+    "forgetting": 0.99,
+    "stride": 10,
+    "gamma": 0.985,
+    "horizon": 22,
+    "qy": 25,
+    "qh": 0.18,
+    "ru": 2,
+    "probe_end": 4,
+    "probe_rad": 0.044
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "decision": {
+    "whole_rms_cm": 15,
+    "each_arc_rms_cm": 15,
+    "each_exit_band_cm": 5,
+    "exit_window_s": 6,
+    "retention_s": 1,
+    "require_complete": true,
+    "require_zero_violations": true,
+    "group_pass": "All four routes pass in at least two of three initial random seeds per route"
+  },
+  "development": [
+    {
+      "id": "s784321_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.67778,
+        "length": 35.249485,
+        "rowSpacing": 3.09986,
+        "transitionLength": 2.781347
+      },
+      "tire": 0.997918,
+      "wn": 2.572399,
+      "zeta": 0.529944,
+      "loads": [
+        557,
+        1192,
+        1879,
+        347
+      ],
+      "side_values": [
+        0,
+        0,
+        282,
+        372,
+        -761,
+        529,
+        0,
+        0
+      ],
+      "force_n": 2252,
+      "slow_phase": 2.072959,
+      "fast_phase": 0.946853,
+      "ey_m": 0.337116,
+      "heading_deg": 5.534165,
+      "seed": 529313417
+    },
+    {
+      "id": "s784321_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.489001,
+        "length": 54.048396,
+        "rowSpacing": 3.044659,
+        "transitionLength": 2.975738
+      },
+      "tire": 1.148071,
+      "wn": 2.469034,
+      "zeta": 0.809141,
+      "loads": [
+        790,
+        847,
+        1725,
+        299
+      ],
+      "side_values": [
+        0,
+        0,
+        -119,
+        -195,
+        118,
+        -319,
+        0,
+        0
+      ],
+      "force_n": 1813,
+      "slow_phase": 0.920913,
+      "fast_phase": 4.552644,
+      "ey_m": -0.105283,
+      "heading_deg": 6.410723,
+      "seed": 372393440
+    }
+  ],
+  "training": [
+    {
+      "id": "s873169_r0001",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.373172,
+        "length": 47.873415,
+        "rowSpacing": 3.366814,
+        "transitionLength": 2.781227
+      },
+      "tire": 1.027679,
+      "wn": 1.713495,
+      "zeta": 0.813143,
+      "loads": [
+        352,
+        727,
+        797,
+        1928
+      ],
+      "side_values": [
+        0,
+        0,
+        -212,
+        14,
+        251,
+        149,
+        0,
+        0
+      ],
+      "force_n": 321,
+      "slow_phase": 6.104649,
+      "fast_phase": 2.556763,
+      "ey_m": 0.335899,
+      "heading_deg": 4.989993,
+      "seed": 424912182
+    },
+    {
+      "id": "s873169_r0002",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.760719,
+        "length": 41.592001,
+        "rowSpacing": 3.26725,
+        "transitionLength": 2.827993
+      },
+      "tire": 1.012947,
+      "wn": 1.755411,
+      "zeta": 0.594226,
+      "loads": [
+        771,
+        1229,
+        1540,
+        1990
+      ],
+      "side_values": [
+        0,
+        0,
+        152,
+        -271,
+        -224,
+        -182,
+        0,
+        0
+      ],
+      "force_n": 2403,
+      "slow_phase": 4.347932,
+      "fast_phase": 1.19781,
+      "ey_m": 0.065866,
+      "heading_deg": -0.044913,
+      "seed": 296069667
+    },
+    {
+      "id": "s873169_r0003",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.362848,
+        "length": 46.744917,
+        "rowSpacing": 2.951032,
+        "transitionLength": 2.773659
+      },
+      "tire": 0.959292,
+      "wn": 1.763267,
+      "zeta": 0.701114,
+      "loads": [
+        472,
+        625,
+        1013,
+        853
+      ],
+      "side_values": [
+        0,
+        0,
+        -315,
+        156,
+        387,
+        -8,
+        0,
+        0
+      ],
+      "force_n": 1480,
+      "slow_phase": 5.219496,
+      "fast_phase": 0.956893,
+      "ey_m": -0.179756,
+      "heading_deg": -3.762132,
+      "seed": 399263609
+    },
+    {
+      "id": "s873169_r0004",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.774512,
+        "length": 46.253236,
+        "rowSpacing": 3.192892,
+        "transitionLength": 3.016175
+      },
+      "tire": 1.079412,
+      "wn": 1.950827,
+      "zeta": 0.600781,
+      "loads": [
+        211,
+        1431,
+        1766,
+        1143
+      ],
+      "side_values": [
+        0,
+        0,
+        -108,
+        -199,
+        120,
+        -124,
+        0,
+        0
+      ],
+      "force_n": 1414,
+      "slow_phase": 0.570314,
+      "fast_phase": 5.952084,
+      "ey_m": -0.407334,
+      "heading_deg": 5.658908,
+      "seed": 244447083
+    },
+    {
+      "id": "s873169_r0005",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.421598,
+        "length": 37.667858,
+        "rowSpacing": 3.00882,
+        "transitionLength": 3.088557
+      },
+      "tire": 1.097294,
+      "wn": 2.642051,
+      "zeta": 0.549391,
+      "loads": [
+        524,
+        820,
+        945,
+        714
+      ],
+      "side_values": [
+        0,
+        0,
+        -325,
+        520,
+        258,
+        226,
+        0,
+        0
+      ],
+      "force_n": 691,
+      "slow_phase": 1.341483,
+      "fast_phase": 1.105339,
+      "ey_m": 0.472086,
+      "heading_deg": 5.122095,
+      "seed": 287684473
+    },
+    {
+      "id": "s873169_r0006",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.291329,
+        "length": 41.841649,
+        "rowSpacing": 3.046817,
+        "transitionLength": 3.070989
+      },
+      "tire": 0.976456,
+      "wn": 1.667175,
+      "zeta": 0.812704,
+      "loads": [
+        431,
+        1773,
+        1959,
+        576
+      ],
+      "side_values": [
+        0,
+        0,
+        -241,
+        94,
+        312,
+        -291,
+        0,
+        0
+      ],
+      "force_n": 1948,
+      "slow_phase": 1.89499,
+      "fast_phase": 3.352141,
+      "ey_m": 0.244901,
+      "heading_deg": -7.878282,
+      "seed": 359431378
+    },
+    {
+      "id": "s873169_r0007",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.35498,
+        "length": 48.183354,
+        "rowSpacing": 3.026573,
+        "transitionLength": 2.966199
+      },
+      "tire": 1.082918,
+      "wn": 2.568893,
+      "zeta": 0.614931,
+      "loads": [
+        740,
+        1240,
+        1512,
+        1239
+      ],
+      "side_values": [
+        0,
+        0,
+        -373,
+        118,
+        511,
+        411,
+        0,
+        0
+      ],
+      "force_n": 710,
+      "slow_phase": 1.025062,
+      "fast_phase": 4.527023,
+      "ey_m": 0.02777,
+      "heading_deg": 1.793614,
+      "seed": 90944239
+    },
+    {
+      "id": "s873169_r0008",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.732247,
+        "length": 38.651671,
+        "rowSpacing": 2.945881,
+        "transitionLength": 2.789533
+      },
+      "tire": 1.041895,
+      "wn": 2.384294,
+      "zeta": 0.545355,
+      "loads": [
+        440,
+        684,
+        925,
+        1507
+      ],
+      "side_values": [
+        0,
+        0,
+        85,
+        -2,
+        -87,
+        191,
+        0,
+        0
+      ],
+      "force_n": 1707,
+      "slow_phase": 5.853549,
+      "fast_phase": 0.49516,
+      "ey_m": -0.208849,
+      "heading_deg": -3.123352,
+      "seed": 55643365
+    },
+    {
+      "id": "s873169_r0009",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.61603,
+        "length": 45.165055,
+        "rowSpacing": 3.067925,
+        "transitionLength": 2.969118
+      },
+      "tire": 1.069775,
+      "wn": 2.357521,
+      "zeta": 0.617293,
+      "loads": [
+        267,
+        398,
+        663,
+        607
+      ],
+      "side_values": [
+        0,
+        0,
+        -707,
+        624,
+        154,
+        -9,
+        0,
+        0
+      ],
+      "force_n": 1396,
+      "slow_phase": 3.497057,
+      "fast_phase": 0.689499,
+      "ey_m": 0.001723,
+      "heading_deg": -3.097536,
+      "seed": 236970448
+    },
+    {
+      "id": "s873169_r0010",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.562082,
+        "length": 42.801138,
+        "rowSpacing": 3.178626,
+        "transitionLength": 3.11209
+      },
+      "tire": 1.061344,
+      "wn": 2.256282,
+      "zeta": 0.600967,
+      "loads": [
+        520,
+        1587,
+        1726,
+        475
+      ],
+      "side_values": [
+        0,
+        0,
+        -297,
+        216,
+        237,
+        453,
+        0,
+        0
+      ],
+      "force_n": 2347,
+      "slow_phase": 1.690717,
+      "fast_phase": 1.090727,
+      "ey_m": -0.221676,
+      "heading_deg": 1.865364,
+      "seed": 210021325
+    },
+    {
+      "id": "s873169_r0011",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.387181,
+        "length": 39.922655,
+        "rowSpacing": 3.259497,
+        "transitionLength": 2.986751
+      },
+      "tire": 1.129317,
+      "wn": 2.26499,
+      "zeta": 0.835944,
+      "loads": [
+        378,
+        681,
+        1187,
+        1056
+      ],
+      "side_values": [
+        0,
+        0,
+        -307,
+        566,
+        361,
+        -73,
+        0,
+        0
+      ],
+      "force_n": 858,
+      "slow_phase": 1.859878,
+      "fast_phase": 1.067914,
+      "ey_m": 0.122549,
+      "heading_deg": -3.133396,
+      "seed": 508390415
+    },
+    {
+      "id": "s873169_r0012",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.668321,
+        "length": 37.544257,
+        "rowSpacing": 3.282218,
+        "transitionLength": 3.042569
+      },
+      "tire": 1.060324,
+      "wn": 2.52293,
+      "zeta": 0.603595,
+      "loads": [
+        866,
+        1377,
+        1862,
+        924
+      ],
+      "side_values": [
+        0,
+        0,
+        -161,
+        -516,
+        614,
+        181,
+        0,
+        0
+      ],
+      "force_n": 638,
+      "slow_phase": 4.120892,
+      "fast_phase": 1.205476,
+      "ey_m": 0.085768,
+      "heading_deg": 0.517375,
+      "seed": 421015791
+    },
+    {
+      "id": "s873169_r0013",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.720142,
+        "length": 52.755755,
+        "rowSpacing": 3.304234,
+        "transitionLength": 3.092156
+      },
+      "tire": 1.104009,
+      "wn": 1.641573,
+      "zeta": 0.610447,
+      "loads": [
+        463,
+        903,
+        1264,
+        193
+      ],
+      "side_values": [
+        0,
+        0,
+        155,
+        -110,
+        -111,
+        -222,
+        0,
+        0
+      ],
+      "force_n": 1764,
+      "slow_phase": 2.522206,
+      "fast_phase": 1.975727,
+      "ey_m": -0.108421,
+      "heading_deg": 7.950731,
+      "seed": 45598061
+    },
+    {
+      "id": "s873169_r0014",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.231848,
+        "length": 50.988875,
+        "rowSpacing": 3.247021,
+        "transitionLength": 2.903511
+      },
+      "tire": 1.052907,
+      "wn": 2.270688,
+      "zeta": 0.627951,
+      "loads": [
+        238,
+        699,
+        725,
+        1519
+      ],
+      "side_values": [
+        0,
+        0,
+        197,
+        173,
+        -319,
+        244,
+        0,
+        0
+      ],
+      "force_n": 1758,
+      "slow_phase": 3.293818,
+      "fast_phase": 3.528758,
+      "ey_m": -0.426492,
+      "heading_deg": 2.201996,
+      "seed": 520615988
+    },
+    {
+      "id": "s873169_r0015",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.784709,
+        "length": 43.432345,
+        "rowSpacing": 3.372899,
+        "transitionLength": 3.024724
+      },
+      "tire": 1.006254,
+      "wn": 2.183546,
+      "zeta": 0.675917,
+      "loads": [
+        920,
+        1288,
+        1578,
+        1296
+      ],
+      "side_values": [
+        0,
+        0,
+        278,
+        -72,
+        -270,
+        156,
+        0,
+        0
+      ],
+      "force_n": 2961,
+      "slow_phase": 5.970783,
+      "fast_phase": 3.825132,
+      "ey_m": 0.207372,
+      "heading_deg": -2.15453,
+      "seed": 499721885
+    },
+    {
+      "id": "s873169_r0016",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.44251,
+        "length": 44.21068,
+        "rowSpacing": 3.045799,
+        "transitionLength": 3.148176
+      },
+      "tire": 1.169664,
+      "wn": 2.062242,
+      "zeta": 0.692867,
+      "loads": [
+        152,
+        206,
+        1447,
+        1459
+      ],
+      "side_values": [
+        0,
+        0,
+        -148,
+        62,
+        103,
+        -123,
+        0,
+        0
+      ],
+      "force_n": 1284,
+      "slow_phase": 2.138993,
+      "fast_phase": 0.622224,
+      "ey_m": -0.423655,
+      "heading_deg": 1.172738,
+      "seed": 236653259
+    },
+    {
+      "id": "s873169_r0017",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.584367,
+        "length": 45.257073,
+        "rowSpacing": 3.10767,
+        "transitionLength": 3.067452
+      },
+      "tire": 1.175191,
+      "wn": 1.74944,
+      "zeta": 0.586586,
+      "loads": [
+        769,
+        786,
+        1031,
+        1687
+      ],
+      "side_values": [
+        0,
+        0,
+        -76,
+        66,
+        383,
+        -98,
+        0,
+        0
+      ],
+      "force_n": 1182,
+      "slow_phase": 0.831902,
+      "fast_phase": 1.542064,
+      "ey_m": -0.347066,
+      "heading_deg": 6.839203,
+      "seed": 294718471
+    },
+    {
+      "id": "s873169_r0018",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.395136,
+        "length": 48.857411,
+        "rowSpacing": 3.040533,
+        "transitionLength": 2.989171
+      },
+      "tire": 1.166622,
+      "wn": 2.633568,
+      "zeta": 0.530753,
+      "loads": [
+        340,
+        665,
+        669,
+        1807
+      ],
+      "side_values": [
+        0,
+        0,
+        -532,
+        212,
+        109,
+        571,
+        0,
+        0
+      ],
+      "force_n": 1837,
+      "slow_phase": 2.173905,
+      "fast_phase": 2.265647,
+      "ey_m": -0.121355,
+      "heading_deg": 6.75468,
+      "seed": 479194013
+    },
+    {
+      "id": "s873169_r0019",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.603507,
+        "length": 50.266342,
+        "rowSpacing": 3.34659,
+        "transitionLength": 3.147027
+      },
+      "tire": 1.011293,
+      "wn": 2.197166,
+      "zeta": 0.751751,
+      "loads": [
+        503,
+        505,
+        1902,
+        1346
+      ],
+      "side_values": [
+        0,
+        0,
+        -91,
+        26,
+        79,
+        84,
+        0,
+        0
+      ],
+      "force_n": 854,
+      "slow_phase": 1.413435,
+      "fast_phase": 1.188046,
+      "ey_m": 0.19601,
+      "heading_deg": -7.089849,
+      "seed": 16978069
+    },
+    {
+      "id": "s873169_r0020",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.297748,
+        "length": 53.26078,
+        "rowSpacing": 2.972566,
+        "transitionLength": 3.127033
+      },
+      "tire": 0.977687,
+      "wn": 2.612484,
+      "zeta": 0.670241,
+      "loads": [
+        545,
+        1378,
+        1680,
+        1823
+      ],
+      "side_values": [
+        0,
+        0,
+        640,
+        130,
+        -316,
+        511,
+        0,
+        0
+      ],
+      "force_n": 2318,
+      "slow_phase": 5.950884,
+      "fast_phase": 3.378706,
+      "ey_m": 0.217476,
+      "heading_deg": 2.177255,
+      "seed": 101925629
+    },
+    {
+      "id": "s873169_r0021",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.313673,
+        "length": 38.336479,
+        "rowSpacing": 3.355979,
+        "transitionLength": 3.058016
+      },
+      "tire": 1.021475,
+      "wn": 2.452746,
+      "zeta": 0.558492,
+      "loads": [
+        444,
+        1126,
+        1606,
+        163
+      ],
+      "side_values": [
+        0,
+        0,
+        349,
+        -221,
+        -235,
+        116,
+        0,
+        0
+      ],
+      "force_n": 897,
+      "slow_phase": 4.648531,
+      "fast_phase": 3.916948,
+      "ey_m": -0.091624,
+      "heading_deg": 0.390705,
+      "seed": 467584256
+    },
+    {
+      "id": "s873169_r0022",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.371652,
+        "length": 54.055809,
+        "rowSpacing": 3.392556,
+        "transitionLength": 2.851549
+      },
+      "tire": 1.165538,
+      "wn": 2.63814,
+      "zeta": 0.623615,
+      "loads": [
+        219,
+        1007,
+        1485,
+        269
+      ],
+      "side_values": [
+        0,
+        0,
+        108,
+        204,
+        -54,
+        69,
+        0,
+        0
+      ],
+      "force_n": 1739,
+      "slow_phase": 2.635896,
+      "fast_phase": 0.064842,
+      "ey_m": -0.262651,
+      "heading_deg": -6.292303,
+      "seed": 18282186
+    },
+    {
+      "id": "s873169_r0023",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.20537,
+        "length": 42.040829,
+        "rowSpacing": 3.17484,
+        "transitionLength": 3.033086
+      },
+      "tire": 0.996035,
+      "wn": 2.046369,
+      "zeta": 0.795867,
+      "loads": [
+        364,
+        595,
+        669,
+        864
+      ],
+      "side_values": [
+        0,
+        0,
+        -584,
+        89,
+        310,
+        -623,
+        0,
+        0
+      ],
+      "force_n": 2482,
+      "slow_phase": 2.269297,
+      "fast_phase": 3.354475,
+      "ey_m": -0.211386,
+      "heading_deg": 7.64449,
+      "seed": 174577012
+    },
+    {
+      "id": "s873169_r0024",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.321998,
+        "length": 49.95206,
+        "rowSpacing": 2.996872,
+        "transitionLength": 2.903023
+      },
+      "tire": 1.008447,
+      "wn": 2.440582,
+      "zeta": 0.573074,
+      "loads": [
+        760,
+        1150,
+        2016,
+        782
+      ],
+      "side_values": [
+        0,
+        0,
+        361,
+        -229,
+        -636,
+        -388,
+        0,
+        0
+      ],
+      "force_n": 1374,
+      "slow_phase": 1.629362,
+      "fast_phase": 5.408591,
+      "ey_m": -0.295757,
+      "heading_deg": 6.99208,
+      "seed": 52422173
+    }
+  ],
+  "validation": [
+    {
+      "id": "s912751_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.657373,
+        "length": 48.677776,
+        "rowSpacing": 3.263691,
+        "transitionLength": 2.740797
+      },
+      "tire": 1.053998,
+      "wn": 2.321763,
+      "zeta": 0.793502,
+      "loads": [
+        226,
+        961,
+        1337,
+        1702
+      ],
+      "side_values": [
+        0,
+        0,
+        -569,
+        541,
+        477,
+        -144,
+        0,
+        0
+      ],
+      "force_n": 2121,
+      "slow_phase": 5.484493,
+      "fast_phase": 3.189638,
+      "ey_m": 0.355701,
+      "heading_deg": 0.497425,
+      "seed": 245451362
+    },
+    {
+      "id": "s912751_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.21679,
+        "length": 37.712298,
+        "rowSpacing": 3.166083,
+        "transitionLength": 3.09131
+      },
+      "tire": 1.052285,
+      "wn": 1.755948,
+      "zeta": 0.804665,
+      "loads": [
+        202,
+        839,
+        1833,
+        1740
+      ],
+      "side_values": [
+        0,
+        0,
+        153,
+        34,
+        -137,
+        117,
+        0,
+        0
+      ],
+      "force_n": 1540,
+      "slow_phase": 5.860755,
+      "fast_phase": 3.850438,
+      "ey_m": 0.284653,
+      "heading_deg": 7.448313,
+      "seed": 10483993
+    }
+  ],
+  "holdout": [
+    {
+      "id": "s969937_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.638239,
+        "length": 42.852991,
+        "rowSpacing": 3.018519,
+        "transitionLength": 3.125601
+      },
+      "tire": 1.044632,
+      "wn": 2.619107,
+      "zeta": 0.837533,
+      "loads": [
+        770,
+        1373,
+        1899,
+        1481
+      ],
+      "side_values": [
+        0,
+        0,
+        248,
+        -45,
+        -226,
+        -67,
+        0,
+        0
+      ],
+      "force_n": 2469,
+      "slow_phase": 4.042997,
+      "fast_phase": 3.909439,
+      "ey_m": 0.097177,
+      "heading_deg": 6.55199,
+      "seed": 225095450
+    },
+    {
+      "id": "s969937_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.283104,
+        "length": 43.689647,
+        "rowSpacing": 3.171301,
+        "transitionLength": 3.015002
+      },
+      "tire": 1.004501,
+      "wn": 2.570292,
+      "zeta": 0.545837,
+      "loads": [
+        325,
+        587,
+        660,
+        600
+      ],
+      "side_values": [
+        0,
+        0,
+        48,
+        19,
+        -85,
+        39,
+        0,
+        0
+      ],
+      "force_n": 2244,
+      "slow_phase": 5.519135,
+      "fast_phase": 5.256411,
+      "ey_m": 0.385757,
+      "heading_deg": 2.047741,
+      "seed": 71283692
+    },
+    {
+      "id": "s969937_r0003",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.485663,
+        "length": 47.99541,
+        "rowSpacing": 3.254215,
+        "transitionLength": 3.071485
+      },
+      "tire": 1.177003,
+      "wn": 1.976088,
+      "zeta": 0.544279,
+      "loads": [
+        387,
+        1638,
+        1684,
+        1866
+      ],
+      "side_values": [
+        0,
+        0,
+        -494,
+        -745,
+        193,
+        -205,
+        0,
+        0
+      ],
+      "force_n": 1060,
+      "slow_phase": 4.695607,
+      "fast_phase": 0.546682,
+      "ey_m": -0.001702,
+      "heading_deg": -4.108791,
+      "seed": 441938102
+    },
+    {
+      "id": "s969937_r0004",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.262635,
+        "length": 49.365175,
+        "rowSpacing": 3.319302,
+        "transitionLength": 2.742222
+      },
+      "tire": 1.094271,
+      "wn": 2.093901,
+      "zeta": 0.704238,
+      "loads": [
+        451,
+        726,
+        1655,
+        1372
+      ],
+      "side_values": [
+        0,
+        0,
+        738,
+        -644,
+        -199,
+        688,
+        0,
+        0
+      ],
+      "force_n": 1326,
+      "slow_phase": 0.985298,
+      "fast_phase": 5.97859,
+      "ey_m": -0.114135,
+      "heading_deg": -2.367899,
+      "seed": 33072829
+    }
+  ],
+  "schedules": [
+    1,
+    2,
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "early_steps": [
+    10,
+    30,
+    100,
+    300
+  ],
+  "baseline": {
+    "algorithm": "previous",
+    "ru": 1200.0,
+    "weight": 25.0,
+    "preview": 13,
+    "forgetting": 0.99
+  },
+  "candidates": [
+    {
+      "algorithm": "bounded",
+      "ru": 2.0,
+      "weight": 1.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 2.0,
+      "weight": 1.0,
+      "preview": 20,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 2.0,
+      "weight": 8.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 2.0,
+      "weight": 8.0,
+      "preview": 20,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 20.0,
+      "weight": 1.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 20.0,
+      "weight": 1.0,
+      "preview": 20,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 20.0,
+      "weight": 8.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 20.0,
+      "weight": 8.0,
+      "preview": 20,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 70.0,
+      "weight": 1.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 70.0,
+      "weight": 1.0,
+      "preview": 20,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 70.0,
+      "weight": 8.0,
+      "preview": 13,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "bounded",
+      "ru": 70.0,
+      "weight": 8.0,
+      "preview": 20,
+      "forgetting": 0.999
+    }
+  ],
+  "tuning": "Two development roads, one development seed. Maximize passed whole routes, then minimize mean normalized gate excess, then maximize retained exits, then minimize RMS. Never select using holdout results.",
+  "stopping": "Both methods must continue for at least four four-turn missions. Stop after two consecutive passing validation checkpoints, or after at least eight missions and three successive validation checkpoints with no material improvement in passing count or mean gate excess (0.03). Audit cap 24 four-turn missions per seed. An independent four-road confirmation is mandatory. Pick the earliest passing validation checkpoint and the best observed validation checkpoint if none passes.",
+  "short_budget_s": 60,
+  "design": "Fresh random coefficients and zero prior interactions per chain. Carry all identification statistics, policy matrices and their versions between missions. Reset physical state and controller history only when starting a different route. Separate frozen validation and untouched confirmation receive no learning/noise from training. A second confirmation adapts from zero on each road and freezes at prescribed time budgets. Initial route excitation is the same for paired cold starts."
+}

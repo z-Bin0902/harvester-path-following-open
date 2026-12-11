@@ -1,0 +1,103 @@
+{
+  "scores": [
+    {
+      "index": 0,
+      "passes": 0,
+      "excess": 1.5850043473941997,
+      "retained": 4,
+      "rms": 21.83386945075045
+    },
+    {
+      "index": 1,
+      "passes": 0,
+      "excess": 0.5050540127036673,
+      "retained": 4,
+      "rms": 17.04326605593464
+    },
+    {
+      "index": 2,
+      "passes": 0,
+      "excess": 1.1523736432909952,
+      "retained": 4,
+      "rms": 19.874948737113627
+    },
+    {
+      "index": 3,
+      "passes": 0,
+      "excess": 0.5752230670375256,
+      "retained": 4,
+      "rms": 17.63854841715858
+    },
+    {
+      "index": 4,
+      "passes": 0,
+      "excess": 0.641848769782459,
+      "retained": 4,
+      "rms": 17.59993999006035
+    },
+    {
+      "index": 5,
+      "passes": 0,
+      "excess": 0.1772586921251969,
+      "retained": 4,
+      "rms": 15.223476602577508
+    },
+    {
+      "index": 6,
+      "passes": 0,
+      "excess": 0.593739988811966,
+      "retained": 4,
+      "rms": 17.517700711408565
+    },
+    {
+      "index": 7,
+      "passes": 0,
+      "excess": 0.2585119109773959,
+      "retained": 4,
+      "rms": 15.035339380639272
+    },
+    {
+      "index": 8,
+      "passes": 0,
+      "excess": 0.8110574733252544,
+      "retained": 4,
+      "rms": 18.063555295238135
+    },
+    {
+      "index": 9,
+      "passes": 0,
+      "excess": 0.20827390644490268,
+      "retained": 4,
+      "rms": 15.127688228700807
+    },
+    {
+      "index": 10,
+      "passes": 0,
+      "excess": 0.3233102212093904,
+      "retained": 4,
+      "rms": 15.42102917592003
+    },
+    {
+      "index": 11,
+      "passes": 0,
+      "excess": 0.14503408375874244,
+      "retained": 4,
+      "rms": 13.98324461312265
+    }
+  ],
+  "bounded": {
+    "algorithm": "bounded",
+    "ru": 70.0,
+    "weight": 8.0,
+    "preview": 20,
+    "forgetting": 0.999
+  },
+  "code": {
+    "ContinuingOmega.m": "8fa0dc4b8eb62c6782f773661a0646badecfa901482d4e04e5c2cb02e95a9065",
+    "bounded_rollout.cpp": "4a00fc6ca14ded56b5c58eba9fc338d2aa55a4727405e7f86af7969cf2f22507",
+    "continual_case.m": "884a37384eda9af16d6fcdf684893c5b7134308338d42e6a084b054303be526e",
+    "continual_worker.m": "360e51336d441b60dc5577ff42e958490493d919803277a47a532fa9f8b1dede",
+    "fast_native_runner.m": "e7c3ecd0461ca501ac3252a9739ae8b7e9fcc6aceaec450d09177c8aed9e6480",
+    "fast_native_sfun.m": "fbcaa3aed3d6d176d5d5c87a3d51cc2d6da61d9a297b0a698638777e5401f24c"
+  }
+}

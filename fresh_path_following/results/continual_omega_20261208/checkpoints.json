@@ -1,0 +1,128 @@
+{
+  "chosen": {
+    "previous": "step30",
+    "bounded": "route01"
+  },
+  "validation": {
+    "previous": [
+      {
+        "label": "step10",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 11.658003202641517
+      },
+      {
+        "label": "step30",
+        "passes": 1,
+        "n": 6,
+        "passed": false,
+        "excess": 2.0879333679708316
+      },
+      {
+        "label": "step100",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 1.6493395146671352
+      },
+      {
+        "label": "step300",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 1.4921967731270787
+      },
+      {
+        "label": "route01",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 1.5532478251086577
+      },
+      {
+        "label": "route02",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 3.068339265372357
+      },
+      {
+        "label": "route04",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 6.064891223905993
+      },
+      {
+        "label": "route08",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 7.455667454051742
+      }
+    ],
+    "bounded": [
+      {
+        "label": "step10",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 10.622154196343994
+      },
+      {
+        "label": "step30",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 0.10651823095467237
+      },
+      {
+        "label": "step100",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 0.06476383100826046
+      },
+      {
+        "label": "step300",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 0.027364023602100124
+      },
+      {
+        "label": "route01",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 0.02682950413976944
+      },
+      {
+        "label": "route02",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 0.7711204476234154
+      },
+      {
+        "label": "route04",
+        "passes": 3,
+        "n": 6,
+        "passed": false,
+        "excess": 2.169995339304759
+      },
+      {
+        "label": "route08",
+        "passes": 0,
+        "n": 6,
+        "passed": false,
+        "excess": 6.080474692227995
+      }
+    ]
+  },
+  "stop": {
+    "previous": "three_stalled_validation_checkpoints",
+    "bounded": "three_stalled_validation_checkpoints"
+  }
+}

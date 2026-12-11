@@ -1,0 +1,11 @@
+{
+  "reason": "Both initially registered test roads happened to have ten Omegas. Extend the final checkpoint test to two different counts without retraining.",
+  "registered_after_primary": true,
+  "environments": [319004,319026],
+  "omega_counts": [5,8],
+  "selection": "For each desired count, take the first integer from 319001 whose geometry-only random stream gives that count. No closed-loop score used.",
+  "checkpoint": 6,
+  "training_change": false,
+  "use_paired_forks_for_shared": true,
+  "report_primary_and_supplement_separately": true
+}

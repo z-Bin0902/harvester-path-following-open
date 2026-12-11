@@ -1,0 +1,82 @@
+{
+  "routes": [
+    {
+      "id": "M_steady",
+      "geometry": {
+        "radius": 5.483197,
+        "length": 47.83,
+        "rowSpacing": 3.114,
+        "transitionLength": 2.928
+      },
+      "seed": 833879,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 1.1111111111111112,
+      "fast_phase": 2.0,
+      "turns": 2
+    },
+    {
+      "id": "M_wave",
+      "geometry": {
+        "radius": 5.483197,
+        "length": 47.83,
+        "rowSpacing": 3.114,
+        "transitionLength": 2.928
+      },
+      "seed": 833879,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 2350,
+      "slow_phase": 1.1111111111111112,
+      "fast_phase": 2.0,
+      "turns": 2
+    },
+    {
+      "id": "N_steady",
+      "geometry": {
+        "radius": 5.682413,
+        "length": 45.96,
+        "rowSpacing": 3.217,
+        "transitionLength": 2.991
+      },
+      "seed": 833880,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 0,
+      "slow_phase": 1.2222222222222223,
+      "fast_phase": 2.142857142857143,
+      "turns": 2
+    },
+    {
+      "id": "N_wave",
+      "geometry": {
+        "radius": 5.682413,
+        "length": 45.96,
+        "rowSpacing": 3.217,
+        "transitionLength": 2.991
+      },
+      "seed": 833880,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2750,
+      "slow_phase": 1.2222222222222223,
+      "fast_phase": 2.142857142857143,
+      "turns": 2
+    }
+  ],
+  "seeds": [
+    17831,
+    27367,
+    39079
+  ],
+  "groups": [
+    "P0",
+    "P1",
+    "T0",
+    "T1"
+  ],
+  "design": "P0/P1 start from PPO15, T0/T1 inherit all six training trips of the selected method for the corresponding seed. In all four groups explore identically on bend one until its recovery window closes. Groups ending 1 take one on-policy update at that boundary. For the remaining drive all four execute the policy mean, with no further gradients. Compare each 1 against its own 0 for causal second-turn effect; T0 vs P0 measures accumulated learning. Each matched geometry/condition has three paired exploration seeds. No reset between bends.",
+  "selection": "Use only the three no-exploration validation runs at trip six per method and the shared pretraining checkpoint. Rank by all-route completion, then prefer mean long-arc RMS no greater than initial, then most sustained exits, then lowest mean complete-turn-2 RMS, then lowest mean whole RMS. Fixed tie order penalty,short,turn,critic,gae,band. Take all three actors of the selected method, never pick a seed.",
+  "timing": "Supplement specified after initial G-J engineering results and before evaluating the two reserved M/N geometries. MATLAB trajectories must be newly generated. Distinguish conditional exploratory selection from primary registered ablations."
+}

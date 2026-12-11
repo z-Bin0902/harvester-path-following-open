@@ -1,0 +1,17 @@
+﻿id,arm,versus,trigger_s,available,vehicle_same_finite_mask,vehicle_max_diff,sensor_same_finite_mask,sensor_max_diff,mhe_estimate_same_finite_mask,mhe_estimate_max_diff,actuator_estimate_same_finite_mask,actuator_estimate_max_diff,mhe_covariance_and_window_same_finite_mask,mhe_covariance_and_window_max_diff,candidates_and_observations_same_finite_mask,candidates_and_observations_max_diff,state_ticks,command_ticks,prior_command_max_diff,same_prefix
+G_steady,entry,early,26.0,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,131,130,0.0,True
+G_steady,early,exit_mhe,43.6,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,219,218,0.0,True
+G_wave,entry,early,26.4,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,133,132,0.0,True
+G_wave,early,exit_mhe,43.6,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,219,218,0.0,True
+H_steady,entry,early,29.4,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,148,147,0.0,True
+H_steady,early,exit_mhe,47.2,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,237,236,0.0,True
+H_wave,entry,early,29.2,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,147,146,0.0,True
+H_wave,early,exit_mhe,47.0,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,236,235,0.0,True
+I_steady,entry,early,25.0,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,126,125,0.0,True
+I_steady,early,exit_mhe,43.2,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,217,216,0.0,True
+I_wave,entry,early,24.8,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,125,124,0.0,True
+I_wave,early,exit_mhe,43.0,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,216,215,0.0,True
+J_steady,entry,early,28.2,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,142,141,0.0,True
+J_steady,early,exit_mhe,46.6,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,234,233,0.0,True
+J_wave,entry,early,28.4,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,143,142,0.0,True
+J_wave,early,exit_mhe,47.4,True,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,True,0.0,238,237,0.0,True

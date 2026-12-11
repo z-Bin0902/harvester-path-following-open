@@ -1,0 +1,17 @@
+{
+  "scores": {
+    "2": 412.17721109093293,
+    "60": 380.61668602346924,
+    "300": 337.4742987256921,
+    "1500": 40.637583710919365,
+    "6000": 46.874940196193684
+  },
+  "selected_ru": 1500,
+  "protocol_sha256": "21bf3792429e392792187513a7fda5d1b09e21a79904cd5d056eddb6616ac37e",
+  "development_sha256": "2983b632065e280ad481e65ed0dc8dff9fa43d210c947df1b86bbec1ba8d232d",
+  "sources": {
+    "FastBellman.m": "c97f3436c27acfa0b75d033454a9138fff4a56faf75e4b11c27425ac26e12e2c",
+    "fast_case.m": "42f1471f0f4162fe89561be2fd1ccee9fd8099750ed7b0578fbde550dcee32cc",
+    "fast_worker.m": "dcd70f7da19e5c8badf5ab32b43e30cb1fafb5c753a008879db63d883eeba576"
+  }
+}

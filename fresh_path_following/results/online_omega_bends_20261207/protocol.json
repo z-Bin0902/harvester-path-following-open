@@ -1,0 +1,496 @@
+{
+  "release": {
+    "file": "results/rl13_shared_omega_20261130/candidate.mat",
+    "sha256": "7e773c091a71442ab9aceba05b03e53c816786a4fd9f43993622e80de5fa4d3c"
+  },
+  "actor": {
+    "file": "results/rl13_shared_omega_20261130/ppo/u15/actor.json",
+    "sha256": "e4503a76b6ec567eeddfd56ab5a68ca2dc21ffe9631d423dc927125229e249b2"
+  },
+  "arms": [
+    "short",
+    "penalty",
+    "turn",
+    "critic",
+    "gae",
+    "band"
+  ],
+  "learning_seeds": [
+    17831,
+    27367,
+    39079
+  ],
+  "acute": [
+    {
+      "id": "G_steady",
+      "geometry": {
+        "radius": 5.31743,
+        "length": 46.83,
+        "rowSpacing": 3.043,
+        "transitionLength": 2.857
+      },
+      "turns": 2,
+      "seed": 26120280,
+      "ey_m": -0.3,
+      "heading_deg": 5.0,
+      "force_n": 0,
+      "slow_phase": 0.913,
+      "fast_phase": 2.621
+    },
+    {
+      "id": "G_wave",
+      "geometry": {
+        "radius": 5.31743,
+        "length": 46.83,
+        "rowSpacing": 3.043,
+        "transitionLength": 2.857
+      },
+      "turns": 2,
+      "seed": 26120280,
+      "ey_m": -0.3,
+      "heading_deg": 5.0,
+      "force_n": 3000,
+      "slow_phase": 0.913,
+      "fast_phase": 2.621
+    },
+    {
+      "id": "H_steady",
+      "geometry": {
+        "radius": 5.47861,
+        "length": 53.27,
+        "rowSpacing": 3.207,
+        "transitionLength": 2.963
+      },
+      "turns": 2,
+      "seed": 26120281,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "force_n": 0,
+      "slow_phase": 2.813,
+      "fast_phase": 0.539
+    },
+    {
+      "id": "H_wave",
+      "geometry": {
+        "radius": 5.47861,
+        "length": 53.27,
+        "rowSpacing": 3.207,
+        "transitionLength": 2.963
+      },
+      "turns": 2,
+      "seed": 26120281,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "force_n": 3000,
+      "slow_phase": 2.813,
+      "fast_phase": 0.539
+    },
+    {
+      "id": "I_steady",
+      "geometry": {
+        "radius": 5.61827,
+        "length": 44.39,
+        "rowSpacing": 3.119,
+        "transitionLength": 2.911
+      },
+      "turns": 2,
+      "seed": 26120282,
+      "ey_m": -0.3,
+      "heading_deg": 5.0,
+      "force_n": 0,
+      "slow_phase": 4.397,
+      "fast_phase": 5.017
+    },
+    {
+      "id": "I_wave",
+      "geometry": {
+        "radius": 5.61827,
+        "length": 44.39,
+        "rowSpacing": 3.119,
+        "transitionLength": 2.911
+      },
+      "turns": 2,
+      "seed": 26120282,
+      "ey_m": -0.3,
+      "heading_deg": 5.0,
+      "force_n": 3000,
+      "slow_phase": 4.397,
+      "fast_phase": 5.017
+    },
+    {
+      "id": "J_steady",
+      "geometry": {
+        "radius": 5.73913,
+        "length": 50.61,
+        "rowSpacing": 3.301,
+        "transitionLength": 3.033
+      },
+      "turns": 2,
+      "seed": 26120283,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "force_n": 0,
+      "slow_phase": 1.547,
+      "fast_phase": 3.613
+    },
+    {
+      "id": "J_wave",
+      "geometry": {
+        "radius": 5.73913,
+        "length": 50.61,
+        "rowSpacing": 3.301,
+        "transitionLength": 3.033
+      },
+      "turns": 2,
+      "seed": 26120283,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "force_n": 3000,
+      "slow_phase": 1.547,
+      "fast_phase": 3.613
+    }
+  ],
+  "multi": [
+    {
+      "id": "K_steady",
+      "geometry": {
+        "radius": 5.368791,
+        "length": 45.72,
+        "rowSpacing": 3.072,
+        "transitionLength": 2.868
+      },
+      "seed": 712071,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 0.6666666666666666,
+      "fast_phase": 2.0,
+      "turns": 4
+    },
+    {
+      "id": "K_wave",
+      "geometry": {
+        "radius": 5.368791,
+        "length": 45.72,
+        "rowSpacing": 3.072,
+        "transitionLength": 2.868
+      },
+      "seed": 712071,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 2600,
+      "slow_phase": 0.6666666666666666,
+      "fast_phase": 2.0,
+      "turns": 4
+    },
+    {
+      "id": "L_steady",
+      "geometry": {
+        "radius": 5.715819,
+        "length": 46.55,
+        "rowSpacing": 3.244,
+        "transitionLength": 2.946
+      },
+      "seed": 712072,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 0,
+      "slow_phase": 0.7777777777777778,
+      "fast_phase": 2.142857142857143,
+      "turns": 4
+    },
+    {
+      "id": "L_wave",
+      "geometry": {
+        "radius": 5.715819,
+        "length": 46.55,
+        "rowSpacing": 3.244,
+        "transitionLength": 2.946
+      },
+      "seed": 712072,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2850,
+      "slow_phase": 0.7777777777777778,
+      "fast_phase": 2.142857142857143,
+      "turns": 4
+    }
+  ],
+  "calibration": [
+    {
+      "id": "C1",
+      "geometry": {
+        "radius": 5.32,
+        "length": 43.91,
+        "rowSpacing": 3.06,
+        "transitionLength": 2.81
+      },
+      "seed": 331017,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 1.6666666666666667,
+      "fast_phase": 0.14285714285714285,
+      "turns": 2
+    },
+    {
+      "id": "C2",
+      "geometry": {
+        "radius": 5.393119,
+        "length": 44.31999999999999,
+        "rowSpacing": 3.081,
+        "transitionLength": 2.827
+      },
+      "seed": 331018,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2500,
+      "slow_phase": 1.7777777777777777,
+      "fast_phase": 0.2857142857142857,
+      "turns": 2
+    },
+    {
+      "id": "C3",
+      "geometry": {
+        "radius": 5.466238000000001,
+        "length": 44.73,
+        "rowSpacing": 3.102,
+        "transitionLength": 2.844
+      },
+      "seed": 331019,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 1.8888888888888888,
+      "fast_phase": 0.42857142857142855,
+      "turns": 2
+    },
+    {
+      "id": "C4",
+      "geometry": {
+        "radius": 5.539357000000001,
+        "length": 45.13999999999999,
+        "rowSpacing": 3.123,
+        "transitionLength": 2.861
+      },
+      "seed": 331020,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2700,
+      "slow_phase": 2.0,
+      "fast_phase": 0.5714285714285714,
+      "turns": 2
+    },
+    {
+      "id": "C5",
+      "geometry": {
+        "radius": 5.612476,
+        "length": 45.55,
+        "rowSpacing": 3.144,
+        "transitionLength": 2.878
+      },
+      "seed": 331021,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 2.111111111111111,
+      "fast_phase": 0.7142857142857143,
+      "turns": 2
+    },
+    {
+      "id": "C6",
+      "geometry": {
+        "radius": 5.685595,
+        "length": 45.959999999999994,
+        "rowSpacing": 3.165,
+        "transitionLength": 2.895
+      },
+      "seed": 331022,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2900,
+      "slow_phase": 2.2222222222222223,
+      "fast_phase": 0.8571428571428571,
+      "turns": 2
+    }
+  ],
+  "train": [
+    {
+      "id": "T1",
+      "geometry": {
+        "radius": 5.341913,
+        "length": 44.19,
+        "rowSpacing": 3.08,
+        "transitionLength": 2.835
+      },
+      "seed": 550131,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 1.6666666666666667,
+      "fast_phase": 2.4285714285714284,
+      "turns": 2
+    },
+    {
+      "id": "T2",
+      "geometry": {
+        "radius": 5.4070599999999995,
+        "length": 44.769999999999996,
+        "rowSpacing": 3.104,
+        "transitionLength": 2.8529999999999998
+      },
+      "seed": 550132,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2385,
+      "slow_phase": 1.7777777777777777,
+      "fast_phase": 2.5714285714285716,
+      "turns": 2
+    },
+    {
+      "id": "T3",
+      "geometry": {
+        "radius": 5.472207,
+        "length": 45.349999999999994,
+        "rowSpacing": 3.128,
+        "transitionLength": 2.871
+      },
+      "seed": 550133,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 1.8888888888888888,
+      "fast_phase": 2.7142857142857144,
+      "turns": 2
+    },
+    {
+      "id": "T4",
+      "geometry": {
+        "radius": 5.537354,
+        "length": 45.93,
+        "rowSpacing": 3.152,
+        "transitionLength": 2.889
+      },
+      "seed": 550134,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2655,
+      "slow_phase": 2.0,
+      "fast_phase": 2.857142857142857,
+      "turns": 2
+    },
+    {
+      "id": "T5",
+      "geometry": {
+        "radius": 5.602501,
+        "length": 46.51,
+        "rowSpacing": 3.176,
+        "transitionLength": 2.907
+      },
+      "seed": 550135,
+      "ey_m": -0.3,
+      "heading_deg": 5,
+      "force_n": 0,
+      "slow_phase": 2.111111111111111,
+      "fast_phase": 3.0,
+      "turns": 2
+    },
+    {
+      "id": "T6",
+      "geometry": {
+        "radius": 5.667648,
+        "length": 47.089999999999996,
+        "rowSpacing": 3.2,
+        "transitionLength": 2.925
+      },
+      "seed": 550136,
+      "ey_m": 0.3,
+      "heading_deg": -5,
+      "force_n": 2925,
+      "slow_phase": 2.2222222222222223,
+      "fast_phase": 3.142857142857143,
+      "turns": 2
+    }
+  ],
+  "validation": {
+    "id": "V_wave",
+    "geometry": {
+      "radius": 5.527813,
+      "length": 46.73,
+      "rowSpacing": 3.121,
+      "transitionLength": 2.903
+    },
+    "seed": 661733,
+    "ey_m": 0.3,
+    "heading_deg": -5,
+    "force_n": 2600,
+    "slow_phase": 2.7777777777777777,
+    "fast_phase": 0.0,
+    "turns": 2
+  },
+  "stress": [
+    {
+      "id": "F1",
+      "geometry": {
+        "radius": 5.325813,
+        "length": 44.73,
+        "rowSpacing": 3.088,
+        "transitionLength": 2.86
+      },
+      "seed": 35091,
+      "ey_m": 0.82,
+      "heading_deg": -21,
+      "force_n": 2800,
+      "slow_phase": 1.6666666666666667,
+      "fast_phase": 2.2857142857142856,
+      "turns": 2
+    },
+    {
+      "id": "F2",
+      "geometry": {
+        "radius": 5.4678130000000005,
+        "length": 44.73,
+        "rowSpacing": 3.088,
+        "transitionLength": 2.86
+      },
+      "seed": 35092,
+      "ey_m": -0.96,
+      "heading_deg": 24,
+      "force_n": 2800,
+      "slow_phase": 1.7777777777777777,
+      "fast_phase": 2.4285714285714284,
+      "turns": 2
+    }
+  ],
+  "learner": {
+    "window": 20,
+    "min_samples": 4,
+    "gamma": 0.97,
+    "sigma": 0.07,
+    "epochs": 3,
+    "clip": 0.2,
+    "learning_rate": 0.004,
+    "max_kl": 0.018,
+    "max_head_norm": 0.12,
+    "value_rate": 0.3,
+    "ridge": 1.5,
+    "initial_ridge": 5.0,
+    "lambda": 0.98,
+    "band_bonus": 2.0,
+    "failure_cost": 311.4818980211695,
+    "scale": 0.3114818980211695
+  },
+  "checkpoints": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "fixed": "Native 18-state matched blank harvester, 2.0 m/s, identical SENS-IDEAL-SYNC, force history, pose and exploratory random draws within pair. No MHE fallback.",
+  "comparison": "All six ablations use the same PPO15 actor, head, clipping and one on-policy update per measured complete turn plus 6 s. The short arms cut return at successive 20-sample boundaries inside the same batch so cadence and sample count agree. Positive-control band is a separate extension.",
+  "reward": "Released telescoping measured stage costs. short never charges terminal failure. penalty/turn/critic/gae/band charge a control-observed reference loss to the last executed action. band additionally rewards sustained actual measured exit at 6 s. Nominal technical timeouts/solver faults are recorded separately.",
+  "critic": "20 causal features, ridge value head initialized on six separate native PPO15 exploratory rollouts against full discounted returns; shared initialization. Online predictions precede each update. critic uses bootstrapped Monte Carlo minus V (lambda=1); gae uses the same targets and lambda=.98. No target or policy fitting uses evaluation data.",
+  "evaluation": "Acute: all start at PPO15, first update after measured first turn exit+6 s, validate raw prefixes against equal-exploration no-update. One paired exploration seed per geometry and identical condition twins. Old G-J routes are known engineering benchmarks. New K/L have four uninterrupted turns. Cross-trip: learn on T1-T6 with 3 independent seeds, fixed no-exploration/no-update V_wave snapshots at 0/2/4/6, carry actor and value. Acute tests start fresh. Stress F excluded from main scores.",
+  "preservation": "Arc preserved when paired mean long-arc RMS does not rise relative to equal-noise no-update (also report bend-specific and per-route outcomes); all planned exits count. Persistent band definition uses final entrance +/-5cm, dwell >=1s through six-second window.",
+  "representative": "G_wave preselected for primary trajectories; K_wave for uninterrupted four-turn trajectories. Report every arm and every route. Positive difference in paired RMS means worsening."
+}

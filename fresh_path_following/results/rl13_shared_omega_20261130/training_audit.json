@@ -1,0 +1,23 @@
+{
+  "disjoint_geometry_counts": [
+    24,
+    120,
+    3,
+    8
+  ],
+  "new_radius_at_1e4": true,
+  "independent_seed_groups": true,
+  "rollouts": {
+    "search": 306,
+    "ppo": 120
+  },
+  "not_clean": {
+    "search": 24,
+    "ppo": 1
+  },
+  "search_accepted_steps": 2,
+  "ppo_changed_weight_steps": 20,
+  "all_ppo_rounds_one_hash": true,
+  "single_deployed_sha256": "e4503a76b6ec567eeddfd56ab5a68ca2dc21ffe9631d423dc927125229e249b2",
+  "additional_imitation_steps": 0
+}

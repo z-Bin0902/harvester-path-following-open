@@ -1,0 +1,16 @@
+function [observationInfo, actionInfo] = rl_td3_specs(cfg)
+%RL_TD3_SPECS Reinforcement Learning Toolbox I/O contracts for TD3.
+
+if ~isstruct(cfg) || ~isscalar(cfg) || ...
+        ~isfield(cfg, 'observation_dimension') || ...
+        ~isfield(cfg, 'action_lower_rad') || ...
+        ~isfield(cfg, 'action_upper_rad')
+    error('PFCS:RLTD3:Specs', 'cfg does not declare TD3 I/O bounds.');
+end
+observationInfo = rlNumericSpec([cfg.observation_dimension, 1]);
+observationInfo.Name = 'path_tracking_observation';
+actionInfo = rlNumericSpec([1, 1], ...
+    'LowerLimit', cfg.action_lower_rad, ...
+    'UpperLimit', cfg.action_upper_rad);
+actionInfo.Name = 'rear_steer_command_rad';
+end

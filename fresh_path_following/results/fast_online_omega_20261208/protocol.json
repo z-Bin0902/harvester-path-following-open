@@ -1,0 +1,241 @@
+{
+  "speed_mps": 2,
+  "Ts": 0.2,
+  "seeds": [
+    41921,
+    53077,
+    64109
+  ],
+  "scene_stream": 412088,
+  "scenes": [
+    {
+      "id": "s412088_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.435702,
+        "length": 46.227126,
+        "rowSpacing": 2.996999,
+        "transitionLength": 2.981297
+      },
+      "tire": 1.020821,
+      "wn": 1.833189,
+      "zeta": 0.515087,
+      "loads": [
+        624,
+        1379,
+        1596,
+        766
+      ],
+      "side_values": [
+        0,
+        0,
+        -304,
+        -135,
+        427,
+        75,
+        0,
+        0
+      ],
+      "force_n": 716,
+      "slow_phase": 1.217104,
+      "fast_phase": 5.734999,
+      "ey_m": -0.45589,
+      "heading_deg": 7.159151,
+      "seed": 297050212
+    },
+    {
+      "id": "s412088_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.391841,
+        "length": 41.584522,
+        "rowSpacing": 3.004034,
+        "transitionLength": 3.13955
+      },
+      "tire": 1.033052,
+      "wn": 2.612792,
+      "zeta": 0.835262,
+      "loads": [
+        169,
+        817,
+        835,
+        633
+      ],
+      "side_values": [
+        0,
+        0,
+        -232,
+        140,
+        205,
+        -152,
+        0,
+        0
+      ],
+      "force_n": 1656,
+      "slow_phase": 2.330404,
+      "fast_phase": 1.925568,
+      "ey_m": -0.001558,
+      "heading_deg": 4.77224,
+      "seed": 54610951
+    },
+    {
+      "id": "s412088_r0003",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.372162,
+        "length": 41.952687,
+        "rowSpacing": 3.164248,
+        "transitionLength": 3.018855
+      },
+      "tire": 1.093235,
+      "wn": 2.205734,
+      "zeta": 0.69515,
+      "loads": [
+        347,
+        893,
+        1258,
+        1428
+      ],
+      "side_values": [
+        0,
+        0,
+        -426,
+        107,
+        409,
+        -71,
+        0,
+        0
+      ],
+      "force_n": 2297,
+      "slow_phase": 3.299406,
+      "fast_phase": 4.643415,
+      "ey_m": -0.238332,
+      "heading_deg": -1.352427,
+      "seed": 216345348
+    },
+    {
+      "id": "s412088_r0004",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.682091,
+        "length": 40.58001,
+        "rowSpacing": 3.009972,
+        "transitionLength": 2.983213
+      },
+      "tire": 0.959204,
+      "wn": 1.745367,
+      "zeta": 0.514257,
+      "loads": [
+        581,
+        964,
+        1469,
+        823
+      ],
+      "side_values": [
+        0,
+        0,
+        -110,
+        39,
+        112,
+        -28,
+        0,
+        0
+      ],
+      "force_n": 2870,
+      "slow_phase": 0.206958,
+      "fast_phase": 3.838122,
+      "ey_m": -0.024966,
+      "heading_deg": 3.074053,
+      "seed": 362379842
+    }
+  ],
+  "pilot": {
+    "id": "s305814_r0001",
+    "turns": 2,
+    "geometry": {
+      "radius": 5.697687,
+      "length": 34.16715,
+      "rowSpacing": 3.322326,
+      "transitionLength": 3.016139
+    },
+    "tire": 1.030865,
+    "wn": 1.877913,
+    "zeta": 0.826676,
+    "loads": [
+      343,
+      820,
+      1254,
+      161
+    ],
+    "side_values": [
+      0,
+      0,
+      466,
+      86,
+      -296,
+      -293,
+      0,
+      0
+    ],
+    "force_n": 1939,
+    "slow_phase": 2.407892,
+    "fast_phase": 5.310665,
+    "ey_m": 0.410765,
+    "heading_deg": -7.973616,
+    "seed": 31400394
+  },
+  "learner": {
+    "random_scale": 0.004,
+    "ridge_act": 1e-05,
+    "ridge_body": [
+      0.0003,
+      0.001,
+      0.001
+    ],
+    "forgetting": 0.99,
+    "stride": 10,
+    "gamma": 0.985,
+    "horizon": 22,
+    "qy": 25,
+    "qh": 0.18,
+    "ru": 2,
+    "probe_end": 4,
+    "probe_rad": 0.044
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "budgets": {
+    "none": 0,
+    "s02": 2,
+    "s06": 6,
+    "s20": 20,
+    "turn_in": 1000,
+    "turn_out": 1000,
+    "online": 1000
+  },
+  "decision": {
+    "whole_rms_cm": 15,
+    "each_arc_rms_cm": 15,
+    "each_exit_band_cm": 5,
+    "exit_window_s": 6,
+    "retention_s": 1,
+    "require_complete": true,
+    "require_zero_violations": true,
+    "group_pass": "All four routes pass in at least two of three initial random seeds per route"
+  },
+  "protocol": "Each route starts a new random policy with no previous data. The route, plant, seed, actuator, sensors, load and disturbances match within a comparison. After its budget expires a policy keeps the last committed gain. All policies receive the same initial external excitation. Every route is run continuously with no turn reset. Zero training on the pilot is transferred to the formal runs."
+}

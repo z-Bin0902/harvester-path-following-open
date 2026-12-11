@@ -1,0 +1,16 @@
+{
+  "examined_known_historical_geometry_count": 1992,
+  "holdout_overlap_with_examined_earlier_geometry": 0,
+  "current_disjoint_counts": {
+    "development": 2,
+    "training": 24,
+    "validation": 2,
+    "holdout": 4
+  },
+  "holdout_ids": [
+    "s969937_r0001",
+    "s969937_r0002",
+    "s969937_r0003",
+    "s969937_r0004"
+  ]
+}

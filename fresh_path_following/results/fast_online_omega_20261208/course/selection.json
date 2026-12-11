@@ -1,0 +1,78 @@
+{
+  "scores": [
+    {
+      "ru": 200,
+      "w": 5,
+      "passes": 0,
+      "exits": 0,
+      "score": 355.4492134553988
+    },
+    {
+      "ru": 200,
+      "w": 25,
+      "passes": 0,
+      "exits": 0,
+      "score": 350.7399437784842
+    },
+    {
+      "ru": 200,
+      "w": 100,
+      "passes": 0,
+      "exits": 0,
+      "score": 223.20042465132104
+    },
+    {
+      "ru": 600,
+      "w": 5,
+      "passes": 0,
+      "exits": 2,
+      "score": 176.23120826504515
+    },
+    {
+      "ru": 600,
+      "w": 25,
+      "passes": 0,
+      "exits": 1,
+      "score": 48.159956848118185
+    },
+    {
+      "ru": 600,
+      "w": 100,
+      "passes": 0,
+      "exits": 0,
+      "score": 56.265695781777026
+    },
+    {
+      "ru": 1200,
+      "w": 5,
+      "passes": 0,
+      "exits": 2,
+      "score": 29.265110232707062
+    },
+    {
+      "ru": 1200,
+      "w": 25,
+      "passes": 0,
+      "exits": 3,
+      "score": 25.28955766400555
+    },
+    {
+      "ru": 1200,
+      "w": 100,
+      "passes": 0,
+      "exits": 2,
+      "score": 36.265552383684934
+    }
+  ],
+  "selected_ru": 1200,
+  "selected_course_weight": 25,
+  "protocol_sha256": "33968692928374a098518a3d42db4e502bf5e7623f311ad71c73e328300b185c",
+  "source_hashes": {
+    "CourseBellman.m": "b07849c813277a32ef2237b7427f02e63fb29df25037f79d9f0e1b1b7d4f9c06",
+    "FastBellman.m": "c97f3436c27acfa0b75d033454a9138fff4a56faf75e4b11c27425ac26e12e2c",
+    "course_case.m": "c2dd2d3413c5f340c3581a1c59075051b4b1f9480fbcb6ddb375134ea282f8b7",
+    "course_worker.m": "e6d56a9a6d29b86837e04ade9addd442a88b59147c80688fc54e35fed83c2ae5",
+    "fast_native_runner.m": "e7c3ecd0461ca501ac3252a9739ae8b7e9fcc6aceaec450d09177c8aed9e6480",
+    "fast_native_sfun.m": "fbcaa3aed3d6d176d5d5c87a3d51cc2d6da61d9a297b0a698638777e5401f24c"
+  }
+}

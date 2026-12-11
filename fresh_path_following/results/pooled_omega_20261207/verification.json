@@ -1,0 +1,179 @@
+{
+  "protocol_sha256": "868786ba2524318b69fa5442bf8078b05eeb40ae08219915f531309d8253d36c",
+  "native_runs": 2290,
+  "complete": 208,
+  "elapsed_from_first_validation_request_to_last_stop_minutes": 30.45,
+  "counts": {
+    "training": 2041,
+    "complete_train": 110,
+    "validation": 153,
+    "blind": 96
+  },
+  "training_steps": 225744,
+  "training_fit_actions": 225744,
+  "training_updates": 2386,
+  "trained_layer_updates": [
+    2386,
+    2386,
+    2386
+  ],
+  "blind": {
+    "warm": {
+      "initial": {
+        "n": 12,
+        "complete": 9,
+        "planned": 36,
+        "retained": 6,
+        "rms": 18.947306982946625,
+        "arc": 31.405591249243937,
+        "objective": 118.68916065232283,
+        "progress": 0.8150848059314225
+      },
+      "selected": {
+        "n": 12,
+        "complete": 11,
+        "planned": 36,
+        "retained": 13,
+        "rms": 25.2014219028957,
+        "arc": 33.38210031490213,
+        "objective": 67.27220858960017,
+        "progress": 0.9730148731875663
+      },
+      "hold": {
+        "n": 12,
+        "complete": 11,
+        "planned": 36,
+        "retained": 11,
+        "rms": 26.024502149343764,
+        "arc": 34.81044202019518,
+        "objective": 69.31008047467263,
+        "progress": 0.9730068221366853
+      },
+      "update": {
+        "n": 12,
+        "complete": 12,
+        "planned": 36,
+        "retained": 12,
+        "rms": 28.954206558224545,
+        "arc": 41.03150113475116,
+        "objective": 46.662539891557884,
+        "progress": 1.0
+      }
+    },
+    "scratch": {
+      "initial": {
+        "n": 12,
+        "complete": 0,
+        "planned": 36,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 427.6580925831063,
+        "progress": 0.1210396982718067
+      },
+      "selected": {
+        "n": 12,
+        "complete": 0,
+        "planned": 36,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 405.8267357514358,
+        "progress": 0.10394135089560626
+      },
+      "hold": {
+        "n": 12,
+        "complete": 0,
+        "planned": 36,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 403.39379898479797,
+        "progress": 0.10463139110019533
+      },
+      "update": {
+        "n": 12,
+        "complete": 0,
+        "planned": 36,
+        "retained": 0,
+        "rms": null,
+        "arc": null,
+        "objective": 403.39379898479797,
+        "progress": 0.10463139110019533
+      }
+    }
+  },
+  "blind_pairs": 24,
+  "exposed": 12,
+  "unknown": 3,
+  "old": {
+    "min_steps": 3177,
+    "max_steps": 3287,
+    "original_ppo15_eligible_actions": 75943,
+    "original_ppo15_rollouts": 90,
+    "chains": 18,
+    "turn_by_seed": {
+      "17831": {
+        "updates": 12,
+        "used": 1599
+      },
+      "27367": {
+        "updates": 12,
+        "used": 1595
+      },
+      "39079": {
+        "updates": 12,
+        "used": 1594
+      }
+    },
+    "example_first_action_s": 22.0,
+    "example_last_action_s": 48.0,
+    "first_commit_s": 48.2,
+    "lags": [
+      {
+        "case": "G_steady",
+        "lag_s": 0.8,
+        "correlation": 0.9762028935309173
+      },
+      {
+        "case": "G_wave",
+        "lag_s": 0.8,
+        "correlation": 0.9753534250900703
+      },
+      {
+        "case": "H_steady",
+        "lag_s": 0.8,
+        "correlation": 0.9696217129514196
+      },
+      {
+        "case": "H_wave",
+        "lag_s": 0.8,
+        "correlation": 0.9721539094885914
+      },
+      {
+        "case": "I_steady",
+        "lag_s": 0.8,
+        "correlation": 0.9757538178367304
+      },
+      {
+        "case": "I_wave",
+        "lag_s": 0.8,
+        "correlation": 0.9778279091490657
+      },
+      {
+        "case": "J_steady",
+        "lag_s": 0.8,
+        "correlation": 0.9712460959392669
+      },
+      {
+        "case": "J_wave",
+        "lag_s": 0.8,
+        "correlation": 0.9733948441058822
+      }
+    ],
+    "old_10s": 0.2180653753474073,
+    "old_20s": 0.04755250792540563,
+    "new_10s": 0.7783125570686419,
+    "new_20s": 0.6057704364907279
+  }
+}

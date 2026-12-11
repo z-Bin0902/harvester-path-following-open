@@ -1,0 +1,474 @@
+{
+  "speed_mps": 2,
+  "Ts": 0.2,
+  "seeds": [
+    45019,
+    57269,
+    70709
+  ],
+  "learner": {
+    "random_scale": 0.004,
+    "ridge_act": 1e-05,
+    "ridge_body": [
+      0.0003,
+      0.001,
+      0.001
+    ],
+    "forgetting": 0.99,
+    "stride": 10,
+    "gamma": 0.985,
+    "horizon": 22,
+    "qy": 25,
+    "qh": 0.18,
+    "ru": 2,
+    "probe_end": 4,
+    "probe_rad": 0.044
+  },
+  "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+  ],
+  "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+  ],
+  "decision": {
+    "whole_rms_cm": 15,
+    "each_arc_rms_cm": 15,
+    "each_exit_band_cm": 5,
+    "exit_window_s": 6,
+    "retention_s": 1,
+    "require_complete": true,
+    "require_zero_violations": true,
+    "group_pass": "All four routes pass in at least two of three initial random seeds per route"
+  },
+  "development": [
+    {
+      "id": "s784321_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.67778,
+        "length": 35.249485,
+        "rowSpacing": 3.09986,
+        "transitionLength": 2.781347
+      },
+      "tire": 0.997918,
+      "wn": 2.572399,
+      "zeta": 0.529944,
+      "loads": [
+        557,
+        1192,
+        1879,
+        347
+      ],
+      "side_values": [
+        0,
+        0,
+        282,
+        372,
+        -761,
+        529,
+        0,
+        0
+      ],
+      "force_n": 2252,
+      "slow_phase": 2.072959,
+      "fast_phase": 0.946853,
+      "ey_m": 0.337116,
+      "heading_deg": 5.534165,
+      "seed": 529313417
+    },
+    {
+      "id": "s784321_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.489001,
+        "length": 54.048396,
+        "rowSpacing": 3.044659,
+        "transitionLength": 2.975738
+      },
+      "tire": 1.148071,
+      "wn": 2.469034,
+      "zeta": 0.809141,
+      "loads": [
+        790,
+        847,
+        1725,
+        299
+      ],
+      "side_values": [
+        0,
+        0,
+        -119,
+        -195,
+        118,
+        -319,
+        0,
+        0
+      ],
+      "force_n": 1813,
+      "slow_phase": 0.920913,
+      "fast_phase": 4.552644,
+      "ey_m": -0.105283,
+      "heading_deg": 6.410723,
+      "seed": 372393440
+    }
+  ],
+  "training": [
+    {
+      "id": "s1041749_r0001",
+      "turns": 4,
+      "geometry": {
+        "radius": 5.55798,
+        "length": 54.998045,
+        "rowSpacing": 3.391396,
+        "transitionLength": 3.031635
+      },
+      "tire": 1.073147,
+      "wn": 1.823567,
+      "zeta": 0.683254,
+      "loads": [
+        541,
+        1437,
+        1896,
+        1486
+      ],
+      "side_values": [
+        0,
+        0,
+        -285,
+        -416,
+        114,
+        -508,
+        0,
+        0
+      ],
+      "force_n": 1479,
+      "slow_phase": 2.392989,
+      "fast_phase": 5.105271,
+      "ey_m": 0.349776,
+      "heading_deg": -3.989563,
+      "seed": 62944625
+    }
+  ],
+  "validation": [
+    {
+      "id": "s912751_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.657373,
+        "length": 48.677776,
+        "rowSpacing": 3.263691,
+        "transitionLength": 2.740797
+      },
+      "tire": 1.053998,
+      "wn": 2.321763,
+      "zeta": 0.793502,
+      "loads": [
+        226,
+        961,
+        1337,
+        1702
+      ],
+      "side_values": [
+        0,
+        0,
+        -569,
+        541,
+        477,
+        -144,
+        0,
+        0
+      ],
+      "force_n": 2121,
+      "slow_phase": 5.484493,
+      "fast_phase": 3.189638,
+      "ey_m": 0.355701,
+      "heading_deg": 0.497425,
+      "seed": 245451362
+    },
+    {
+      "id": "s912751_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.21679,
+        "length": 37.712298,
+        "rowSpacing": 3.166083,
+        "transitionLength": 3.09131
+      },
+      "tire": 1.052285,
+      "wn": 1.755948,
+      "zeta": 0.804665,
+      "loads": [
+        202,
+        839,
+        1833,
+        1740
+      ],
+      "side_values": [
+        0,
+        0,
+        153,
+        34,
+        -137,
+        117,
+        0,
+        0
+      ],
+      "force_n": 1540,
+      "slow_phase": 5.860755,
+      "fast_phase": 3.850438,
+      "ey_m": 0.284653,
+      "heading_deg": 7.448313,
+      "seed": 10483993
+    }
+  ],
+  "holdout": [
+    {
+      "id": "s1159217_r0001",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.506155,
+        "length": 35.96009,
+        "rowSpacing": 3.107018,
+        "transitionLength": 2.797451
+      },
+      "tire": 1.173583,
+      "wn": 1.626748,
+      "zeta": 0.748722,
+      "loads": [
+        119,
+        130,
+        2090,
+        1533
+      ],
+      "side_values": [
+        0,
+        0,
+        -479,
+        739,
+        496,
+        -135,
+        0,
+        0
+      ],
+      "force_n": 1542,
+      "slow_phase": 3.23951,
+      "fast_phase": 4.642042,
+      "ey_m": 0.295486,
+      "heading_deg": 3.555761,
+      "seed": 353469711
+    },
+    {
+      "id": "s1159217_r0002",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.688269,
+        "length": 40.814747,
+        "rowSpacing": 3.154618,
+        "transitionLength": 2.739607
+      },
+      "tire": 1.070711,
+      "wn": 2.416164,
+      "zeta": 0.823632,
+      "loads": [
+        910,
+        1071,
+        1951,
+        136
+      ],
+      "side_values": [
+        0,
+        0,
+        375,
+        443,
+        -143,
+        314,
+        0,
+        0
+      ],
+      "force_n": 1946,
+      "slow_phase": 6.005558,
+      "fast_phase": 0.341244,
+      "ey_m": -0.445184,
+      "heading_deg": 2.455752,
+      "seed": 226658731
+    },
+    {
+      "id": "s1159217_r0003",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.347615,
+        "length": 38.76642,
+        "rowSpacing": 3.362646,
+        "transitionLength": 2.957743
+      },
+      "tire": 1.109107,
+      "wn": 1.904873,
+      "zeta": 0.673018,
+      "loads": [
+        897,
+        1947,
+        2056,
+        1030
+      ],
+      "side_values": [
+        0,
+        0,
+        -201,
+        -146,
+        214,
+        -267,
+        0,
+        0
+      ],
+      "force_n": 2109,
+      "slow_phase": 4.387803,
+      "fast_phase": 2.568256,
+      "ey_m": 0.138477,
+      "heading_deg": -3.19506,
+      "seed": 202850524
+    },
+    {
+      "id": "s1159217_r0004",
+      "turns": 2,
+      "geometry": {
+        "radius": 5.774834,
+        "length": 53.256336,
+        "rowSpacing": 3.074113,
+        "transitionLength": 2.982349
+      },
+      "tire": 1.033807,
+      "wn": 1.75342,
+      "zeta": 0.648905,
+      "loads": [
+        117,
+        623,
+        814,
+        1091
+      ],
+      "side_values": [
+        0,
+        0,
+        -67,
+        -40,
+        50,
+        -13,
+        0,
+        0
+      ],
+      "force_n": 2038,
+      "slow_phase": 0.089435,
+      "fast_phase": 2.675866,
+      "ey_m": -0.190279,
+      "heading_deg": 5.173356,
+      "seed": 233810868
+    }
+  ],
+  "schedules": [
+    1,
+    2,
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "early_steps": [
+    10,
+    30,
+    100,
+    300
+  ],
+  "baseline": {
+    "algorithm": "previous",
+    "ru": 1200.0,
+    "weight": 25.0,
+    "preview": 13,
+    "forgetting": 0.99
+  },
+  "candidates": [
+    {
+      "algorithm": "forecast",
+      "ru": 10.0,
+      "weight": 2.0,
+      "arc_weight": 0.0,
+      "spread": 0.0,
+      "preview": 28,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "forecast",
+      "ru": 10.0,
+      "weight": 2.0,
+      "arc_weight": 2.0,
+      "spread": 0.0,
+      "preview": 28,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "forecast",
+      "ru": 10.0,
+      "weight": 2.0,
+      "arc_weight": 2.0,
+      "spread": 0.09,
+      "preview": 28,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "forecast",
+      "ru": 70.0,
+      "weight": 8.0,
+      "arc_weight": 0.0,
+      "spread": 0.0,
+      "preview": 28,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "forecast",
+      "ru": 70.0,
+      "weight": 8.0,
+      "arc_weight": 2.0,
+      "spread": 0.0,
+      "preview": 28,
+      "forgetting": 0.999
+    },
+    {
+      "algorithm": "forecast",
+      "ru": 70.0,
+      "weight": 8.0,
+      "arc_weight": 2.0,
+      "spread": 0.09,
+      "preview": 28,
+      "forgetting": 0.999
+    }
+  ],
+  "tuning": "Two development roads, one development seed. Maximize passed whole routes, then minimize mean normalized gate excess, then maximize retained exits, then minimize RMS. Never select using holdout results.",
+  "stopping": "Both methods must continue for at least four four-turn missions. Stop after two consecutive passing validation checkpoints, or after at least eight missions and three successive validation checkpoints with no material improvement in passing count or mean gate excess (0.03). Audit cap 24 four-turn missions per seed. An independent four-road confirmation is mandatory. Pick the earliest passing validation checkpoint and the best observed validation checkpoint if none passes.",
+  "short_budget_s": 60,
+  "design": "Repeat the velocity-forecast policy chosen on the original development cases, with no further tuning. Use three new seeds, one new calibration road and four new joint-mismatch holdout roads. Compare learning for 20 s on the new road, learning continually from zero, and learning for 6 s on the separate calibration road plus 20 s on the new road. Charge only causal policy exposure, and log all trips.",
+  "forecast": "Speed differences are fitted to eight measured velocity lags from 0 to 5 s with target 2 m/s, ridge .01, forgetting .998. A three-parameter actuator regression includes the previous issued command. Stage cost may upweight high curvature and an envelope of possible speeds. All fitted coefficients and sufficient statistics persist. Foresee at most 5.6 s of the public reference. Development and validation are separate and never transfer their fitted policies. Formal roads are shared with the two other methods for a paired comparison.",
+  "forecast_sources": {
+    "forecast_model.hpp": "d086e4d1654fef7d1e5b13150c12449f981f40a3fa4c089ba90222c07fa48433",
+    "ForecastOmega.m": "236adc6782a286aff791b89749b59daceaa210d3a232f7ce147dee32fca0927e",
+    "ContinuingOmega.m": "8fa0dc4b8eb62c6782f773661a0646badecfa901482d4e04e5c2cb02e95a9065",
+    "bounded_rollout.cpp": "4a00fc6ca14ded56b5c58eba9fc338d2aa55a4727405e7f86af7969cf2f22507"
+  },
+  "fixed_policy": {
+    "algorithm": "forecast",
+    "ru": 10.0,
+    "weight": 2.0,
+    "arc_weight": 2.0,
+    "spread": 0.09,
+    "preview": 28,
+    "forgetting": 0.999
+  }
+}

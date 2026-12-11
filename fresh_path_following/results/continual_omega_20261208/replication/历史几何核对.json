@@ -1,0 +1,25 @@
+{
+  "geometry_fields": [
+    "radius",
+    "length",
+    "rowSpacing",
+    "transitionLength"
+  ],
+  "historical_distinct": 91,
+  "tested": 8,
+  "overlap": 0,
+  "historical_protocols": {
+    "results/cumulative_online_20261207/protocol.json": 3,
+    "results/fast_online_omega_20261208/course/paired/protocol.json": 6,
+    "results/fast_online_omega_20261208/course/protocol.json": 6,
+    "results/fast_online_omega_20261208/protocol.json": 5,
+    "results/final_three_matrix_20261201/protocol.json": 42,
+    "results/final_three_matrix_20261201/wave_exact/protocol.json": 16,
+    "results/fusion13_pilot_20261202/protocol.json": 3,
+    "results/fusion_continuous_20261202/protocol.json": 4,
+    "results/fusion_handoff_20261202/protocol.json": 4,
+    "results/joint_mismatch_online_20261207/protocol.json": 2,
+    "results/online_omega_bends_20261207/protocol.json": 21,
+    "results/pooled_omega_20261207/protocol.json": 7
+  }
+}

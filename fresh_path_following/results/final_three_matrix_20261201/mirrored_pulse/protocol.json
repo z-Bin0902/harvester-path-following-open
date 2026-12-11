@@ -1,0 +1,88 @@
+{
+  "parent_protocol": "1e3a799425c710ee31e5e80a4e852cff5ed05eeefc7bd876c0323a084606b987",
+  "scenes": [
+    {
+      "id": "mirror_pulse_opposite_small_R_RL_+1000N",
+      "path": "turn_right",
+      "speed_mps": 1.0,
+      "geometry": {
+        "radius": 5.8,
+        "leadIn": 20.0,
+        "leadOut": 20.0
+      },
+      "s0": 2.0,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "seed": 2026082501,
+      "sensor": "SENS-IDEAL-SYNC",
+      "tire": 1.1,
+      "nom_tire": 1.1,
+      "wn": 2.671,
+      "zeta": 0.503,
+      "payload": 0.0,
+      "load_kind": "constant",
+      "side_n": 1000.0,
+      "onset_s": 21.0,
+      "force_n": 0.0,
+      "slow_phase": 0.0,
+      "fast_phase": 0.0,
+      "controller_level": 0
+    },
+    {
+      "id": "mirror_pulse_opposite_small_R_RL_-1000N",
+      "path": "turn_right",
+      "speed_mps": 1.0,
+      "geometry": {
+        "radius": 5.8,
+        "leadIn": 20.0,
+        "leadOut": 20.0
+      },
+      "s0": 2.0,
+      "ey_m": 0.3,
+      "heading_deg": -5.0,
+      "seed": 2026082501,
+      "sensor": "SENS-IDEAL-SYNC",
+      "tire": 1.1,
+      "nom_tire": 1.1,
+      "wn": 2.671,
+      "zeta": 0.503,
+      "payload": 0.0,
+      "load_kind": "constant",
+      "side_n": -1000.0,
+      "onset_s": 21.0,
+      "force_n": 0.0,
+      "slow_phase": 0.0,
+      "fast_phase": 0.0,
+      "controller_level": 0
+    }
+  ],
+  "membership": [
+    {
+      "suite": "mirror_pulse",
+      "label": "opposite_small_L_RL_+1000N",
+      "id": "pulse_s02_bend_1000"
+    },
+    {
+      "suite": "mirror_pulse",
+      "label": "opposite_small_L_RL_-1000N",
+      "id": "pulse_s02_bend_-1000"
+    },
+    {
+      "suite": "mirror_pulse",
+      "label": "opposite_small_R_RL_+1000N",
+      "id": "mirror_pulse_opposite_small_R_RL_+1000N"
+    },
+    {
+      "suite": "mirror_pulse",
+      "label": "opposite_small_R_RL_-1000N",
+      "id": "mirror_pulse_opposite_small_R_RL_-1000N"
+    }
+  ],
+  "inputs": {
+    "results/headland_90_20261127/turn_pulse/runs/opposite_small_L_RL_+1000N/declaration.json": "04a4b46b8353d0b0ca4ad3eaf259d099e1bf8ec161edd849c7b0ad356decb49e",
+    "results/headland_90_20261127/turn_pulse/runs/opposite_small_L_RL_-1000N/declaration.json": "fc14be0ae2709a6167e96ce6f358bdaa1b11c6ba9f31a380f3b851d366175b88",
+    "results/headland_90_20261127/turn_pulse/runs/opposite_small_R_RL_+1000N/declaration.json": "2cee971fdf10eebf540521893ef3cbfab2d9dc2d938b1be3013f1208bcfc19e0",
+    "results/headland_90_20261127/turn_pulse/runs/opposite_small_R_RL_-1000N/declaration.json": "cd58c1263604924e147d5a5a107068f497d69b46a2796056321fa2a749c451a7"
+  },
+  "reason": "Four separately archived quarter-turn pulse cases; two left cases are exact aliases, two right cases have mirrored initial errors."
+}

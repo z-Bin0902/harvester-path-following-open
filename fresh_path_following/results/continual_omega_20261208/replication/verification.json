@@ -1,0 +1,12 @@
+{
+  "confirmation_runs": 36,
+  "new_seeds": [
+    45019,
+    57269,
+    70709
+  ],
+  "disjoint_geometry": true,
+  "max_command_replay": 0.0,
+  "max_native_command_error": 0.0,
+  "max_causal_forecast_error": 7.993605777301127e-15
+}

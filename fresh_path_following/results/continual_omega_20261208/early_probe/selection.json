@@ -1,0 +1,40 @@
+{
+  "bounded": {
+    "algorithm": "boot",
+    "ru": 10.0,
+    "weight": 2.0,
+    "arc_weight": 2.0,
+    "spread": 0.09,
+    "preview": 28,
+    "forgetting": 0.999,
+    "stride": 5,
+    "probe_end": 2.0
+  },
+  "scores": [
+    {
+      "index": 0,
+      "passes": 2,
+      "excess": 0.13758460308205506,
+      "retained": 8
+    },
+    {
+      "index": 1,
+      "passes": 2,
+      "excess": 0.14991883398016181,
+      "retained": 8
+    },
+    {
+      "index": 2,
+      "passes": 3,
+      "excess": 0.1271787331649796,
+      "retained": 8
+    },
+    {
+      "index": 3,
+      "passes": 3,
+      "excess": 0.1271787331649796,
+      "retained": 8
+    }
+  ],
+  "originating_model_sha256": "d98d65c1afeada968faa17828f510197fcd123f105de6e348e40ede1bb0e218c"
+}

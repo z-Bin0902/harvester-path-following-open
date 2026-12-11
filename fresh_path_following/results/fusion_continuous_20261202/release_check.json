@@ -1,0 +1,17 @@
+{
+  "registered_runs": 56,
+  "distinct_native_files": 56,
+  "common_prefix_pairs": 16,
+  "indistinguishable_prefixes": 16,
+  "fusion_runs_with_interturn_history": 32,
+  "between_turns_ticks": 3905,
+  "full_mhe_history_ticks_between_turns": 3905,
+  "independently_compared_rms_and_peak_scores": 2800,
+  "worst_score_difference_cm": 1.4210854715202004e-14,
+  "independently_checked_exit_windows": 112,
+  "worst_recovery_difference_s": 0.0,
+  "native_and_full_run_limit_count_differences": 0,
+  "valid_png": 16,
+  "valid_svg": 16,
+  "report_links_checked": 225
+}

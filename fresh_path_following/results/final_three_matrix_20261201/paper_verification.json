@@ -1,0 +1,28 @@
+{
+  "pages": 30,
+  "total_figures": 52,
+  "new_figures": 38,
+  "pages_with_new": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "pdf_sha256": "624603010d26bcac40095886bf7d9b6695381ad6a162e4188d7288fa110f6d04",
+  "source_sha256": "90dbeaa009833467a665e271df486befb4c0af5aa7b109e36ab514b24d5a2ba1",
+  "all_pages_rendered": true,
+  "figure_references_resolved": true
+}

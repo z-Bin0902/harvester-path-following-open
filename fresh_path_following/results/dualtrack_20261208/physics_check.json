@@ -1,0 +1,10 @@
+{
+  "rest_max": 0,
+  "equal_drive_cross_motion": 0,
+  "mirrored_motion_max": 8.8817841970012523E-16,
+  "left_yaw_rad": 1.5962440275631289,
+  "right_yaw_rad": -1.5962440275631287,
+  "firm_yaw_rate": 0.29324914662364793,
+  "soft_yaw_rate": 0.31890108248592142,
+  "half_step_position_difference_m": 0.00011717067305885235
+}
