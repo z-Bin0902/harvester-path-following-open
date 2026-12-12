@@ -1,0 +1,545 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正常测量与动力学大失配 · 双履带 V2</title><style>:root{color-scheme:light}body{margin:auto;padding:28px 4vw 55px;max-width:1080px;color:#172f40;background:white;font:17px/1.78 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}header{color:#136760;font-weight:600;font-size:15px}nav{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 19px;margin:9px 0 29px}nav a{color:#435f72}h1,h2{line-height:1.38;font-weight:650;text-wrap:balance}h1{font-size:clamp(26px,3.5vw,36px);margin-bottom:22px}h2{font-size:clamp(21px,2.6vw,25px);border-top:2px solid #cedfe5;padding-top:22px;margin-top:46px;scroll-margin-top:18px}img{width:100%;height:auto;display:block}a{color:#00629c;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}p,li{overflow-wrap:anywhere;margin:12px 0}strong{color:#0c5152;font-weight:650}code{font:14px/1.7 ui-monospace,monospace;background:#f1f5f7;border-radius:4px;padding:2px 4px}main>p:first-of-type{font-size:1.11em}ul{padding-left:25px}.scroll{overflow-x:auto;margin:19px 0 23px}table{font-size:15px;line-height:1.48;border-collapse:collapse;width:100%}td,th{padding:10px 12px;vertical-align:middle;min-width:48px;border-bottom:1px solid #dbe6eb}td{white-space:nowrap}th{background:#edf4f6;font-size:14px;color:#1d4459;font-weight:600}td:first-child,th:first-child{text-align:left}tr:hover td{background:#f8fafb}h2:last-of-type{border-color:#006b69;color:#0c5152} @media(max-width:650px){body{font-size:16px}th,td{padding:7px 8px}table{font-size:14px}}@media print{.scroll{overflow:visible}body{padding:0;font-size:10pt;line-height:1.55}h1{font-size:18pt}h2{font-size:14pt;break-after:avoid}table,img{break-inside:avoid}td,th{font-size:8.5pt;padding:5px 4px}td{white-space:normal}nav{display:none}}
+img{max-width:100%}td:not(:first-child){text-align:right}</style><body><header>收获机路径跟踪与快速在线学习　 /　 双履带 V2　 /　 2026-12-12</header><nav><a href="#s0">实走轨迹</a><a href="#s1">验证时间</a><a href="#s2">学习与分权</a><a href="#s3">加卸载</a><a href="#s4">第五弯</a><a href="#s5">降权分叉</a><a href="#s6">原始记录</a><a href="#s7">总结</a></nav><main><h1>双履带大失配下，持续学习能改善多少跟踪误差？</h1>
+<p><strong>正常测量下，持续更新在两组都降低了平均横偏，但还不能保证每次掉头都准确。</strong> 与第 10 s 停止更新 RL 响应和价值的同场对照相比，原路线全程 RMS 降低 2.15 cm，新路线降低 1.63 cm。新路线的 72 个出口全部回带，却只有 6/12 趟六弯都达标。重复失分集中在两条路线的第五弯。</p>
+<p>本轮按测量可靠、动力学未知的要求，固定正常测量档和车辆大失配工况。192 趟双履带闭环仿真在本地完成，189 趟走到终点。原 V2 控制器、轮式数据和退化测量记录保留原样。结果限于仿真。</p>
+<p><a href="protocol.md">实验协议</a> · <a href="README.md">复现说明</a> · <a href="summary/cases.csv">逐趟</a> · <a href="summary/turns.csv">逐弯</a> · <a href="summary/shocks.csv">变载分叉</a> · <a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html">360 次降权图册</a> · <a href="summary/evidence_index.csv">原始索引</a></p>
+<h2 id="s0">1　先看割台实走轨迹</h2>
+<p><img src="figures/trajectory_new.png" alt="新路线组首趟的等比例割台轨迹、带符号横偏和实际权限"></p>
+<p>图取实验清单中新路线组首趟。两种转向方案在米级 XY 上接近，按厘米看误差已经分开。横偏向路径左侧为正。权限是当拍 RL 命令所占比例，转向命令为左右履带速度半差。蓝、橙两条轨迹各自重新闭环行驶。</p>
+<p><img src="figures/trajectory_paired.png" alt="配对组首趟的等比例轨迹与带符号横偏"></p>
+<p>每组 4 条路线 × 3 个种子 × 8 种方案，每趟计划连续六个 Ω 掉头。两组各 12 趟/方法、72 个计划出口/方法。运行前固定<a href="schedule.json">清单</a>、<a href="registered_sha256.json">协议和源文件摘要</a>，新路线组不调参。两组分别报告。</p>
+<ul>
+<li><strong>配对组</strong>用 102181、116593、138239、157271 与 46337、62773、90149。第 40 s 从 200 kg 加载至 2100 kg，第 95 s 卸回 200 kg。将原 E4 关探测组的测量切换到正常档，同一仲裁器的全程 RMS 从 7.55 降至 3.35 cm，12/12 趟下降，回带从 54/72 增至 71/72。这个差值反映测量档变化。<a href="summary/measurement_pairs.csv">逐对对照</a></li>
+<li><strong>新路线组</strong>用 208127、226381、244997、267193 与 51193、73589、95383。按参考进度预定时刻在第一、二长弧加卸载。主线实走触发在相应长弧的 25.3%–26.5% 和 32.3%–34.7%。新路线、车辆参数、种子和变载时机一起改变，两组之间的差距不能单独归因给载荷。</li>
+<li><strong>测量与大失配</strong>保持小幅噪声，割台 X、Y 标准差各 4 mm，航向 0.0014 rad，八通道见<a href="protocol.md">协议</a>。无失锁、读数保持或人为慢偏置。使用 shifted 车辆和 adverse 地形。8 条路线对应的空车质量为 6700–7496 kg，左右驱动时间常数分别为 0.210–0.250 s 和 0.365–0.435 s。地面左右附着、滚阻、坡度和负载不均随位置或时间变化。控制器不读取真实质量、地面信息、变载标签或真实横偏。<a href="summary/vehicles.csv">模拟参数与地面记录</a></li>
+</ul>
+<h2 id="s1">2　多快达到什么精度</h2>
+<p><strong>单弯达标</strong>要求该长弧的实际横偏 RMS ≤11.5 cm，且从完整掉头出口起的 6 s 观察窗最后 1 s 连续在 ±5 cm。控制周期 0.2 s，窗口含两端 31 点，最后 6 点全部在带。11.5 cm 沿用项目比较线，尚未经过田间验收。未到达或窗口缺失计失败。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>持续更新的 V2</th>
+<th align="right">配对组</th>
+<th align="right">新路线组</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完程</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+</tr>
+<tr>
+<td>全程 / 长弧 / 完整掉头 / 出口 RMS（cm）</td>
+<td align="right">3.35 / 4.03 / 4.85 / 4.10</td>
+<td align="right">5.85 / 9.23 / 9.50 / 4.12</td>
+</tr>
+<tr>
+<td>全程 / 长弧最大绝对横偏（cm）</td>
+<td align="right">41.35 / 23.95</td>
+<td align="right">86.58 / 81.44</td>
+</tr>
+<tr>
+<td>首次连续 1 s 在带，确认中位数</td>
+<td align="right">2.7 s，13.5 次交互</td>
+<td align="right">2.7 s，13.5 次交互</td>
+</tr>
+<tr>
+<td>首弯达标</td>
+<td align="right">12/12</td>
+<td align="right">12/12</td>
+</tr>
+<tr>
+<td>首次完整验证，中位数</td>
+<td align="right">48.3 s，241.5 次交互</td>
+<td align="right">47.6 s，238 次交互</td>
+</tr>
+<tr>
+<td>验证时间与交互范围</td>
+<td align="right">46.6–51.0 s，233–255 次</td>
+<td align="right">46.6–52.2 s，233–261 次</td>
+</tr>
+<tr>
+<td>验证时累计响应 / 价值更新范围</td>
+<td align="right">23–25 / 20–22 次</td>
+<td align="right">23–26 / 20–23 次</td>
+</tr>
+<tr>
+<td>回带 / 单弯达标</td>
+<td align="right">71/72 · 71/72</td>
+<td align="right">72/72 · 66/72</td>
+</tr>
+<tr>
+<td>六弯全达标</td>
+<td align="right">11/12 趟</td>
+<td align="right">6/12 趟</td>
+</tr>
+</tbody></table></div>
+<p>RMS 先把每趟相应片段的实际采样合并求均方根，再对各趟等权平均。峰值是最大绝对横偏。偶数样本中位数可能出现半次，单趟交互次数均为整数。计时从车辆起步开始，首弯完整验证包括走到地头、掉头和观察 6 s。它给出首次证实表现的时刻，不能当作学会转向的最短时间。</p>
+<p>每趟无预训练，独立初始化车辆偏差和测量噪声，RL 的弱反馈项按种子抽取，响应和价值参数从零起步。前 20 次交互由基线控制，随机弱反馈没有直接控制履带。响应在第 10 次交互首次更新，价值在第 40 次首次更新。起步直线短时在带只能反映当时闭环表现。<a href="summary/cases.csv">逐趟时间与更新次数</a></p>
+<h2 id="s2">3　继续更新与改变转向权各有什么作用</h2>
+<p><img src="figures/learning.png" alt="逐路线同场差值和六弯表现"></p>
+<p>每个方案关闭微探测，按同场初始状态、测量噪声和指令约束配对。三个冻结组在 10 s、加载、卸载的相应观测更新后，停止更新 RL 响应模型和价值权重。基线估计、速度预测、状态测量、规划、仲裁和实际动作回写继续工作。固定权限组在同样预热后限速过渡，仍可学习。下表全程、长弧和峰值均用 cm。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>方案</th>
+<th align="right">完程</th>
+<th align="right">全程 RMS</th>
+<th align="right">长弧 RMS</th>
+<th align="right">峰值</th>
+<th align="right">回带</th>
+<th align="right">单弯达标</th>
+<th align="right">六弯全过</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配对</td>
+<td>持续更新</td>
+<td align="right">12/12</td>
+<td align="right">3.35</td>
+<td align="right">4.03</td>
+<td align="right">41.35</td>
+<td align="right">71/72</td>
+<td align="right">71/72</td>
+<td align="right">11/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>10 s 冻结</td>
+<td align="right">12/12</td>
+<td align="right">5.50</td>
+<td align="right">7.88</td>
+<td align="right">55.39</td>
+<td align="right">65/72</td>
+<td align="right">56/72</td>
+<td align="right">4/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>加载时冻结</td>
+<td align="right">12/12</td>
+<td align="right">4.46</td>
+<td align="right">6.59</td>
+<td align="right">68.47</td>
+<td align="right">70/72</td>
+<td align="right">64/72</td>
+<td align="right">5/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>卸载时冻结</td>
+<td align="right">12/12</td>
+<td align="right">4.04</td>
+<td align="right">6.04</td>
+<td align="right">61.85</td>
+<td align="right">72/72</td>
+<td align="right">69/72</td>
+<td align="right">9/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>仅基线</td>
+<td align="right">9/12</td>
+<td align="right">10.38</td>
+<td align="right">11.96</td>
+<td align="right">327.20</td>
+<td align="right">62/72</td>
+<td align="right">59/72</td>
+<td align="right">5/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>固定 50%</td>
+<td align="right">12/12</td>
+<td align="right">3.94</td>
+<td align="right">5.58</td>
+<td align="right">45.90</td>
+<td align="right">72/72</td>
+<td align="right">69/72</td>
+<td align="right">9/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>目标 100% RL</td>
+<td align="right">12/12</td>
+<td align="right">4.86</td>
+<td align="right">6.19</td>
+<td align="right">97.00</td>
+<td align="right">62/72</td>
+<td align="right">62/72</td>
+<td align="right">3/12</td>
+</tr>
+<tr>
+<td>配对</td>
+<td>三拍判据暂缓</td>
+<td align="right">12/12</td>
+<td align="right">3.40</td>
+<td align="right">4.07</td>
+<td align="right">45.69</td>
+<td align="right">70/72</td>
+<td align="right">70/72</td>
+<td align="right">10/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>持续更新</td>
+<td align="right">12/12</td>
+<td align="right">5.85</td>
+<td align="right">9.23</td>
+<td align="right">86.58</td>
+<td align="right">72/72</td>
+<td align="right">66/72</td>
+<td align="right">6/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>10 s 冻结</td>
+<td align="right">12/12</td>
+<td align="right">7.48</td>
+<td align="right">14.08</td>
+<td align="right">109.69</td>
+<td align="right">68/72</td>
+<td align="right">60/72</td>
+<td align="right">3/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>加载时冻结</td>
+<td align="right">12/12</td>
+<td align="right">6.90</td>
+<td align="right">13.56</td>
+<td align="right">109.97</td>
+<td align="right">71/72</td>
+<td align="right">65/72</td>
+<td align="right">5/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>卸载时冻结</td>
+<td align="right">12/12</td>
+<td align="right">7.93</td>
+<td align="right">14.89</td>
+<td align="right">140.56</td>
+<td align="right">71/72</td>
+<td align="right">65/72</td>
+<td align="right">5/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>仅基线</td>
+<td align="right">12/12</td>
+<td align="right">6.14</td>
+<td align="right">10.44</td>
+<td align="right">76.45</td>
+<td align="right">72/72</td>
+<td align="right">63/72</td>
+<td align="right">3/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>固定 50%</td>
+<td align="right">12/12</td>
+<td align="right">5.34</td>
+<td align="right">8.47</td>
+<td align="right">61.24</td>
+<td align="right">72/72</td>
+<td align="right">66/72</td>
+<td align="right">6/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>目标 100% RL</td>
+<td align="right">12/12</td>
+<td align="right">5.99</td>
+<td align="right">9.32</td>
+<td align="right">80.76</td>
+<td align="right">67/72</td>
+<td align="right">61/72</td>
+<td align="right">4/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>三拍判据暂缓</td>
+<td align="right">12/12</td>
+<td align="right">7.33</td>
+<td align="right">10.87</td>
+<td align="right">203.28</td>
+<td align="right">69/72</td>
+<td align="right">63/72</td>
+<td align="right">4/12</td>
+</tr>
+</tbody></table></div>
+<p>配对组仅基线的 3 趟中止都在 157271，三个种子分别于 231.0、227.4、276.0 s 离开路径。其表内精度使用 12 趟截止停止时的记录，仅 9 趟完程的全程 / 长弧 RMS 为 4.74 / 7.75 cm。只观测到 64 个完整出口窗，回带仍按 72 个计划出口计。<a href="summary/groups.csv">分组成绩</a> · <a href="summary/incidents.csv">中止与超时</a></p>
+<p><strong>第 10 s 以后继续更新。</strong> 配对组 12/12 趟、新路线组 9/12 趟全程 RMS 更低。两组各自 3 个种子的跨路线平均值方向一致。按路线平均分别有 4/4、3/4 条改善。新路线 244997 的三个种子均反向，持续更新的全程 RMS 平均高 1.22 cm。首弯峰值依种子为 86.58、48.84、49.95 cm，冻结组为 17.69、18.23、23.65 cm。两种方法的该弯均满足联合指标，峰值揭示了指标漏掉的短时偏差。<a href="summary/paired_cases.csv">逐对成绩</a> · <a href="summary/pair_groups.csv">按路线、种子</a></p>
+<p><strong>改变学习预算。</strong> 相对加载时冻结，持续更新在两组平均全程 RMS 分别低 1.10 和 1.04 cm。相对卸载时冻结，分别低 0.68 和 2.07 cm。分阶段看，加载到卸载期间，持续更新与加载时冻结为 4.35 / 4.73 cm、7.06 / 5.12 cm。卸载后与卸载时冻结为 2.98 / 3.87 cm、5.50 / 7.93 cm。新路线重载段持续更新有反向结果。对照支持继续更新两项参数在整趟的平均收益，无法分离各自贡献，也未对比从第零拍完全停止学习。<a href="summary/stages.csv">分阶段成绩</a></p>
+<p><strong>固定 50% 与九档仲裁。</strong> 配对组九档在 10/12 趟全程 RMS 更低。新组只有 4/12 趟，固定 50% 的平均全程 RMS 低 0.52 cm，最大绝对横偏也从 86.58 降至 61.24 cm。两种方法在新组均为 66/72 弯达标。保留固定 50% 作为强对照，现有结果不足以认为动态分权在所有工况都更好。文中差值按未舍入数值计算。</p>
+<h2 id="s3">4　加卸载后能否在 6 秒内稳住</h2>
+<p><img src="figures/shock.png" alt="同一状态下实际阶跃与取消当次阶跃的实走横偏和权限"></p>
+<p>在持续更新主线发令前复制车辆、控制器和学习器。副本只取消这次阶跃，保持变化前载荷，使用相同外生噪声，独立行驶 6 s。卸载对照来自已加载的主线状态。两条轨迹分开后按实际位置计算地面条件。以下均为 12 对/行，窗口从阶跃当拍开始，独立于掉头出口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别与动作</th>
+<th align="right">实际 / 取消，窗末稳定</th>
+<th align="right">实际 / 取消 RMS（cm）</th>
+<th align="right">平均差（cm）</th>
+<th align="right">最大 XY 间距（cm）</th>
+<th align="right">稳定者最终入带中位数</th>
+<th align="right">入带前新增响应 / 价值更新中位数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配对加载</td>
+<td align="right">10/12 · 12/12</td>
+<td align="right">8.90 / 7.31</td>
+<td align="right">+1.59</td>
+<td align="right">24.30</td>
+<td align="right">3.7 s · 18.5 次交互</td>
+<td align="right">1 / 1 次</td>
+</tr>
+<tr>
+<td>配对卸载</td>
+<td align="right">12/12 · 12/12</td>
+<td align="right">1.64 / 1.62</td>
+<td align="right">+0.02</td>
+<td align="right">8.59</td>
+<td align="right">0 s · 0 次交互</td>
+<td align="right">0 / 0 次</td>
+</tr>
+<tr>
+<td>新组加载</td>
+<td align="right">0/12 · 1/12</td>
+<td align="right">5.19 / 4.75</td>
+<td align="right">+0.44</td>
+<td align="right">25.95</td>
+<td align="right">无稳定样本</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>新组卸载</td>
+<td align="right">7/12 · 10/12</td>
+<td align="right">4.91 / 4.21</td>
+<td align="right">+0.70</td>
+<td align="right">18.54</td>
+<td align="right">4.6 s · 23 次交互</td>
+<td align="right">2 / 2 次</td>
+</tr>
+</tbody></table></div>
+<p>最终入带从窗内最后一次越界后的首个在带点算起，全窗在带记 0，稳定者才统计用时。再过 1 s 可确认这一段连续在带，最终结论需看完 6 s。配对组卸载有 10/12 个窗口全程在带。</p>
+<p><strong>在弯中短暂回带很容易被误解。</strong> 补充检查发现，新组加载后 12/12 都曾在 2.8 s 内连续在带 1 s，首次确认中位数 1.3 s，但最后 1 s 无一稳定。取消加载也仅 1/12 稳定。这个窗口同时经历弯中变化，不能把 12 次失分全部解释为负载适应慢。应同时看保持旧载荷的对照和出弯后的恢复。<a href="summary/shocks.csv">逐事件</a> · <a href="summary/shock_curves.csv">两个分支的曲线数据</a> · <a href="summary/first_dwell_after_shock.csv">补充的首次在带统计</a></p>
+<h2 id="s4">5　哪一类大失配最值得先解决</h2>
+<p><img src="figures/fifth.png" alt="第五弯等比例 XY、带符号横偏、实发量、履带响应、权限和地面附着"></p>
+<p>以下是看完主指标后的探索性诊断。新路线主线的 6 个失分全部发生在 226381、267193 的第五弯。两个地点都在卸载很久之后。同一弯对 8 种方案逐个复查，<strong>2 条路线 × 3 个种子 × 8 个方案，共 48/48 个长弧超过 11.5 cm</strong>。切换到固定 50% 也未解决。下表只看持续更新主线。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>第五弯路线</th>
+<th align="right">单弯达标</th>
+<th align="right">长弧 RMS 范围（cm）</th>
+<th align="right">实发触限 / 长弧采样</th>
+<th align="right">双候选同限 / 触限</th>
+<th align="right">右侧最低附着系数</th>
+<th align="right">最低纵速（m/s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>208127</td>
+<td align="right">3/3</td>
+<td align="right">3.76–4.10</td>
+<td align="right">0/121</td>
+<td align="right">—</td>
+<td align="right">0.258</td>
+<td align="right">1.91</td>
+</tr>
+<tr>
+<td>226381</td>
+<td align="right">0/3</td>
+<td align="right">21.50–24.76</td>
+<td align="right">52/267</td>
+<td align="right">43/52</td>
+<td align="right">0.163</td>
+<td align="right">1.28</td>
+</tr>
+<tr>
+<td>244997</td>
+<td align="right">3/3</td>
+<td align="right">2.47–2.51</td>
+<td align="right">0/195</td>
+<td align="right">—</td>
+<td align="right">0.383</td>
+<td align="right">1.92</td>
+</tr>
+<tr>
+<td>267193</td>
+<td align="right">0/3</td>
+<td align="right">28.95–30.24</td>
+<td align="right">67/260</td>
+<td align="right">60/67</td>
+<td align="right">0.161</td>
+<td align="right">1.21</td>
+</tr>
+</tbody></table></div>
+<p>两个失分地点的 527 拍中，有 119 拍实发带速半差到达上限 1.05 m/s。其中 <strong>103/119 拍两支路同时到达上限</strong>。在这些拍，任意混合比例都会给出相同命令。六次长弧的最大绝对横偏都在最后触限后 2.0 s 出现，向左偏 65.54–81.44 cm。图示 226381、51193 在 254.8 s 最后触限，256.8 s 达到 +65.54 cm。期间车速回升，命令回落，割台从偏右转为偏左。</p>
+<p>这说明只在触限当拍改分权的作用有限。还不能认定地面附着是唯一成因，也没有验证提前减速有效。优先检查能否在触限前用实发命令、带速反馈、车速和横摆率的历史预测转向响应不足。下一轮在独立路线同场比较原仲裁、固定 50% 和提前调整方案。若引入调速，同时报告作业用时，避免只靠慢行取得精度。<a href="summary/fifth_turn.csv">第五弯 96 行诊断</a> · <a href="summary/arc_dynamics.csv">所有可观测长弧</a></p>
+<h2 id="s5">6　降权当拍能否决定等 1 秒</h2>
+<p><strong>本轮验证的三拍计划信号不足以自动决定。</strong> 原退化测量下 195 次分叉中立即有害 33 次、有益 51 次。改为正常测量，重新从实际轨迹触发，配对组 192 次，新组 168 次。旧数据不并入新样本，不把速度读数重复用作信号。</p>
+<p>在同一长弧，过去 5 拍 RL 权限峰值至少 50%，当拍实发权限比高点低至少 25 个百分点，分叉间隔超过 3.2 s。基准分支照常仲裁，暂缓分支用最近高点作为前 5 拍权限目标，每拍至多改 15 个百分点，1.0 s 起恢复仲裁。两边继续学习。Δ = 立即分支 RMS − 暂缓分支 RMS，各用 0–3.2 s 含两端共 17 点。严格大于 1 cm 计立即有害，低于 −1 cm 计立即有益。这里的“降权”相对近期峰值，实际较上一拍下降的分别为 165/192、159/168。</p>
+<p>判据只用发令前已有的三拍计划。令每一拍的候选差为基线减 RL。两种方案首拍混合命令相差大于 10⁻⁹ m/s，且首拍候选差和前三拍平均差异号时，标记暂缓。三拍计划覆盖 0.6 s，未来实测值只用于评分。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th align="right">立即有害 / 有益 / 小差异</th>
+<th align="right">标记数</th>
+<th align="right">标记中有害 / 有益 / 小差异</th>
+<th align="right">命中有害</th>
+<th align="right">仅对标记暂缓，所有事件平均 RMS 变化</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配对</td>
+<td align="right">14 / 28 / 150</td>
+<td align="right">27/192</td>
+<td align="right">2 / 5 / 20</td>
+<td align="right">2/14</td>
+<td align="right">+0.080 cm</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td align="right">17 / 32 / 119</td>
+<td align="right">15/168</td>
+<td align="right">2 / 1 / 12</td>
+<td align="right">2/17</td>
+<td align="right">+0.005 cm</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别与事后分类</th>
+<th align="right">次数</th>
+<th align="right">当拍测量横偏绝对值中位数（cm）</th>
+<th align="right">首拍候选差绝对值中位数（m/s）</th>
+<th align="right">立即 / 暂缓 RMS 均值（cm）</th>
+<th align="right">0–1.0 s / 1.2–3.2 s 平均 Δ（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配对有害</td>
+<td align="right">14/192</td>
+<td align="right">3.57</td>
+<td align="right">0.091</td>
+<td align="right">5.90 / 4.27</td>
+<td align="right">+0.25 / +2.36</td>
+</tr>
+<tr>
+<td>配对有益</td>
+<td align="right">28/192</td>
+<td align="right">2.72</td>
+<td align="right">0.071</td>
+<td align="right">4.86 / 7.57</td>
+<td align="right">−0.42 / −3.69</td>
+</tr>
+<tr>
+<td>新组有害</td>
+<td align="right">17/168</td>
+<td align="right">5.57</td>
+<td align="right">0.040</td>
+<td align="right">8.77 / 5.90</td>
+<td align="right">−0.04 / +4.15</td>
+</tr>
+<tr>
+<td>新组有益</td>
+<td align="right">32/168</td>
+<td align="right">3.61</td>
+<td align="right">0.121</td>
+<td align="right">6.76 / 9.78</td>
+<td align="right">−0.62 / −4.29</td>
+</tr>
+</tbody></table></div>
+<p>有害组当拍的测量横偏中位数在两组更大，但候选差与效果的关系在两组反向。新组有害事件的前 1 s 平均差接近零，主要差距在之后出现。分段各自用 6、11 个采样点求 RMS，按事件等权，事后分组不能直接用于当拍决策。</p>
+<p><img src="figures/fork_new.png" alt="新路线有害与有益分叉的实走 XY、横偏和权限"></p>
+<p>每组选取按路线、种子、弯号排序后，第一个同时存在两种效果的弯，再取各类首例。新路线 226381、种子 51193 第一弯的 <a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#N228">31.4 s</a> 立即降权收益 1.34 cm，<a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#N229">36.2 s</a> 反而损失 2.87 cm。后者两套首拍候选相同，但后续的权限和动作分开了。新组有 4/17 个有害事件首拍实发差为零，单凭首拍命令相同无法排除后续风险。</p>
+<p><img src="figures/fork_paired.png" alt="配对组同一弯的两次相反结果"></p>
+<p>配对组 102181、种子 90149 第一弯的 <a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#N034">33.4 s</a> 和 <a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#N035">37.4 s</a>，RL 权限都从 85% 降到 70%，候选差分别为 −0.0213 和 −0.0200 m/s。Δ 却分别为 −1.70、+2.07 cm。配对组和新组分别有 4/72、6/72 个计划掉头在同一弯内出现两种相反结果。</p>
+<p><strong>按路线和种子复核。</strong> 只对命中的事件暂缓，平均事件 RMS 在配对组 1/4 条路线、0/3 个种子下降，在新组 2/4 条路线、1/3 个种子下降。新组命中的 2 个有害事件均来自 244997。各条件的完整分母与弯号见<a href="summary/withdrawal_groups.csv">分组表</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th align="right">路线</th>
+<th align="right">有害 / 有益 / 总数</th>
+<th align="right">标记中有害 / 有益 / 总数</th>
+<th align="right">暂缓规则相对基准（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>配对</td>
+<td align="right">102181</td>
+<td align="right">3 / 10 / 49</td>
+<td align="right">0 / 3 / 8</td>
+<td align="right">+0.203</td>
+</tr>
+<tr>
+<td>配对</td>
+<td align="right">116593</td>
+<td align="right">4 / 6 / 53</td>
+<td align="right">1 / 0 / 5</td>
+<td align="right">-0.020</td>
+</tr>
+<tr>
+<td>配对</td>
+<td align="right">138239</td>
+<td align="right">3 / 8 / 50</td>
+<td align="right">1 / 2 / 11</td>
+<td align="right">+0.094</td>
+</tr>
+<tr>
+<td>配对</td>
+<td align="right">157271</td>
+<td align="right">4 / 4 / 40</td>
+<td align="right">0 / 0 / 3</td>
+<td align="right">+0.042</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td align="right">208127</td>
+<td align="right">1 / 4 / 35</td>
+<td align="right">0 / 0 / 5</td>
+<td align="right">+0.001</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td align="right">226381</td>
+<td align="right">5 / 11 / 41</td>
+<td align="right">0 / 1 / 2</td>
+<td align="right">+0.157</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td align="right">244997</td>
+<td align="right">9 / 11 / 47</td>
+<td align="right">2 / 0 / 4</td>
+<td align="right">-0.097</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td align="right">267193</td>
+<td align="right">2 / 6 / 45</td>
+<td align="right">0 / 0 / 4</td>
+<td align="right">-0.024</td>
+</tr>
+</tbody></table></div>
+<p><strong>真正整趟执行。</strong> 在线试验臂 guard3 根据测量投影处参考曲率判断是否进入相对恒定的弯段，不读取真实里程或弯号。执行改变后轨迹和触发机会也会改变。配对组 211 次候选机会中干预 20 次，新组 184 次中干预 14 次。全程 RMS 分别从 3.35 升到 3.40 cm、从 5.85 升到 7.33 cm，回带分别从 71/72 降到 70/72、从 72/72 降到 69/72。</p>
+<p>新组的均值受个别大误差影响。267193、95383 仅在 212.6 s 启动一次暂缓，前 17 点与离线暂缓分叉逐点一致。该窗 RMS 从 6.54 降到 6.09 cm。继续闭环到第六弯，暂缓方案在 342.8 s 出现 −203.28 cm 横偏，整趟 RMS 为 22.05 cm，原方案为 8.04 cm。短窗结果无法代表整趟收益。保留原仲裁，暂缓条件只作诊断。</p>
+<p><a href="summary/withdrawals.csv">360 次原始评分</a> · <a href="summary/withdrawal_curves.csv">6,120 行分叉曲线</a> · <a href="summary/withdrawal_outcomes.csv">分类比较</a> · <a href="summary/guard_actions.csv">实际干预记录</a> · <a href="summary/examples.csv">同弯示例</a></p>
+<h2 id="s6">7　证据、限制与复现</h2>
+<ul>
+<li><strong>原始记录</strong>位于项目的 <code>experiments/normal_measurement_v2/runs/&lt;paired或new&gt;/r&lt;路线&gt;_shock/&lt;种子&gt;/&lt;方案&gt;/trajectory.mat</code>，旁边为 <code>outcome.json</code>。例如 <a href="runs/new/r226381_shock/51193/online/trajectory.mat">226381 / 51193 主线</a>、<a href="runs/new/r267193_shock/95383/online/trajectory.mat">267193 / 95383 主线</a>与<a href="runs/new/r267193_shock/95383/guard3/trajectory.mat">暂缓组</a>。<a href="summary/evidence_index.csv">192 趟 SHA-256 索引</a> · <a href="summary/historical_index.csv">原 12 趟对照索引</a></li>
+<li><strong>数据核验</strong>共 355,180 拍，351,148 拍进行了九档评分。测量按八通道噪声逐点重建，无失锁、回退或命令回读异常。按原算法核验评分与提案，受实验指定权限的拍另按实际权限核验。72 对冻结试验的 15,807 个前缀采样点除耗时外逐拍一致，冻结后 34 个响应与价值参数不变。3/355,180 拍超过 200 ms，均为三进程各自首拍，最大 386.83 ms。该计时不含仿真器和离线分叉，不构成实车实时保证。<a href="summary/audit.json">审计</a> · <a href="summary/checks.csv">逐趟检查</a></li>
+<li><strong>证据边界</strong>每组只有 4 条路线与 3 个种子，重复弯、分叉、仿真拍均嵌套在趟内。旧组与新组的速度、地面和弯形组合不同。六弯表现、加载后首次在带和触限时序的含义不同。后两项的补充诊断用于提出下一轮假设。轮式正常测量下的同类对照、长期跨趟学习、其他车型与田间试验仍待验证。</li>
+</ul>
+<h2 id="s7">总结</h2>
+<p>在正常测量和动力学大失配下，双履带持续更新改善了平均精度。首次过弯可在约 48 s 得到完整验证，持续六弯达标仍有缺口。当前三拍信号无法稳定决定何时暂缓降权。最集中的失分发生在低附着长弧的转向触限及恢复阶段，下一步应检验能否在两支路同时触限前识别并处理响应不足。</p>
+</main></body></html>

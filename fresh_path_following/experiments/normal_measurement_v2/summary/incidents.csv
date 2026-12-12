@@ -1,0 +1,7 @@
+﻿cohort,route,seed,scene,mode,type,t_s,ms
+paired,102181,46337,r102181_shock,online,over_200_ms,0,321.414041667
+paired,102181,62773,r102181_shock,online,over_200_ms,0,321.428083333
+paired,102181,90149,r102181_shock,online,over_200_ms,0,386.828375
+paired,157271,46337,r157271_shock,mpc,LEFT_PATH,231,
+paired,157271,62773,r157271_shock,mpc,LEFT_PATH,227.4,
+paired,157271,90149,r157271_shock,mpc,LEFT_PATH,276,

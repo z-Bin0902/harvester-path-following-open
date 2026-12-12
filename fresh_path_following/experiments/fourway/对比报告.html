@@ -1,0 +1,307 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四种控制方案及在线学习预算对照</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style><body><header>收获机路径跟踪　/　双履带　/　同场比较</header><nav><a href="#h0">四组定义</a><a href="#h1">实走曲线</a><a href="#h2">主对照</a><a href="#h3">学习预算</a><a href="#h4">代表性论文</a><a href="#h5">后续验证</a><a href="#h6">数据审计</a><a href="#h7">总结</a></nav><main><h1>收获机要不要持续学习？四组同场比较与期刊实验设计</h1>
+<p><strong>建议做四组主对比，并把“第一弯之后还需不需要学”作为核心实验。</strong> 本次双履带仿真把原有的有限学习、持续更新记录与补跑的两套纯 MPC 放到相同工况下。持续更新优于 10 s 后冻结，学过一次掉头后继续更新仍能降低后五弯的长弧误差。它相对 MHE-MPC 的优势较小，固定 50% 分权在新路线组仍有更低的均方根误差。应分别论证学习、参数估计和权限分配的作用。</p>
+<p>2026-12-12　·　正常测量　·　动力学大失配　·　关微探测　·　双履带闭环仿真</p>
+<p><a href="protocol.md">实验口径</a> · <a href="summary/groups.csv">四组与附加组成绩</a> · <a href="summary/cases.csv">逐趟</a> · <a href="summary/turns.csv">逐弯</a> · <a href="summary/pair_groups.csv">按路线与种子</a> · <a href="%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95.html">原始记录</a> · <a href="README.md">复核和复现</a></p>
+<h2 id="h0">1　四组各自回答什么问题</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>对照保留了什么</th>
+<th>能回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-MPC</td>
+<td>读最新测量，用同一 13 拍 MPC 重新规划。横摆响应增益固定为项目先验 0.85，偏置固定为 0</td>
+<td>不在线校正车辆响应，遇到大失配会怎样</td>
+</tr>
+<tr>
+<td>MHE-MPC</td>
+<td>相同 MPC，加上最近 10 个间隔内的带正则项移动窗估计，更新横摆增益与偏置。无 RL</td>
+<td>在线参数估计本身贡献多少</td>
+</tr>
+<tr>
+<td>有限学习融合</td>
+<td>与完整 V2 同一架构。前 10 s 完成 50 次交互，此后冻结 RL 响应模型和价值参数。基线估计、独立速度预测、规划与仲裁继续运行</td>
+<td>保留早期经验，但停止这两项更新后能跟多准</td>
+</tr>
+<tr>
+<td>持续更新融合</td>
+<td>保持同样的两条支路和九档仲裁，响应与价值按原规则整趟更新</td>
+<td>多学后续真实转向数据的联合收益</td>
+</tr>
+</tbody></table></div>
+<p>“没有持续学习”必须写清冻结对象与时点。若想观察完全不进行在线辨识的控制器，使用 Fixed-MPC。若想解释 RL 在已有经验后继续更新的作用，使用同架构有限学习组。直接从第零拍冻结时，本项目的响应模型和价值参数尚为零，RL 规划未就绪，无法形成相同的转向候选。若采用离线训练后全程冻结的另一组，需另列离线样本量、训练环境和未见测试环境。</p>
+<p>两套纯 MPC 都保留当前测量、状态反馈、参考前视、相同代价和命令约束。Fixed-MPC 沿用既有标称参数，尚未在独立训练集单独调优。这里的 MHE 是项目双履带的两参数移动窗回归，与轮式非线性联合状态参数估计的实现不同。持续更新和有限学习的差值包含了参数变化经由规划、仲裁和后续数据采集产生的全部连锁影响，不能进一步区分响应学习和价值学习各自的贡献。</p>
+<h2 id="h1">2　先看割台实走轨迹</h2>
+<p><img src="figures/xy_new.png" alt="新路线组首趟的等比例 XY 与四条带符号误差曲线"></p>
+<p><img src="figures/xy_paired.png" alt="原路线组首趟的等比例 XY 与四条带符号误差曲线"></p>
+<p>各组取原实验清单首条路线、首个种子。横向误差以割台实际位置向路径左侧为正。XY 等比例，四种方法在图上有重合，因此每张图下方同时画出时间对齐的带符号横偏。比较采取独立闭环仿真，各自使用真正发出的命令与新测量。车辆分开后按不同落点读取相同地面分布。</p>
+<p>原路线组的 4 条路线分别配种子 46337、62773、90149，在 40 s 加载、95 s 卸载。新路线组的 4 条路线分别配种子 51193、73589、95383，在第一、第二长弧中变载。所有方案共用 200 → 2100 → 200 kg 的载荷序列、计划车速 2 m/s、0.2 s 控制周期、左右履带驱动不对称及滞后、变化的附着和坡度。导航保持正常档，割台 X、Y 噪声标准差各 4 mm，无人为失锁和慢偏置。</p>
+<h2 id="h2">3　控制系统整体表现</h2>
+<p><img src="figures/four.png" alt="四组在共同完程子集的全程 RMS 与全部计划弯达标率"></p>
+<p><strong>单弯达标</strong>需要该弯长弧 RMS ≤11.5 cm，并且从完整掉头结束起观察 6 s，最后 1 s 连续在 ±5 cm。包括两端共 31 点，最后 6 点均须在带。未到达或缺少完整窗口计失败。11.5 cm 是本项目比较线，未作田间合格标准。每趟先合并相应采样求 RMS，再对各趟等权平均。峰值为各组已走轨迹中最大绝对横偏。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>已观察工况</th>
+<th>控制器</th>
+<th align="right">完程</th>
+<th align="right">全程 / 长弧 RMS（cm）</th>
+<th align="right">峰值（cm）</th>
+<th align="right">回带</th>
+<th align="right">单弯达标</th>
+<th align="right">六弯全部达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原路线</td>
+<td>Fixed-MPC</td>
+<td align="right">12/12</td>
+<td align="right">9.70 / 18.19</td>
+<td align="right">51.03</td>
+<td align="right">72/72</td>
+<td align="right">3/72</td>
+<td align="right">0/12</td>
+</tr>
+<tr>
+<td>原路线</td>
+<td>MHE-MPC</td>
+<td align="right">9/12</td>
+<td align="right">4.74 / 7.75</td>
+<td align="right">327.20</td>
+<td align="right">62/72</td>
+<td align="right">59/72</td>
+<td align="right">5/12</td>
+</tr>
+<tr>
+<td>原路线</td>
+<td>10 s 后冻结</td>
+<td align="right">12/12</td>
+<td align="right">5.47 / 7.62</td>
+<td align="right">55.39</td>
+<td align="right">65/72</td>
+<td align="right">56/72</td>
+<td align="right">4/12</td>
+</tr>
+<tr>
+<td>原路线</td>
+<td>持续更新</td>
+<td align="right">12/12</td>
+<td align="right">3.39 / 4.05</td>
+<td align="right">41.35</td>
+<td align="right">71/72</td>
+<td align="right">71/72</td>
+<td align="right">11/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>Fixed-MPC</td>
+<td align="right">12/12</td>
+<td align="right">13.36 / 27.26</td>
+<td align="right">140.50</td>
+<td align="right">72/72</td>
+<td align="right">0/72</td>
+<td align="right">0/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>MHE-MPC</td>
+<td align="right">12/12</td>
+<td align="right">6.14 / 10.44</td>
+<td align="right">76.45</td>
+<td align="right">72/72</td>
+<td align="right">63/72</td>
+<td align="right">3/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>10 s 后冻结</td>
+<td align="right">12/12</td>
+<td align="right">7.48 / 14.08</td>
+<td align="right">109.69</td>
+<td align="right">68/72</td>
+<td align="right">60/72</td>
+<td align="right">3/12</td>
+</tr>
+<tr>
+<td>新路线</td>
+<td>持续更新</td>
+<td align="right">12/12</td>
+<td align="right">5.85 / 9.23</td>
+<td align="right">86.58</td>
+<td align="right">72/72</td>
+<td align="right">66/72</td>
+<td align="right">6/12</td>
+</tr>
+</tbody></table></div>
+<p><strong>RMS 的分母。</strong> 为避免中止导致按不等路长排名，表中全程和长弧 RMS 仅使用四组都完程的相同趟次，原路线 9 对、新路线 12 对。峰值、中止、回带与达标保留所有尝试。原路线 157271 的 MHE-MPC 在三个种子都离开路径。把 12 趟截止停止时的已走部分都计入时，Fixed、MHE、10 s 冻结、持续更新的全程 RMS 分别为 9.58、10.38、5.50、3.35 cm。两种口径完整列于<a href="summary/groups.csv">分组表</a>。</p>
+<ul>
+<li><strong>在线辨识有价值。</strong> 在新路线组，MHE-MPC 比 Fixed-MPC 的平均全程 RMS 低 7.22 cm，12/12 趟均降低。但原路线组 MHE-MPC 出现 3 趟中止，表明不能只报告完程样本的精度。</li>
+<li><strong>继续更新有价值。</strong> 持续更新比 10 s 后冻结的全程 RMS 平均低 2.15 和 1.63 cm，两者均完程的 12 对中分别有 12、9 对改善。新路线 244997 三个种子的全程差值方向相反。保留固定 50% 权限进行相同开关对照时，两组各 12/12 趟都改善。</li>
+<li><strong>完整算法与强基线仍有取舍。</strong> 新路线组，持续更新比 MHE-MPC 低 0.29 cm，9/12 趟全程 RMS 较低。但按路线各自平均后只有 2/4 条路线较低。最大横偏从 76.45 增至 86.58 cm，平均每拍实发带速半差的绝对改变量从 0.027 增至 0.041 m/s。平均精度、峰值和控制平顺性应同时披露。</li>
+<li><strong>单看回带会误判。</strong> 新路线组 Fixed-MPC 在 72/72 个出口上都能回带，长弧的平均 RMS 却是 27.26 cm，联合达标为 0/72。该例能直接说明为什么必须测割台弯中路径。</li>
+</ul>
+<h2 id="h3">4　过了第一弯，多学还有用吗</h2>
+<p>持续更新与 60 s 后冻结组在起点至第 300 次交互的车辆、测量、动作、响应参数、价值参数和估计状态记录相同。到第 60 s，24 趟均已完成首弯的 6 s 验证，第二弯尚未开始。两组分别从头复演，仅在完成第 300 次交互的观测更新后改变学习开关。只比较第 2–6 弯的长弧，避免相同的首弯成绩稀释后续差异。</p>
+<p><img src="figures/learning.png" alt="不同学习预算下后五个长弧的误差与各条路线的配对差"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>RL 响应和价值的冻结点</th>
+<th align="right">已有交互</th>
+<th align="right">冻结时响应 / 价值更新</th>
+<th align="right">原路线后五弯 RMS（cm）</th>
+<th align="right">新路线后五弯 RMS（cm）</th>
+<th align="right">原路线 / 新路线后五弯联合达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 s</td>
+<td align="right">50</td>
+<td align="right">5 / 2</td>
+<td align="right">7.87</td>
+<td align="right">14.94</td>
+<td align="right">47/60 · 48/60</td>
+</tr>
+<tr>
+<td>30 s</td>
+<td align="right">150</td>
+<td align="right">15 / 12</td>
+<td align="right">6.85</td>
+<td align="right">14.50</td>
+<td align="right">57/60 · 54/60</td>
+</tr>
+<tr>
+<td>60 s</td>
+<td align="right">300</td>
+<td align="right">30 / 27</td>
+<td align="right">6.46</td>
+<td align="right">13.91</td>
+<td align="right">54/60 · 54/60</td>
+</tr>
+<tr>
+<td>持续更新</td>
+<td align="right">随作业增加</td>
+<td align="right">持续更新</td>
+<td align="right">3.86</td>
+<td align="right">9.56</td>
+<td align="right">59/60 · 54/60</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>对比 60 s 后冻结，持续更新使原路线组后五弯长弧 RMS 从 6.46 降至 3.86 cm，11/12 趟改善。新路线组从 13.91 降至 9.56 cm，12/12 趟改善。按每条路线和每个种子分别取平均，方向均为改善。差值用未舍入数值计算。</li>
+<li>新路线组按路线 208127、226381、244997、267193 依次降低 1.58、3.54、0.26、12.04 cm，平均差明显受 267193 影响。两组方法在新路线的后五弯达标数仍相同，均为 54/60。不能把 RMS 降低写成达标率提高。</li>
+<li>新路线组的 MHE-MPC、10 s 后冻结和持续更新都在 12/12 趟通过首弯，首个验证时刻的中位数同为 47.6 s、238 次交互。此时刻主要受作业路程和 6 s 观察窗影响。它不能单独说明哪一种控制器学得更快。</li>
+</ul>
+<h3>学习和分权分别检验</h3>
+<p>下表为全程 RMS，单位 cm。每格 12 趟，全部完程。横向看九档仲裁的作用，纵向看继续学习的作用。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th align="right">原路线固定 50%</th>
+<th align="right">原路线九档</th>
+<th align="right">新路线固定 50%</th>
+<th align="right">新路线九档</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 s 后冻结</td>
+<td align="right">6.63</td>
+<td align="right">5.50</td>
+<td align="right">8.58</td>
+<td align="right">7.48</td>
+</tr>
+<tr>
+<td>持续更新</td>
+<td align="right">3.94</td>
+<td align="right">3.35</td>
+<td align="right">5.34</td>
+<td align="right">5.85</td>
+</tr>
+</tbody></table></div>
+<p>两种权限规则下继续更新都降低了平均误差。持续更新时，九档在原路线比固定 50% 低 0.59 cm，在新路线高 0.52 cm。新路线固定 50% 的最大绝对横偏是 61.24 cm。论文应保留这一强对照。<a href="summary/pairs.csv">逐对差值</a> · <a href="summary/checks.csv">原始核验</a></p>
+<h3>突变适应需要独立观察窗</h3>
+<p>新路线组从加载那一拍开始观察 6 s，四个主方法均为 0/12 窗末稳定。卸载后分别为 Fixed-MPC 0/12、MHE-MPC 3/12、10 s 冻结 3/12、持续更新 7/12。已有持续更新组同状态取消加载的分支也只有 1/12 稳定。加载与弯中本来就有的跟踪困难重合，因此不能只看这个窗口给出学习完成时间。<a href="summary/shocks.csv">逐事件成绩</a></p>
+<h2 id="h4">5　期刊论文具体怎样做对照</h2>
+<p>以下列出机器人、控制和农业工程领域能直接借鉴的实验设计。按与问题的相似性选择，未按期刊影响因子排名。不同文章的误差几何定义、车辆和实验环境各异，不能直接把其厘米数与本项目比较。</p>
+<div class="grid"><table class="wide">
+<thead>
+<tr>
+<th>论文和定位</th>
+<th>原文怎样比较</th>
+<th>对本项目的启发</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Saviolo 等，IEEE Transactions on Robotics，第 40 卷，<a href="https://doi.org/10.1109/TRO.2023.3339543">期刊记录</a>与<a href="https://publications.syscop.de/Saviolo2024.pdf#page=6">作者公开稿表 II、III</a></td>
+<td>一张表交叉开关不确定性感知和在线更新，另一张表比较标称 MPC、标称 MPC 加 L1 自适应、静态学习模型和自适应学习模型。还测试质量变化、螺旋桨变化和风扰动</td>
+<td>最接近本题。控制系统的外部基线与同架构模块消融分开列。该文有离线训练，本项目用作业内有限学习构造冻结对照</td>
+</tr>
+<tr>
+<td>Jing 等，Computers and Electronics in Agriculture，2026 在线发表，<a href="https://www.sciencedirect.com/science/article/pii/S016816992601183X">NMPC 与 SAC 农机融合</a></td>
+<td>以 Pure Pursuit 和 NMPC 为参照，分别在平整软地与不平硬地测试，直线、曲线以及牵引车、挂车误差分开报告</td>
+<td>与本项目的物理基线加学习支路最接近。将地面分层，按割台实际轨迹分段，另列固定比例和冻结组来检验学习贡献</td>
+</tr>
+<tr>
+<td>He 等，Computers and Electronics in Agriculture，2023，<a href="https://www.sciencedirect.com/science/article/pii/S0168169923003368">履带联合收获机水田试验</a></td>
+<td>按三类水田地况分别进行田间试验，给出横向与航向偏差的标准差，并比较传统纯跟踪</td>
+<td>同类车型的直接先例。保留软硬地、滑移和载荷分层。标准差、RMS 和峰值用途不同</td>
+</tr>
+<tr>
+<td>Kayacan 等，IEEE Transactions on Control Systems Technology，第 23 卷第 1 期，<a href="https://doi.org/10.1109/TCST.2014.2321514">论文</a>与<a href="https://arxiv.org/pdf/2104.01728#page=7">作者稿图 5、表 I</a></td>
+<td>在拖拉机挂车上使用 NMHE 与 NMPC，分别统计直线和曲线的定位欧氏误差，并列估计和控制的运算时间</td>
+<td>直接参照估计与控制组合的测试方式。单独报告弯中、退出段、控制周期和超时，避免和本项目的带符号横偏混用</td>
+</tr>
+<tr>
+<td>Rosolia 与 Borrelli，IEEE Transactions on Control Systems Technology，2020，<a href="https://doi.org/10.1109/TCST.2019.2948135">论文</a>与<a href="https://arxiv.org/pdf/1901.08184#page=5">作者稿图 2、4</a></td>
+<td>用两圈路径跟踪初始化，在两种赛道记录每圈用时，展示多轮后的闭环轨迹</td>
+<td>以交互次数或作业秒数为横轴，用可比的重复任务检验改善。这里的优化目标应换成割台精度与回带</td>
+</tr>
+<tr>
+<td>O’Connell 等，Science Robotics，2022，<a href="https://doi.org/10.1126/scirobotics.abm6597">Neural-Fly</a>与<a href="https://arxiv.org/pdf/2205.06908#page=12">作者稿图 5</a></td>
+<td>以六个控制器和五种风况组织轨迹比较，含基线、传统自适应控制和学习方法的变体</td>
+<td>用控制器 × 失配程度组成矩阵，画出轻微到大失配下的性能退化。该方法具有预训练，不能套用为随机冷启动证据</td>
+</tr>
+<tr>
+<td>Biosystems Engineering，2026，<a href="https://www.sciencedirect.com/science/article/pii/S1537511026001881">履带果园运输车自适应 MPC</a></td>
+<td>将在线估计和自适应控制用于履带横纵向跟踪，以传统算法为对照，结合仿真及果园空载、满载测试</td>
+<td>在同一路径交叉改变载荷和地面。若未来允许减速，应同时报告速度、作业时间和误差</td>
+</tr>
+</tbody></table></div>
+<p>上述是不同层面的先例。四组名称、冻结时刻、11.5 cm 门槛和 6 s 窗口是本项目的设计选择。</p>
+<h2 id="h5">6　怎样把下一轮做成可验证的论文实验</h2>
+<ol>
+<li><strong>预先确定比较对象。</strong> 第一项主要比较是同一融合架构持续更新与首弯后冻结的后续长弧差值，第二项是持续更新与独立 MHE-MPC 的完程和精度。保留 Fixed-MPC、10 s 冻结和固定 50%。如要声称价值学习有效，另做响应参数更新开关 × 价值更新开关的四组对照。若要声称优于离线策略，再加入独立训练集预训练、测试时冻结的控制器，单列预训练成本。</li>
+<li><strong>单独量学习速度。</strong> 让同一辆车从头开始，用 10、30、60、120 s 等预算分别提取当时的学习参数。每个快照在相同的未见左弯、右弯和过渡段上从相同物理状态验证，测试期间停止目标参数更新，评价数据不回流。横轴同时标作业秒数、真实交互和实际更新数。画预算与达标比例、RMS 及峰值的曲线。若需要单一速度指标，预先规定目标达标率及连续复核次数，未达到的按未达到计，不只统计成功者用时。</li>
+<li><strong>解开路线和失配的绑定。</strong> 原有路线决定车辆参数抽样和地面分布。下一批在独立设计集调参，用从未参与调整的新车辆参数、地块和轨迹组合做检验。两种底盘分别覆盖标称、单一失配、联合大失配和突变，交叉设置直道、弯中加卸载及相同时刻不变载。各控制器使用相同的工况、种子、噪声序列、目标车速、参考信息、限幅和计算预算。同一次独立闭环中只回写本车实际下发的量。</li>
+<li><strong>统计单位与失败透明。</strong> 每个路线、车辆、地块、种子的组合形成一组配对。每趟先算完整指标，再统计配对差的均值、中位数、改善比例与各独立场景的结果。独立场景足够时以整条路线或独立地块为单位做配对区间估计。本轮每组只有 4 条路线，不能将 72 个相关弯当作 72 个独立车辆。中止发生时报告提前中止率、未完成计划弯和共同完程子集精度。对极端情况另列最长连续越界、转向触限、命令变化和控制计算超时。</li>
+<li><strong>区分单趟适应与跨任务持续学习。</strong> 当前每趟从头初始化，证据支持作业内持续在线更新。若论文研究跨趟持续学习，应保留指定参数跑硬地 A → 软地 B → 回到 A，和每趟重置、冻结复用分别比较，报告首次进入 B 的迁移、回到 A 的遗忘与恢复时间。相关概念见 <a href="https://doi.org/10.1109/TPAMI.2024.3367329">Wang 等，IEEE TPAMI，2024</a>。</li>
+</ol>
+<h2 id="h6">7　证据与局限</h2>
+<p>本次在独立目录补跑 120 趟，含 24 趟纯 MHE-MPC 复演，复用 72 趟已核验旧记录。四组主表为 96 趟，其余 96 趟是冻结时点和权限消融。两组路线在此前项目中已被观察，结果用来确定研究假设，不作为新盲测证据。轮式和实车尚未复验。原 V2 控制器、工程文档和原始记录未改动。</p>
+<p><a href="summary/audit.json">数据审计</a>共核对 355,642 个采样点。纯 MHE-MPC 的 24 趟、42,749 拍实发命令和实走轨迹与原 mpc 影子学习记录逐点一致。96 对冻结前缀在去除计时列后逐点相同，冻结后 34 个响应与价值参数保持不变。无失锁和求解回退。6 拍计算时间超过 200 ms，均为各进程首拍。不同批次计时含进程首拍效应，不能据此认证实时性。<a href="summary/evidence.csv">原始文件路径和校验码</a> · <a href="summary/checks.csv">逐趟核验</a> · <a href="summary/stages.csv">阶段成绩</a></p>
+<h2 id="h7">总结</h2>
+<p>四组对照可以区分固定模型、移动窗校正和继续更新的价值。最直接的证据来自同样完成第一弯的车辆，继续学习使后五弯长弧横偏在原路线 11/12 趟、新路线 12/12 趟下降。下一步需要在独立、可重复的测试弯上测出达到精度所需的最少交互，并将峰值与未达标案例一起报告。</p>
+</main></body></html>

@@ -1,0 +1,25 @@
+{
+  "new_arms_complete": 62,
+  "new_arm_trips": 62,
+  "legacy_replays": 12,
+  "ticks": 54901,
+  "scored_ticks": 53599,
+  "deadline_misses": 12,
+  "fallbacks": 0,
+  "echo_error": 0.0,
+  "max_command_reconstruction_error": 0.0,
+  "amp_violations": 0,
+  "slew_violations": 0,
+  "alpha_slew_violations": 0,
+  "mhe_invalid": 0,
+  "rl_invalid": 0,
+  "physically_identical_track_pairs": 11,
+  "track_probe_exposure": [
+    {
+      "scene": "r116593_shock",
+      "seed": 46337,
+      "start_s": 2.0,
+      "nonzero_ticks": 9
+    }
+  ]
+}

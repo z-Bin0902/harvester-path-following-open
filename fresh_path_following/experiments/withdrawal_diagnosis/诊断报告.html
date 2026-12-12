@@ -1,0 +1,404 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双履带降权当拍诊断 · 195 次分叉</title><style>:root{color-scheme:light}body{margin:auto;padding:28px 4vw 55px;max-width:1080px;color:#172f40;background:white;font:17px/1.78 system-ui,-apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}header{color:#136760;font-weight:600;font-size:15px}nav{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 19px;margin:9px 0 29px}nav a{color:#435f72}h1,h2{line-height:1.38;font-weight:650;text-wrap:balance}h1{font-size:clamp(26px,3.5vw,36px);margin-bottom:22px}h2{font-size:clamp(21px,2.6vw,25px);border-top:2px solid #cedfe5;padding-top:22px;margin-top:46px;scroll-margin-top:18px}img{width:100%;height:auto;display:block}a{color:#00629c;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}p,li{overflow-wrap:anywhere;margin:12px 0}strong{color:#0c5152;font-weight:650}code{font:14px/1.7 ui-monospace,monospace;background:#f1f5f7;border-radius:4px;padding:2px 4px}main>p:first-of-type{font-size:1.11em}ul{padding-left:25px}.scroll{overflow-x:auto;margin:19px 0 23px}table{font-size:15px;line-height:1.48;border-collapse:collapse;width:100%}td,th{padding:10px 12px;vertical-align:middle;min-width:48px;border-bottom:1px solid #dbe6eb}td{white-space:nowrap}th{background:#edf4f6;font-size:14px;color:#1d4459;font-weight:600}td:first-child,th:first-child{text-align:left}tr:hover td{background:#f8fafb}h2:last-of-type{border-color:#006b69;color:#0c5152} @media(max-width:650px){body{font-size:16px}th,td{padding:7px 8px}table{font-size:14px}}@media print{.scroll{overflow:visible}body{padding:0;font-size:10pt;line-height:1.55}h1{font-size:18pt}h2{font-size:14pt;break-after:avoid}table,img{break-inside:avoid}td,th{font-size:8.5pt;padding:5px 4px}td{white-space:normal}nav{display:none}}
+</style><body><header>收获机路径跟踪与快速在线学习　 /　 V2 双履带　 /　 关闭微探测</header><nav><a href="#s0">同弯案例</a><a href="#s1">事件口径</a><a href="#s2">当拍判据</a><a href="#s3">两个反例</a><a href="#s4">分组留出</a><a href="#s5">整趟成绩</a><a href="#s6">证据</a><a href="#s7">总结</a></nav><main><h1>双履带降权当拍能判断该不该等 1 秒吗？</h1>
+<p><strong>能筛出一部分高风险时刻，现有证据还不足以据此自动改变转向权分配。</strong> 关闭微探测的 12 趟中，195 次分叉有 33 次立即降权有害、51 次有益、111 次差异不超过 1 cm。回看记录提出的判据标记了 30 次，其中 13 次有害、3 次有益、14 次小差异。它漏掉了 20/33 次有害事件，包括损失最大的一次。</p>
+<p>建议保留 V2 当前仲裁，把判据用于记录和复核。每次只在训练组选择规则时，留出整条路线后的事件平均 RMS 比现行主线高 0.053 cm，留出整个种子后低 0.042 cm。影响方向随检验方法变化。</p>
+<p><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html">逐个看 195 次分叉</a> · <a href="%E6%95%B0%E6%8D%AE/events.csv">逐事件成绩和当拍信号</a> · <a href="%E6%95%B0%E6%8D%AE/curves.csv">3,315 行曲线数据</a> · <a href="%E6%95%B0%E6%8D%AE/runs.csv">原始文件索引</a> · <a href="%E5%A4%8D%E7%8E%B0/README.md">复现说明</a></p>
+<h2 id="s0">1　同一弯内两次降权，结果相反</h2>
+<p><img src="%E5%9B%BE/same_turn.png" alt="同一路线同一种子第 4 弯的等比例割台轨迹、带符号真实横偏与 RL 权限"></p>
+<p>在 72 个计划掉头中，70 个有合格分叉，12 个在同一趟同一弯内同时出现有害和有益事件。图中取按路线、种子、弯号排序后首个这样的弯。各行的两条分支从同一状态起步，两行对应不同时间。横偏向路径左侧为正，割台位置用 m，横偏用 cm，实际 RL 权限用 %。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th align="right">过去 1 s 高点 → 主线当拍</th>
+<th align="right">首拍候选差（m/s）</th>
+<th align="right">前三拍计划平均差（m/s）</th>
+<th align="right">立即 / 暂缓 RMS（cm）</th>
+<th align="right">立即 / 暂缓峰值（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#F009">F009 · 221.0 s</a></td>
+<td align="right">80% → 50%</td>
+<td align="right">+0.0956</td>
+<td align="right">+0.1884</td>
+<td align="right">4.98 / 7.06</td>
+<td align="right">7.47 / 13.72</td>
+</tr>
+<tr>
+<td><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#F011">F011 · 229.6 s</a></td>
+<td align="right">55% → 25%</td>
+<td align="right">−0.0297</td>
+<td align="right">+0.0642</td>
+<td align="right">6.51 / 5.38</td>
+<td align="right">9.12 / 6.37</td>
+</tr>
+</tbody></table></div>
+<p>两次都比上拍低 15 个百分点，比过去五拍高点低 30 个百分点。F009 中，暂缓分支在 1.6 s 左右偏到 −13.72 cm。F011 中，主线在 3.2 s 时偏到 +9.12 cm。<strong>降幅相同，混合后首拍命令的变化方向不同。</strong> F009 的立即命令比暂缓高 0.0287 m/s，F011 则低 0.0089 m/s。这里比较左右带速半差，候选差统一按基线减 RL 计算。</p>
+<h2 id="s1">2　怎样计算一次降权的得失</h2>
+<p>每趟只读 E4、forecast 的真实物理分叉。过去五拍和触发拍均处在同一长弧，过去五拍高点至少 50%，本拍比高点低至少 25 个百分点。主线按原仲裁继续，副本在 0、0.2、0.4、0.6、0.8 s 以高点为目标，每拍最多改变 15 个百分点。1.0 s 起副本恢复自主仲裁。暂缓期间仍执行控制和在线更新。</p>
+<p><strong>Δ = 立即降权 RMS − 暂缓 1 s RMS</strong>。每支从触发到 3.2 s 含两端共 17 个真实横偏点，先求每事件 RMS，再等权平均。Δ &gt; +1 cm 为有害，Δ &lt; −1 cm 为有益，其余为小差异。峰值取各窗最大绝对横偏后平均。表中每格均按立即 / 暂缓排列。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事后分类</th>
+<th align="right">次数 / 195</th>
+<th align="right">0–1.0 s RMS（cm）</th>
+<th align="right">1.2–3.2 s RMS（cm）</th>
+<th align="right">全窗 RMS（cm）</th>
+<th align="right">全窗峰值（cm）</th>
+<th align="right">平均 Δ（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有害</td>
+<td align="right">33 / 195</td>
+<td align="right">8.73 / 8.39</td>
+<td align="right">12.47 / 8.57</td>
+<td align="right">11.73 / 9.08</td>
+<td align="right">19.98 / 15.52</td>
+<td align="right">+2.65</td>
+</tr>
+<tr>
+<td>有益</td>
+<td align="right">51 / 195</td>
+<td align="right">6.02 / 6.67</td>
+<td align="right">7.20 / 10.69</td>
+<td align="right">7.12 / 9.72</td>
+<td align="right">11.72 / 15.12</td>
+<td align="right">−2.60</td>
+</tr>
+<tr>
+<td>小差异</td>
+<td align="right">111 / 195</td>
+<td align="right">4.92 / 4.97</td>
+<td align="right">4.67 / 4.74</td>
+<td align="right">5.00 / 5.06</td>
+<td align="right">8.80 / 8.89</td>
+<td align="right">−0.06</td>
+</tr>
+<tr>
+<td>全部</td>
+<td align="right">195 / 195</td>
+<td align="right">5.85 / 6.00</td>
+<td align="right">6.65 / 6.95</td>
+<td align="right">6.695 / 6.960</td>
+<td align="right">11.45 / 11.64</td>
+<td align="right">−0.265</td>
+</tr>
+</tbody></table></div>
+<p>前段 6 点，后段 11 点，互不重复。在最终差异超过 1 cm 的 84 次中，只有 17 次在前 1 s 的 RMS 差就已经超过 1 cm。两组按全窗结果划分，后段差异只解释实走结果，不能拿来做当拍判断。全部事件中 108 次立即更好、85 次暂缓更好、2 次相同。若事先知道每个结果都选更小者，理论参照为 6.149 cm。</p>
+<p><strong>触发口径要区分。</strong> 195 次中 175 次确实比上拍低，9 次持平，11 次已回升。只看 175 次仍有 30 次有害、46 次有益、99 次小差异。下文仍按预登记的 195 次作主分析。<a href="%E6%95%B0%E6%8D%AE/subsets.csv">分组和分段成绩</a> · <a href="../counterfactual_v2/protocol.md">原协议</a></p>
+<h2 id="s2">3　哪些信号在当拍可见</h2>
+<p>当拍特征仅取测量、上拍实发量、历史权限、本拍限速后的候选和本拍生成的计划。仿真真值、分叉后的任何读数、路线、种子、弯号、时钟和阶跃标签不进入判断。长弧真里程仅用于复核预先登记的样本范围。下表为中位数和四分位区间，最后一列在 33 对 51 两组间计算，越接近 0.5，单独排序越难区分。AUC 统一按数值大更有害计算。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>当拍量</th>
+<th align="right">立即有害，33 次</th>
+<th align="right">立即有益，51 次</th>
+<th align="right">AUC</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>测量横偏绝对值（cm）</td>
+<td align="right">5.61 [1.78, 9.86]</td>
+<td align="right">4.17 [1.95, 7.78]</td>
+<td align="right">0.528</td>
+</tr>
+<tr>
+<td>横偏变化率绝对值（m/s）</td>
+<td align="right">0.064 [0.030, 0.128]</td>
+<td align="right">0.066 [0.038, 0.132]</td>
+<td align="right">0.472</td>
+</tr>
+<tr>
+<td>权限较高点降幅（百分点）</td>
+<td align="right">30.0 [25, 30]</td>
+<td align="right">27.5 [25, 30]</td>
+<td align="right">0.548</td>
+</tr>
+<tr>
+<td>物理模型评分权重（%）</td>
+<td align="right">35.1 [24.2, 48.9]</td>
+<td align="right">37.0 [21.9, 55.1]</td>
+<td align="right">0.484</td>
+</tr>
+<tr>
+<td>首拍候选差绝对值（m/s）</td>
+<td align="right">0.040 [0, 0.095]</td>
+<td align="right">0.090 [0.020, 0.140]</td>
+<td align="right">0.392</td>
+</tr>
+</tbody></table></div>
+<p>物理模型评分权重与实际 RL 权限含义不同。候选差在有益组中通常更大，路线 138239 上两组中位数却接近，分别为 0.0465 和 0.0452 m/s。单独用这些量做硬阈值容易误判。<a href="%E6%95%B0%E6%8D%AE/signals.csv">逐路线、种子、弯号的分布</a></p>
+<p>考虑两个可在下发前计算的信号。</p>
+<ul>
+<li><strong>速度读数同时重复。</strong> 本拍纵向和割台侧向速度与上拍分别完全相同。16 次中有害 8 次、有益 2 次。其余 179 次有害 25 次、有益 49 次。在本仿真的 <a href="../../tests/dualtrack/track_nav.m">track_nav.m</a> 中，失锁时两个通道都沿用前值。该信号与日志失锁标志在 22,474/22,474 拍上一致。控制器没有直接读取失锁标志。真实设备的量化、异步采样可能产生同样的重复，需另行验证。</li>
+<li><strong>首拍与短计划的候选排序相反。</strong> 把第 j 拍的基线计划减去 RL 计划记为 gⱼ。若 g₁ 与前三拍 g 的平均值异号，两份计划的相对排序发生变化。19 次中有害 7 次、有益 2 次。前三拍指当拍生成、覆盖 0.6 s 的计划，全部已知。异号描述两个候选谁更大，车辆转弯方向可以保持不变。</li>
+</ul>
+<p><strong>探索性判据</strong>　先计算本拍两个方案的混合命令。二者相差超过数值容差 10⁻⁹ m/s，且上面任一信号出现，才标记暂缓 1 s。其余沿用主线。令 α₀ 为按原仲裁限速后的权限，αₕ 为从上拍向高点限速恢复一步的权限，则两方案首拍命令差等于 (αₕ − α₀) × g₁。这个步骤只用现有候选，无需等待后两拍实车响应。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>当拍分组</th>
+<th align="right">事件数</th>
+<th align="right">有害</th>
+<th align="right">有益</th>
+<th align="right">小差异</th>
+<th align="right">立即 / 暂缓 RMS（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命令有别，且速度重复</td>
+<td align="right">13</td>
+<td align="right">6</td>
+<td align="right">1</td>
+<td align="right">6</td>
+<td align="right">9.18 / 8.05</td>
+</tr>
+<tr>
+<td>命令有别、速度未重复、候选排序相反</td>
+<td align="right">17</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">8</td>
+<td align="right">5.66 / 5.12</td>
+</tr>
+<tr>
+<td>合计标记</td>
+<td align="right">30</td>
+<td align="right">13</td>
+<td align="right">3</td>
+<td align="right">14</td>
+<td align="right">7.19 / 6.39</td>
+</tr>
+<tr>
+<td>未标记</td>
+<td align="right">165</td>
+<td align="right">20</td>
+<td align="right">48</td>
+<td align="right">97</td>
+<td align="right">6.61 / 7.06</td>
+</tr>
+</tbody></table></div>
+<p>标记组的有害率为 <strong>13/30（43.3%）</strong>，未标记组为 <strong>20/165（12.1%）</strong>。可识别 13/33 的有害事件，误拦 3/51 的有益事件。若只在标记时取副本，30 次中 20 次改善、10 次变差。全部 195 次的平均 RMS 为 6.573 cm，比一律按主线低 0.122 cm。只看当拍确实下降的 175 次，标记 25 次，命中 11/30，误拦 2/46，平均收益 0.120 cm。<strong>这些是看过本批数据后得到的局部估算。</strong></p>
+<h2 id="s3">4　为什么不能在失锁时一律暂缓</h2>
+<p><img src="%E5%9B%BE/same_command.png" alt="导航速度重复且候选命令相同的两次极端分叉"></p>
+<p>195 次里有 <strong>48 次</strong>两种权限方案的首拍混合命令相同。43 次是两支路首拍候选相同，都达到每拍 0.105 m/s 的增量限值。另 5 次是两种权限方案首拍相同、候选不同。这 48 次中仍有 9 次有害和 11 次有益，因为接下来四拍约束不同，命令仍能分开。</p>
+<ul>
+<li><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#F072">F072，路线 116593，第 2 弯，70.2 s</a>　当拍测量 +37.02 cm，实际 −6.20 cm，两方案均发 −0.8811 m/s。立即降权的 RMS 为 83.35 cm，暂缓为 112.33 cm。暂缓多损失 28.97 cm。</li>
+<li><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#F180">F180，路线 157271，第 4 弯，217.0 s</a>　当拍测量 +32.04 cm，实际 +2.96 cm，两方案均发 −0.8842 m/s。立即为 44.15 cm，暂缓为 29.21 cm。判据漏掉这次可节省的 14.93 cm。</li>
+<li><a href="%E5%88%86%E5%8F%89%E5%9B%BE%E5%86%8C.html#F117">F117，路线 138239，第 5 弯，274.0 s</a>　首拍与前三拍计划差异号，判据标记了暂缓，但立即为 5.19 cm，暂缓为 7.49 cm，误拦损失 2.31 cm。</li>
+</ul>
+<p>两个极端事件都在种子 62773，测量横偏相近，前三拍计划平均差却分别为 +0.0816 和 −0.0520 m/s。只有 3 个事件同时满足速度重复和首拍命令相同，尚不能据此规定哪一侧更好。仅凭速度重复一律暂缓，16 次的局部收益摊到全部事件只剩 0.010 cm，路线 116593 反而损失 0.491 cm。</p>
+<h2 id="s4">5　换路线、种子和弯号还能重复吗？</h2>
+<p><img src="%E5%9B%BE/groups.png" alt="分组有害比例与十二趟固定条件的局部收益"></p>
+<p>下面“收益”均为主线 RMS 减去按条件选择后的 RMS，按本组全部事件等权，正值表示改善。它与 Δ 在选择暂缓的事件上相等，其余为零。固定三拍条件在各路线的标记组都有较高有害率，种子 90149 的差距仅为 1/9 对 5/54。12 个路线与种子组合中 8 个改善、4 个变差。第 5、6 弯的平均收益为负。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th align="right">事件数</th>
+<th align="right">有害 / 有益 / 小差异</th>
+<th align="right">标记数</th>
+<th align="right">命中有害 / 误拦有益</th>
+<th align="right">固定条件收益（cm）</th>
+<th align="right">分组留出收益（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>路线 102181</td>
+<td align="right">53</td>
+<td align="right">9 / 10 / 34</td>
+<td align="right">8</td>
+<td align="right">3 / 1</td>
+<td align="right">+0.138</td>
+<td align="right">+0.114</td>
+</tr>
+<tr>
+<td>路线 116593</td>
+<td align="right">53</td>
+<td align="right">7 / 20 / 26</td>
+<td align="right">8</td>
+<td align="right">4 / 1</td>
+<td align="right">+0.120</td>
+<td align="right">−0.488</td>
+</tr>
+<tr>
+<td>路线 138239</td>
+<td align="right">51</td>
+<td align="right">8 / 13 / 30</td>
+<td align="right">9</td>
+<td align="right">3 / 1</td>
+<td align="right">+0.084</td>
+<td align="right">+0.084</td>
+</tr>
+<tr>
+<td>路线 157271</td>
+<td align="right">38</td>
+<td align="right">9 / 8 / 21</td>
+<td align="right">5</td>
+<td align="right">3 / 0</td>
+<td align="right">+0.155</td>
+<td align="right">+0.139</td>
+</tr>
+<tr>
+<td>种子 46337</td>
+<td align="right">64</td>
+<td align="right">11 / 15 / 38</td>
+<td align="right">9</td>
+<td align="right">5 / 1</td>
+<td align="right">+0.104</td>
+<td align="right">+0.136</td>
+</tr>
+<tr>
+<td>种子 62773</td>
+<td align="right">68</td>
+<td align="right">16 / 20 / 32</td>
+<td align="right">12</td>
+<td align="right">7 / 2</td>
+<td align="right">+0.251</td>
+<td align="right">+0.051</td>
+</tr>
+<tr>
+<td>种子 90149</td>
+<td align="right">63</td>
+<td align="right">6 / 16 / 41</td>
+<td align="right">9</td>
+<td align="right">1 / 0</td>
+<td align="right">+0.002</td>
+<td align="right">−0.063</td>
+</tr>
+</tbody></table></div>
+<p><strong>留出怎么做。</strong> 固定三拍条件来自探索。为检查选择过程，每轮仅用训练组在 52 个候选中选择训练事件平均 RMS 最低者。候选包括一律立即、一律暂缓，以及速度重复、前 2–13 拍排序相反、两者取或，分别允许和不允许在两方案首拍命令相同的情况下暂缓。对单条路线、单个种子、单个路线与种子组合分别留出。最后一种同时排除匹配路线或种子的所有训练趟，严格只用其余 3 路线 × 2 种子。每套划分都让 195 个事件各接受一次留出预测。没有随机拆散同趟事件。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>划分</th>
+<th align="right">暂缓 / 195</th>
+<th align="right">命中 / 33</th>
+<th align="right">误拦 / 51</th>
+<th align="right">平均 RMS（cm）</th>
+<th align="right">收益（cm）</th>
+<th align="right">预先限制首拍命令须不同时的收益（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>留一路线，4 折</td>
+<td align="right">36</td>
+<td align="right">13</td>
+<td align="right">7</td>
+<td align="right">6.748</td>
+<td align="right">−0.053</td>
+<td align="right">+0.096</td>
+</tr>
+<tr>
+<td>留一种子，3 折</td>
+<td align="right">39</td>
+<td align="right">15</td>
+<td align="right">6</td>
+<td align="right">6.653</td>
+<td align="right">+0.042</td>
+<td align="right">+0.112</td>
+</tr>
+<tr>
+<td>路线与种子同时留出，12 折</td>
+<td align="right">36</td>
+<td align="right">14</td>
+<td align="right">6</td>
+<td align="right">6.666</td>
+<td align="right">+0.029</td>
+<td align="right">+0.111</td>
+</tr>
+</tbody></table></div>
+<p>留出路线 116593 时，训练组选择了允许首拍命令相同时暂缓的规则，误拦 F072，拉低整个留路线结果。把首拍命令不同设为前提，三套均值都提高，但留出种子 90149 仍损失 0.063 cm。作为对照，用九项常规状态和评分量拟合带正则的逻辑回归，在 84 个大差异事件上的留路线、留种子、双留出 AUC 分别为 0.628、0.519、0.579，按 0.5 阈值应用到全体事件，平均 RMS 均高于主线。</p>
+<p>探索中比较了多种量、计划长度和判据，留出结果仍受本批记录启发。只有四条路线、三个种子，事件在趟内相关。这些数字适合选下一轮假设，不能当作独立新路线上的确认结果。<a href="%E6%95%B0%E6%8D%AE/cv_folds.csv">分折过程</a> · <a href="%E6%95%B0%E6%8D%AE/cv_decisions.csv">逐次留出判断</a> · <a href="%E6%95%B0%E6%8D%AE/rules.csv">长度与阈值敏感性</a> · <a href="%E6%95%B0%E6%8D%AE/groups.csv">逐趟和分组分母</a></p>
+<h2 id="s5">6　放回整趟作业看</h2>
+<p>主线完程 <strong>12/12</strong>，全程 RMS <strong>7.55 cm</strong>，长弧 RMS <strong>9.27 cm</strong>，全程最大绝对横偏 <strong>144.70 cm</strong>，持续回带 <strong>54/72</strong>。每趟先合并该趟对应采样求 RMS，再等权平均 12 趟。回带从完整掉头结束起计 6 s，窗末须在 ±5 cm 内连续至少 1 s。分叉只走 3.2 s，未产生替代策略的完程或回带成绩。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>弯号</th>
+<th align="right">事件数</th>
+<th align="right">有害 / 有益 / 小差异</th>
+<th align="right">标记数</th>
+<th align="right">固定条件收益（cm）</th>
+<th align="right">长弧 RMS（cm）</th>
+<th align="right">长弧最大峰值（cm）</th>
+<th align="right">回带 / 12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">33</td>
+<td align="right">9 / 6 / 18</td>
+<td align="right">9</td>
+<td align="right">+0.114</td>
+<td align="right">7.25</td>
+<td align="right">34.71</td>
+<td align="right">9 / 12</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">22</td>
+<td align="right">5 / 5 / 12</td>
+<td align="right">3</td>
+<td align="right">+0.159</td>
+<td align="right">9.71</td>
+<td align="right">118.47</td>
+<td align="right">10 / 12</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">38</td>
+<td align="right">4 / 6 / 28</td>
+<td align="right">5</td>
+<td align="right">+0.279</td>
+<td align="right">6.60</td>
+<td align="right">48.09</td>
+<td align="right">10 / 12</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">30</td>
+<td align="right">8 / 10 / 12</td>
+<td align="right">4</td>
+<td align="right">+0.242</td>
+<td align="right">8.34</td>
+<td align="right">67.53</td>
+<td align="right">11 / 12</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">28</td>
+<td align="right">4 / 5 / 19</td>
+<td align="right">7</td>
+<td align="right">−0.043</td>
+<td align="right">5.21</td>
+<td align="right">21.58</td>
+<td align="right">7 / 12</td>
+</tr>
+<tr>
+<td>6</td>
+<td align="right">44</td>
+<td align="right">3 / 19 / 22</td>
+<td align="right">2</td>
+<td align="right">−0.001</td>
+<td align="right">9.74</td>
+<td align="right">69.81</td>
+<td align="right">7 / 12</td>
+</tr>
+</tbody></table></div>
+<p>逐弯长弧 RMS 为该弯在 12 趟的均值，峰值取 12 趟最大值。<a href="%E6%95%B0%E6%8D%AE/turns.csv">72 个弯和出口，含零分叉弯</a> · <a href="%E6%95%B0%E6%8D%AE/runs.csv">12 趟原始成绩</a></p>
+<p><strong>与快速适应的关系。</strong> 40 s 加载后的前 6 s（含起点）只有 F125 一次触发，95 s 卸载后的前 6 s 没有触发。现有证据回答长弧内何时值得怀疑降权，无法估计载荷变化后需要多少秒或多少交互才能选对计划。下一轮建议先固定判据和首拍命令相同的处理办法，在新路线、新种子中让阶跃覆盖弯中，分别记录阶跃后首个正确判断的秒数、控制拍数、更新次数和整趟回带。首拍相同时，可优先检验两套计划从哪拍开始出现有效命令差。</p>
+<h2 id="s6">证据和复现</h2>
+<ul>
+<li>源目录为 <code>../counterfactual_v2</code>。已按预登记清单和索引核对 17 项摘要及 74 趟的 148 份原始文件。成绩只取其中 12 趟，未合并开探测和旧规则记录。<a href="%E6%95%B0%E6%8D%AE/audit.json">审计结果</a> · <a href="../counterfactual_v2/summary/withdrawal_forks.csv">原分叉表</a> · <a href="../counterfactual_v2/summary/evidence_index.csv">原始索引</a></li>
+<li>从 <code>runs/E4/r{路线}_shock/{种子}/forecast/trajectory.mat</code> 读取 <code>trace</code>、<code>audit</code>、<code>retreatForks</code>。后者的第 5、6 列为真实横偏（m），第 7、8 列为实际权限（0–1）。副本没有保存实际 XY。逐事件表的 <code>trace_row</code> 和 <code>fork_row</code> 从 1 起算，后者为连续 17 行的首行。</li>
+<li><a href="../counterfactual_v2/runs/E4/r102181_shock/46337/forecast/trajectory.mat">F009 / F011 原始 MAT</a> · <a href="../counterfactual_v2/runs/E4/r116593_shock/62773/forecast/trajectory.mat">F072 原始 MAT</a> · <a href="../counterfactual_v2/runs/E4/r157271_shock/62773/forecast/trajectory.mat">F180 原始 MAT</a> · <a href="../counterfactual_v2/counterfactual_trial.m">分叉实现</a> · <a href="../counterfactual_v2/+counterfactual_v2/Controller.m">仲裁实现</a></li>
+<li><a href="%E5%A4%8D%E7%8E%B0/diagnose.py">复现脚本</a> 只读项目文件，逐一重建了 195 个触发点、两套首拍权限和 3.2 s 实走 RMS。全部与原始记录相符。本次未重跑仿真，也未修改控制器。</li>
+</ul>
+<h2 id="s7">总结</h2>
+<p>速度读数重复、两套候选的短期排序相反，能够提示部分高风险时刻。首拍混合命令是否不同决定了两种权限能否立刻改变转向命令。现有证据支持保留主线并在新工况验证这些信号，暂不支持自动暂缓 1 秒或推断整趟收益。</p>
+</main></body></html>

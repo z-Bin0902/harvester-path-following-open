@@ -1,0 +1,19 @@
+{
+  "+counterfactual_v2/Controller.m": "5e56abab16bd3ce4739b1ca9ad6bb9fcc7e5a402a935324b5fea70244de85fec",
+  "+counterfactual_v2/LegacyForkController.m": "05ddd06585948f5d5f2ed511e8e0f7579b83d3f7e122b27f3936b689cef93a1d",
+  "cf_rollout.cpp": "8c9d79d92df7dd4fc350ba91557c618a438b10307c80dafc523b2b6fa270e736",
+  "counterfactual_trial.m": "ce5d7580f5a9cfb46fd83c2a9c3c27f3b7d6971bdf732d7f41d07038adda7cb2",
+  "make_experiment.py": "4428ac62d894e613e64cf3d5db11bcbde726e739849a764b40e779ffea11fbb4",
+  "protocol.md": "55b942bb92962cc844aced82def163868818cfe4094dcc482b8904fb9f644be0",
+  "run_slice.m": "1ec20939b035cd08285085a3d8db8975190b398a87fee34c7f3c48204d9d5c0f",
+  "schedule.json": "22635721179e74588bbcd831fe3af00178d0a1d705c948517258e53a75be787b",
+  "setup_cf.m": "e143681597fb447149ef325850689c44068ab528af9b1da4951530955f8fc82b",
+  "v1/results/adaptive_shared_v1/implementation_sha256.json": "f62e4a2dbf134bd1a72d1417b3ef31a243dd660ceab6d5b9cd32b87111094440",
+  "v1/src/+adaptive_shared/LowPriorBaseline.m": "7ca336b6761a6313c2b9e94058c7b8c2f3185993bbad1a9349599636d8013d7d",
+  "v1/src/+adaptive_shared/ShadowValueRL.m": "75c94c84300429cba7c2fb6cbcaa9071b2dbfef5620d196031b06b1bc5635b32",
+  "v1/tests/adaptive_shared/protocol.json": "b4034da6be5b32ca2a32209fcf716cdbb87055fe5a2fcc766602c2ddc88dd9ee",
+  "v1/tests/adaptive_shared/shared_road.m": "f83540e6e95decb4b21b189916fa955c7306351d41632db4b480cd1cb4aad74b",
+  "v1/tests/adaptive_shared/shared_trial.m": "044b5e052840194e1e661e01c8e345fbc01e4fa587c9cb12c02bf4c08646a9b1",
+  "v1/tests/adaptive_shared/summarize_shared.py": "1e7b4c0ef5ddc162e7ab3a52db14ab649e0f95da9c9cc8ee4cc10cdf8af610fc",
+  "v1/tests/dualtrack_value/ValueTrack.m": "f5811ea3b40ad20c9a78d6ccd0c62f31f1ea0fc61af9d9244b5b8acd43c24c46"
+}

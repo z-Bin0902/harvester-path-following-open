@@ -1,0 +1,14 @@
+{
+  "new_runs": 120,
+  "base_runs": 72,
+  "verified_mhe_replays": 24,
+  "verified_mhe_points": 42749,
+  "verified_budget_prefixes": 96,
+  "scored_runs": 192,
+  "completed": 189,
+  "ticks": 355642,
+  "fix_losses": 0,
+  "fallbacks": 0,
+  "over200ms": 6,
+  "new_ticks": 221664
+}
