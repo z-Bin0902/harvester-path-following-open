@@ -1,0 +1,15 @@
+{
+  "diagnostic/+joint10/Policy.m": "eddbf1dba9eaa680ebd8af90782b6975b48ff44afbdfd2c2f64fa03eb668f2c6",
+  "followup/frozen.json": "c1a5a3be0dd32371199b365955bfd9650e404dc43046f9121769dc101780a26d",
+  "hardtest.json": "e1fdf48b4f08bfd5bfce5e64706ff1e2951e8de9fbb15b74e4aed465023180bf",
+  "reserve/+reserve10/Policy.m": "bf9a38966c05d438dbcf5a4577d7b12643d91c85095c4a7f55f4288ab82cb46f",
+  "reserve/+reserve10/geometry.m": "ea628c30b448e4314ce8150ce184b8b850141bc08eb863f38076f6b24c7aeb82",
+  "reserve/batchreserve.m": "e425d9ce17e69bb240b2ba65c0a7bda1e856182f38932e5ff6470e04575e7704",
+  "reserve/build.py": "6fea62e1d082b11032087ff2ba73f2f3ba3efa34c52285d5be30f22dd867eac5",
+  "reserve/protocol.md": "f68ccc2a54fad90e4f9e1ca67979d853e2516d3eeb9ca56e252c6651293e310d",
+  "reserve/trialreserve.m": "70233eba152dfecc807c62ea3b51904c111762401fc058e3e067d9b9046d8c65",
+  "safeconfirm.json": "3b0630e5ed0440377cf1a96d2eae261f469f97b3767da41bed65269f09e0a793",
+  "safelong.json": "808741fd3a68c34469c96b9bb2fa4ed8ce27cc04f715132c50e1b685faf2d990",
+  "safemirror.json": "0cb23e0c3f858c70991eb56585d0fb99ba4546a3c1909bc5cdab9871f3de4e44",
+  "safesharp.json": "d9527524b6e1019421ff3ab2e88893e2f599249f68e7e4d5b9d806ea622d998d"
+}

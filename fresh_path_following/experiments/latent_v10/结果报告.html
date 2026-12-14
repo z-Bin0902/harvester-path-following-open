@@ -1,0 +1,448 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>内部动力学状态与转向时序 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.14</header><h1>收获机能否学到驱动记忆，在转出前留出转向余量</h1>
+<p>2026-12-14　双履带大失配仿真，正常测量，每 0.2 s 一拍。保留默认入口。</p>
+<p><strong>结论。</strong> 历史实发动作和测量能形成有用的左右驱动记忆。学习器需要同时判断两件事。一是未来动作下这段记忆能预测多远，二是当预期动作晚了一拍，现有车速下还能不能追上计划。两者的答案会影响不同的控制决定。V10.1 改善了连续两弯与软地持续跟踪，V10.3 改善了硬地加载后受转向变化率限制的转出。软地早期、固定距离和工时还不能同时达标。没有足够依据替换默认控制器。</p>
+<p><a href="README.html">复核说明</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">本机原始记录</a> · <a href="summary/totals.csv">试验总计</a> · <a href="summary/groups.csv">逐组成绩</a> · <a href="summary/pairs.csv">逐趟差值</a> · <a href="summary/failures.csv">全部异常</a></p>
+<nav><a href="#part1">先看真实割台路径和带符号横偏</a><a href="#part2">车内有什么状态</a><a href="#part3">内部状态能否预测改变动作的后果</a><a href="#part4">转出与软地能否共同获益</a><a href="#part5">学得多快与跟得多准要分开看</a><a href="#part6">为什么硬地加载后仍会越界</a><a href="#part7">用动作恢复代价选速</a><a href="#part8">统计口径、失败和下一步</a></nav><h2 id="part1">1　先看真实割台路径和带符号横偏</h2>
+<p>同一条新急转路线 19800259，种子 2938007。上排 XY 纵横等比例。第 2 排为相对参考线的真实横偏，左正右负。第 3 排为实际下发的半差，即右减左带速命令的一半。最后一排为车身纵速。XY 的重合不能证明厘米级误差相同。</p>
+<p><img src="figures/retest_load.png" alt="硬地加载后的割台实际轨迹、误差、命令和速度"></p>
+<p>硬地加载后约 14–18 s，车辆要从持续同向转弯转到另一侧。V10.3 提前减速，割台横偏的正负摆动减小。复核用从长弧终点到完整掉头终点的同一空间区间，避免速度低时观察窗只覆盖了部分转出。</p>
+<p><img src="figures/retest_soft.png" alt="同路线进入软地后的实际轨迹、误差、命令和速度"></p>
+<p>保持道路与种子，改为软地重载。V10.3 此时也改变速度，同样的调速逻辑会加重早期误差。这里展示的是同号起点的两种工况，转向和测量噪声均按原约束生成。下文的结论以全部配对为准。</p>
+<p><a href="figures/exit_long.png">原向两弯 XY 与横偏</a> · <a href="figures/exit_mirror.png">镜像两弯</a> · <a href="figures/soft.png">独立确认软地大偏差</a> · <a href="figures/load.png">独立确认硬地失败</a> · <a href="figures/new_load.png">前一批急转硬地</a> · <a href="figures/new_soft.png">同路软地</a> · <a href="figures/early.png">第 6 秒的失分案例</a></p>
+<h2 id="part2">2　车内有什么状态，怎样从历史辨识</h2>
+<p><a href="../../src/+dualtrack/advance.cpp">仿真器</a>中两侧驱动力先跟随目标逐步建立，带速还受履带与地面的反力影响。相同的带速和转向指令，若刚加力和刚卸力，下一拍响应可能不同。实测车速、横摆与带速本身难以区分两种历史。直接从一拍变化外推也容易把地面反力和驱动滞后混在一起。</p>
+<p><strong>可用信息。</strong> 每侧用刚完成区间的实发带速命令减去区间两端实测带速的平均，得到残差 e。对 ρ 为 0.25、0.50、0.75 分别计算 hₜ = ρ hₜ₋₁ + (1−ρ)eₜ。六个滤波量的时间尺度事先给定。两侧各用历史回归估出的同侧贡献做非负归一化，压成两个驱动记忆。系数随已完成的转移在线更新。保留原 14 项车身、转向、共模、滑移及交互特征，用整趟历史做回归先验，再用与当前状态相近的样本更新局部响应。权重只用当前及过去的信息。</p>
+<p><strong>未来动作。</strong> 初次优化给出受约束的动作序列。把每个候选的左右命令与预计带速放入同一个递推式，预测下一步横摆、割台侧向速度、带速半差、车身纵速和平均带速。复算中保留横向响应、带速差和驱动记忆对转向动作的灵敏度，固定本轮预览的纵向轨迹。纵速进入割台几何投影。总规划 16 步即 3.2 s，仅下发首拍。V10 使用前 10 步即 2 s 的扩展预测，保留 MHE 支路与后续短期修正。实发命令写回两条学习链。</p>
+<p><strong>怎样决定用多久。</strong> V10.1 前 5 步保留 V10。从第 6 步起，并行预演由短预测接续的轨迹与扩展轨迹。扩展轨迹相对前者的差乘上 wⱼ = ∏ᵢ₌₁…ⱼ 1/(1+qᵢᵀG⁻¹qᵢ)，车速按同一权重修正。q 是预计状态和动作特征，G 为局部加权、正则化后的历史特征矩阵。只要前面有一步进入经验稀少的区域，后续的连锁推演就会降权。这是数据覆盖指标，尚未校准成误差概率。控制器没有地面标签、弯号、质量真值、换地时刻或实测未来动作。</p>
+<p><strong>怎样决定车速。</strong> 原先先比较 2.0、1.8、1.6 m/s 三档，再沿胜出计划复算。V10.2 对每档各自预演与复算，在速度排序时比较正常执行与整段转向晚一拍的较大代价。V10.3 改为每次只假设一个时点错过更新，之后以每拍至多 0.105 m/s 的半差增量追赶原计划。遍历 16 个可能的时点，取名义与这些情景的最大代价并加入原进度项。两者下发的都是胜出档的名义首拍，没有人为制造传感器或执行器故障，也没有按某条路、方向或误差阈值切换控制器。追赶是有限情景评估，尚无鲁棒稳定性保证。</p>
+<p><a href="+horizon10/update.m">递推与回归</a> · <a href="followup/+trust10/geometry.m">按覆盖度修正</a> · <a href="reserve/+reserve10/Policy.m">逐档复算</a> · <a href="recovery/+recover10/geometry.m">限速追赶</a> · <a href="state10.py">独立重算</a></p>
+<h2 id="part3">3　内部状态能否预测改变动作的后果</h2>
+<p>84 趟 V10 实发历史，逐步重放并核对位置、速度与内部驱动力。6,351 个相同状态起点各试初始计划、复算计划、保持半差、正斜坡、负斜坡，共 31,755 条开环响应。每个起点的共同带速命令固定为沿初始计划预演的序列，地面保持当前值。只替换转向。与真实复算命令首拍的仿真响应一致。下表的横移相对分叉时的航向，真值用实际割台 XY 计算。它不同于闭环跟踪横偏。</p>
+<p><img src="figures/force.png" alt="两种命令下内部驱动力与割台的响应"></p>
+<p>驱动力的 kN 换算仅供事后解释。以每趟首个切换前的记录拟合两侧比例，随后固定，不把真值输入控制或回归。比较的是左右两侧误差合并 RMS。下表每个单元先在趟内计算，再跨趟平均。动作差比较复算计划减保持半差所产生的响应变化，单位为 cm。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>2 s 预测方法</th>
+<th align="right">原向软地第一弯计划 cm</th>
+<th align="right">动作差 cm</th>
+<th align="right">计划力 kN</th>
+<th align="right">硬地加载计划 cm</th>
+<th align="right">动作差 cm</th>
+<th align="right">计划力 kN</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冻结当前驱动记忆</td>
+<td align="right">6.789</td>
+<td align="right">8.973</td>
+<td align="right">2.042</td>
+<td align="right">9.465</td>
+<td align="right">5.491</td>
+<td align="right">3.136</td>
+</tr>
+<tr>
+<td>递推，固定 ρ = 0.5</td>
+<td align="right">1.265</td>
+<td align="right">1.010</td>
+<td align="right">0.178</td>
+<td align="right">6.633</td>
+<td align="right">3.869</td>
+<td align="right">0.625</td>
+</tr>
+<tr>
+<td>V10 递推，在线投影</td>
+<td align="right">1.234</td>
+<td align="right">1.186</td>
+<td align="right">0.278</td>
+<td align="right">7.099</td>
+<td align="right">3.757</td>
+<td align="right">0.719</td>
+</tr>
+<tr>
+<td>不增加驱动记忆</td>
+<td align="right">1.388</td>
+<td align="right">1.297</td>
+<td align="right">—</td>
+<td align="right">6.928</td>
+<td align="right">3.832</td>
+<td align="right">—</td>
+</tr>
+<tr>
+<td>V9 响应模型外推</td>
+<td align="right">1.310</td>
+<td align="right">1.325</td>
+<td align="right">—</td>
+<td align="right">5.336</td>
+<td align="right">3.827</td>
+<td align="right">—</td>
+</tr>
+</tbody></table></div>
+<p>原向 24 趟、552 个起点，取末次软地第一弯长弧结束前 6.4 m 至掉头结束。加载 12 趟、432 个起点，取加载后 6–20 s。V9 在线只用 1 s，此处 2 s 为离线外推。状态递推明显胜过把状态固定，固定单尺度的驱动力读数却更准。硬地上计划误差和改令误差的排序也不同。证据支持利用记忆和递推，无法证明两个自适应投影已经辨识出唯一的物理内态。</p>
+<p><img src="figures/response.png" alt="按预测步数比较位移与动作差"></p>
+<p>反例很重要。短程刚进软地后的 6–20 s，V10 原始 2 s 预演中 22/432 个起点的复算计划横移预测偏差超过 100 cm，最坏 2644 cm。正负极限斜坡还会放大数值外推。这里报告未衰减的离线预演，真实车辆没有走出这个距离。V10.1 在独立确认软地第 4 至不足 8 s 的第 10 步平均权重只有 0.0054。原向末次软地两次转出附近分别为 0.927、0.947。说明同一组参数的适用范围随历史和将要执行的动作发生变化。衰减降低了错误外推的控制影响，外推本身仍需改进。</p>
+<p><a href="summary/probe_files.csv">原始分支索引</a> · <a href="summary/response.csv">逐趟、逐时长结果</a> · <a href="summary/response_groups.csv">平均预测误差</a> · <a href="summary/response_counts.csv">外推异常和中位数</a> · <a href="summary/support.csv">适用权重</a></p>
+<h2 id="part4">4　转出与软地能否共同获益</h2>
+<p><img src="figures/performance.png" alt="控制器性能比较"></p>
+<p>原向和镜像每法各 24 趟，4 条路线 × 3 颗种子 × 2 个地面顺序。镜像与原向复用车辆和随机噪声，不能视作 48 个独立道路样本。每趟 22 弯，取末次软地相邻两弯，每一弯只算长弧终点至完整掉头终点。合并时在两个空间段的全部采样点上求 RMS，再跨趟平均。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>每法每方向 24 趟</th>
+<th align="right">原向第一 / 第二弯 cm</th>
+<th align="right">合并 cm</th>
+<th align="right">镜像第一 / 第二弯 cm</th>
+<th align="right">合并 cm</th>
+<th align="right">原向 / 镜像全程 cm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V8.1</td>
+<td align="right">1.081 / 0.323</td>
+<td align="right">0.806</td>
+<td align="right">0.304 / 0.987</td>
+<td align="right">0.747</td>
+<td align="right">0.897 / 0.653</td>
+</tr>
+<tr>
+<td>V9</td>
+<td align="right">1.273 / 0.338</td>
+<td align="right">0.945</td>
+<td align="right">0.308 / 1.059</td>
+<td align="right">0.796</td>
+<td align="right">0.860 / 0.634</td>
+</tr>
+<tr>
+<td>同一观察器仅 1 s</td>
+<td align="right">1.225 / 0.351</td>
+<td align="right">0.917</td>
+<td align="right">0.317 / 1.022</td>
+<td align="right">0.776</td>
+<td align="right">0.856 / 0.629</td>
+</tr>
+<tr>
+<td>2 s 去掉驱动记忆</td>
+<td align="right">0.708 / 0.300</td>
+<td align="right">0.556</td>
+<td align="right">0.293 / 0.767</td>
+<td align="right">0.597</td>
+<td align="right">0.903 / 0.643</td>
+</tr>
+<tr>
+<td>V10</td>
+<td align="right">0.686 / 0.317</td>
+<td align="right">0.544</td>
+<td align="right">0.284 / 0.714</td>
+<td align="right">0.557</td>
+<td align="right">0.850 / 0.629</td>
+</tr>
+<tr>
+<td>V10.1</td>
+<td align="right">0.716 / 0.327</td>
+<td align="right">0.567</td>
+<td align="right">0.292 / 0.709</td>
+<td align="right">0.555</td>
+<td align="right">0.846 / 0.611</td>
+</tr>
+</tbody></table></div>
+<p><strong>归因边界。</strong> 同一观察器从 1 s 延长到 2 s 能明显改善左转出。去掉驱动记忆、仍预演 2 s 也能获得大部分转出收益。原向合并甚至略优于 V10.1，但短程软地有 1/12 趟中止。单靠两弯成绩无法把收益全部归给在线状态学习。</p>
+<p>V10.1 对 V9，原向两弯各有 21/24、16/24 对降低，同时降低 15/24 对。镜像为 17/24、22/24，同时降低 17/24 对。原向第一弯、镜像第二弯都是左转，平均峰值由 3.022、2.488 降至 1.476、1.542 cm。长弧 RMS 由 0.870、0.762 降至 0.852、0.732 cm。两法每方向均完程 24/24、出口联合通过 528/528。V10.1 原向和镜像平均工时分别 1203.9、1202.6 s，与 V9 相差均小于 0.2 s。</p>
+<p><img src="figures/paired.png" alt="逐路线和种子对照"></p>
+<p>按路线汇总，两弯合并原向 4/4、镜像 3/4 降低。镜像 12505197 反增 0.007 cm。按种子汇总两个方向均 3/3 降低。旧 V9 路线复查，V10.1 两弯同时改善各 17/24 对，旧硬地加载从 8/12 恢复到 12/12，但后者 RMS 从 1.212 升到 1.294 cm。单看是否压住 5 cm 会漏掉这项回退。</p>
+<p><a href="summary/routes.csv">分路线</a> · <a href="summary/seeds.csv">分种子</a> · <a href="summary/long_turns.csv">原向逐弯</a> · <a href="summary/mirror_turns.csv">镜像逐弯</a> · <a href="summary/pluslong_turns.csv">V10.1 原向</a> · <a href="summary/plusmirror_turns.csv">镜像</a></p>
+<h2 id="part5">5　学得多快与跟得多准要分开看</h2>
+<p>V10 开发时，六个历史量直接进入回归的首版在硬地加载 0/4 持续通过，单一衰减为 4/4。压成左右两个状态后，2 s 版在这四趟均通过，软地 2/2 通过，3.2 s 版却在软地 0/2 通过。因此先登记 2 s 方案。主试验新短程切入软地，V10 从 0–6 s 的 1.411 cm 到 6–20 s 的 1.346 cm，持续在带只有 6/12。同模型只预演前 1 s 为 0.658 cm、12/12。由此提出 V10.1。它在这批已见案例恢复为 0.622 cm、12/12，再用四条独立新路线确认。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>独立确认，每法每工况 12 趟</th>
+<th align="right">0–6 s RMS cm</th>
+<th align="right">6–20 s RMS cm</th>
+<th align="right">10–30 m RMS cm</th>
+<th align="right">持续在带</th>
+<th align="right">预测确认中位 s / 次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>进软地 V9</td>
+<td align="right">1.368</td>
+<td align="right">0.749</td>
+<td align="right">0.696</td>
+<td align="right">12/12</td>
+<td align="right">4.6 / 23</td>
+</tr>
+<tr>
+<td>进软地 V10</td>
+<td align="right">1.685</td>
+<td align="right">3.378</td>
+<td align="right">3.189</td>
+<td align="right">8/12</td>
+<td align="right">4.5 / 22.5</td>
+</tr>
+<tr>
+<td>进软地 V10.1</td>
+<td align="right">1.362</td>
+<td align="right">0.604</td>
+<td align="right">0.550</td>
+<td align="right">12/12</td>
+<td align="right">4.4 / 22</td>
+</tr>
+<tr>
+<td>硬地加载 V9</td>
+<td align="right">1.806</td>
+<td align="right">1.218</td>
+<td align="right">0.809</td>
+<td align="right">9/12</td>
+<td align="right">1.0 / 5</td>
+</tr>
+<tr>
+<td>硬地加载 V10</td>
+<td align="right">1.837</td>
+<td align="right">1.392</td>
+<td align="right">1.023</td>
+<td align="right">9/12</td>
+<td align="right">1.0 / 5</td>
+</tr>
+<tr>
+<td>硬地加载 V10.1</td>
+<td align="right">1.939</td>
+<td align="right">1.385</td>
+<td align="right">1.014</td>
+<td align="right">8/12</td>
+<td align="right">1.0 / 5</td>
+</tr>
+</tbody></table></div>
+<p>独立驾驶测试把每个检查时点已学到的响应放到另一段固定的 36 s 变向信号上，比较 156 个重叠起点的 1 s 割台横移 RMS。前 10 s 内连续 6 个时点不超过 5 cm，末点计入确认时间。第一个时点是换地当拍，最早可确认时间为 1.0 s。独立试题完全不反馈给控制器。156 个起点不作独立车辆样本。实际交互每 0.2 s 一次，半次只来自偶数样本的中位数。</p>
+<p><img src="figures/learning.png" alt="独立考试与真实跟踪"></p>
+<p>进软地 V10.1 相对 V9 首 6 s 仅 6/12 对下降，6–20 s 和 10–30 m 各 11/12 对下降。硬地加载时三法初始已接近独立测试要求，1 s 是判据下限，不能据此声称已掌握重载转出。软地确认组 V9 和 V10.1 从起步至首弯联合通过的中位数相同，48.4 s、242 次交互、24 次响应更新、21 次价值更新。</p>
+<p><strong>历史知识保留。</strong> 对硬地起步的 12 趟原向长程，在首次与第五次进软地之前，V10.1 长期模型的独立预测 RMS 从 16.344 降至 1.528 cm，镜像为 16.352 → 1.535 cm。短程从软地切回硬地后，用同一软地试题重测长期模型，V10.1 从 1.502 增至 2.245 cm，12/12 退步，V9 为 1.515 → 2.260 cm。反复重入有积累，跨工况更新仍会干扰旧知识。这里只测同一趟的保留，模型跨趟重置。</p>
+<p><a href="summary/development.csv">开发对照</a> · <a href="summary/exam_groups.csv">独立预测</a> · <a href="summary/visits_initial.csv">按起始地面分开的重入</a> · <a href="summary/memory.csv">旧知识损失</a></p>
+<h2 id="part6">6　为什么硬地加载后仍会越界</h2>
+<p>主试验的常规加载路线六法均 12/12 在带，V9、V10、V10.1 的 RMS 分别为 0.843、1.040、1.028 cm。看到这一结果后追加四条急转路线，按生成参数要求过渡曲率变化率大于 0.09 m⁻²。相同路线、种子和方法的 AAA、AHA 共 60 对，换载前逐点核对位置、噪声与实发命令，唯一处理是载荷从 200 kg 变为 2100 kg。五法轻载均 12/12 持续通过，重载 V8.1、V9、去掉记忆、V10、V10.1 各为 3、4、5、8、5 趟通过，分母均为 12。可归因于这一载荷处理的变化包含它后续引发的整个闭环反应。不同组间不能单独识别道路几何的因果效应。</p>
+<p><strong>相同前缀下拆分。</strong> 在 V10.1 四组各 12 个起点复制底盘和学习器，每个起点 7 个分支继续 30 s，共 336 段。原控制分支逐拍复现，其他分支从相同前缀开始。按相同完整转出空间段重算，排除仅因减速让风险时刻移出 20 s 窗口。</p>
+<p><img src="figures/intervention.png" alt="同状态干预的精度和耗时"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>干预</th>
+<th align="right">硬地确认转出 cm</th>
+<th align="right">6–20 s 在带</th>
+<th align="right">硬地急转转出 cm</th>
+<th align="right">6–20 s 在带</th>
+<th align="right">软地确认 6–20 s RMS cm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V10.1 正常执行</td>
+<td align="right">2.203</td>
+<td align="right">8/12</td>
+<td align="right">2.723</td>
+<td align="right">5/12</td>
+<td align="right">0.604</td>
+</tr>
+<tr>
+<td>冻结预演中的驱动状态</td>
+<td align="right">2.413</td>
+<td align="right">7/12</td>
+<td align="right">3.062</td>
+<td align="right">3/12</td>
+<td align="right">0.890</td>
+</tr>
+<tr>
+<td>只用首轮计划</td>
+<td align="right">2.347</td>
+<td align="right">8/12</td>
+<td align="right">3.111</td>
+<td align="right">3/12</td>
+<td align="right">1.594</td>
+</tr>
+<tr>
+<td>仅最初一次用首轮命令</td>
+<td align="right">2.234</td>
+<td align="right">9/12</td>
+<td align="right">2.668</td>
+<td align="right">6/12</td>
+<td align="right">0.681</td>
+</tr>
+<tr>
+<td>各速度档独立复算</td>
+<td align="right">2.129</td>
+<td align="right">9/12</td>
+<td align="right">2.412</td>
+<td align="right">8/12</td>
+<td align="right">0.549</td>
+</tr>
+<tr>
+<td>仅保留 1.8 m/s 目标</td>
+<td align="right">0.616</td>
+<td align="right">12/12</td>
+<td align="right">0.841</td>
+<td align="right">12/12</td>
+<td align="right">0.792</td>
+</tr>
+<tr>
+<td>只维持轻载</td>
+<td align="right">1.065</td>
+<td align="right">12/12</td>
+<td align="right">1.637</td>
+<td align="right">12/12</td>
+<td align="right">0.642</td>
+</tr>
+</tbody></table></div>
+<p>硬地急转时，固定中档目标把转出区间用满变化率的平均拍数从 8.33 减到 2.83，平均多用 1.46 s 才完成该弯。硬地确认组多用 1.59 s。软地首 6 s 却从 1.362 升到 1.751 cm。这支持速度影响转向恢复余量的解释，同时排除了固定中档可以通用的判断。改变速度也会改变滑移、历史采样与噪声对齐，仅凭这个试验不能把全部收益单独归给变化率。</p>
+<p><a href="summary/sharp_levels.csv">载荷成对变化</a> · <a href="summary/branches.csv">同状态逐支记录</a> · <a href="summary/branch_groups.csv">干预汇总</a> · <a href="summary/speed_cases.csv">逐档与转出速度</a></p>
+<h2 id="part7">7　用动作恢复代价选速</h2>
+<p><strong>第一组独立急转。</strong> 将整段晚一拍作为速度排序的压力情景。V10.2 对 V9 的硬地持续通过从 9/12 到 12/12，6–20 s RMS 从 1.256 降至 0.934 cm，第三弯转出从 2.158 降到 0.828 cm，整趟多 12.42 s。软地则从 12/12 降到 9/12，三趟失分的窗内最大误差都在第 6.0 s。全段晚一拍没有考虑下一拍就能改变命令。V10.3 因而测试受限追赶。回到这批路，硬地仍为 12/12，软地 11/12，仍有路线 18800367、种子 2740187 在第 6.0 s 达到 5.835 cm。</p>
+<p><img src="figures/sustained.png" alt="整段延后模型的精度和工时"></p>
+<p><strong>最后一批独立急转。</strong> 先固定新的四条路线和三颗种子，再测试四种方法。各 12 趟、6 个掉头，96/96 完程，各工况每法正式出口联合通过 72/72。所有横偏均为割台实际横偏，RMS 和峰值均先在单趟指定区间计算再取均值。</p>
+<p><img src="figures/recovery.png" alt="最后一批急转配对结果"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th align="right">首 6 s cm</th>
+<th align="right">6–20 s cm</th>
+<th align="right">窗内峰值 cm</th>
+<th align="right">14–20 s cm</th>
+<th align="right">10–30 m cm</th>
+<th align="right">第三弯转出 cm</th>
+<th align="right">全程 cm</th>
+<th align="right">持续在带</th>
+<th align="right">整趟 s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬地加载 V9</td>
+<td align="right">1.821</td>
+<td align="right">1.457</td>
+<td align="right">4.989</td>
+<td align="right">2.095</td>
+<td align="right">0.769</td>
+<td align="right">2.600</td>
+<td align="right">0.912</td>
+<td align="right">7/12</td>
+<td align="right">309.82</td>
+</tr>
+<tr>
+<td>硬地加载 V10.1</td>
+<td align="right">1.974</td>
+<td align="right">1.484</td>
+<td align="right">4.338</td>
+<td align="right">2.032</td>
+<td align="right">0.922</td>
+<td align="right">2.488</td>
+<td align="right">0.924</td>
+<td align="right">9/12</td>
+<td align="right">309.83</td>
+</tr>
+<tr>
+<td>硬地加载 V10.2</td>
+<td align="right">1.420</td>
+<td align="right">0.913</td>
+<td align="right">1.910</td>
+<td align="right">0.803</td>
+<td align="right">0.917</td>
+<td align="right">0.858</td>
+<td align="right">0.822</td>
+<td align="right">12/12</td>
+<td align="right">322.48</td>
+</tr>
+<tr>
+<td>硬地加载 V10.3</td>
+<td align="right">1.388</td>
+<td align="right">0.879</td>
+<td align="right">1.808</td>
+<td align="right">0.795</td>
+<td align="right">0.881</td>
+<td align="right">0.749</td>
+<td align="right">0.816</td>
+<td align="right">12/12</td>
+<td align="right">316.72</td>
+</tr>
+<tr>
+<td>进入软地 V9</td>
+<td align="right">1.452</td>
+<td align="right">0.658</td>
+<td align="right">1.943</td>
+<td align="right">0.393</td>
+<td align="right">0.589</td>
+<td align="right">0.571</td>
+<td align="right">1.022</td>
+<td align="right">12/12</td>
+<td align="right">321.08</td>
+</tr>
+<tr>
+<td>进入软地 V10.1</td>
+<td align="right">1.483</td>
+<td align="right">0.552</td>
+<td align="right">1.643</td>
+<td align="right">0.372</td>
+<td align="right">0.470</td>
+<td align="right">0.551</td>
+<td align="right">1.002</td>
+<td align="right">12/12</td>
+<td align="right">321.08</td>
+</tr>
+<tr>
+<td>进入软地 V10.2</td>
+<td align="right">1.555</td>
+<td align="right">0.931</td>
+<td align="right">2.940</td>
+<td align="right">0.559</td>
+<td align="right">0.723</td>
+<td align="right">0.913</td>
+<td align="right">1.049</td>
+<td align="right">12/12</td>
+<td align="right">331.78</td>
+</tr>
+<tr>
+<td>进入软地 V10.3</td>
+<td align="right">1.852</td>
+<td align="right">0.726</td>
+<td align="right">2.406</td>
+<td align="right">0.533</td>
+<td align="right">0.522</td>
+<td align="right">0.539</td>
+<td align="right">0.981</td>
+<td align="right">12/12</td>
+<td align="right">326.90</td>
+</tr>
+</tbody></table></div>
+<p><strong>硬地收益集中在反向转出。</strong> V10.3 相对 V9 的 6–20 s、14–20 s、第三弯转出及全程均 12/12 对下降，4/4 条路线、3/3 颗种子方向相同。转出实速 1.965 → 1.728 m/s，变化率用满的平均拍数 9.17 → 1.08，切换到第三弯结束 17.47 → 18.73 s。按站距对齐的完整转出确实变准。与此同时，加载后 10–30 m 只有 3/12 对改善，四条路线均值都变差。这一段以转出前为主，不能将收益泛化到整个载荷切换过程。</p>
+<p><strong>学习确认与实际跟踪分离。</strong> 软地 V9 → V10.3 的独立预测确认中位 4.8 s / 24 次 → 4.6 s / 23 次，20 s 预测 RMS 均值 0.754 → 0.623 cm。但实际首 6 s 全部 12 对回退，6–20 s 仅 4/12 对改善。10–30 m 则有 8/12 对改善。冷启动到第一弯联合确认的中位用时从 49.2 升至 50.2 s，交互 246 → 251 次，响应和价值更新从 24、21 变成 24.5、21.5 次。初步结果支持把学习、规划和实际进度分开诊断。</p>
+<p><strong>连续转出回退。</strong> 仅取从硬地开始、每方向 12 趟的同一批 22 弯路线复查。两方向各法均 264/264 个出口联合通过。V10.3 相对 V9 原向、镜像全程 RMS 分别从 0.838、0.594 降至 0.781、0.547 cm，整趟多 26.62、27.55 s。原向第二弯 0.360 → 0.674 cm，镜像第一弯 0.323 → 0.558 cm，都为右转。两弯同时优于 V9 只有 1/12、2/12。不能用全程平均或左弯变好来宣称两弯都已解决。</p>
+<p><img src="figures/transfer.png" alt="相同子集的两弯与作业时间"></p>
+<p><a href="summary/retest_cases.csv">逐趟急转</a> · <a href="summary/redohardtest_cases.csv">前次急转的复查</a> · <a href="summary/speed_groups.csv">实际速度和变化率</a> · <a href="summary/redolong_cases.csv">原向</a> · <a href="summary/redomirror_cases.csv">镜像</a></p>
+<h2 id="part8">8　统计口径、失败和下一步</h2>
+<ul>
+<li>共运行 1,560 趟，包括开发、对照和复查，1,554 趟完程。计划 17,424 个出口，17,410 个形成完整观察窗且回带，17,398 个联合通过。合计用于审计，不能当同一控制器的成功率。旧版 120 趟引用、独立考试、动作分支和重叠时点不计入新趟数。</li>
+<li>换地持续通过要求首次变化后 6–20 s 全 71 点均在 ±5 cm。正式回带另从完整掉头结束起算 6 s，窗末连续至少 1 s 在 ±5 cm 内，联合通过还要求长弧 RMS 不超过 11.5 cm。10–30 m 按站距每 0.1 m 插值。不同工况、开发、旧路和新路分母分开，未到达的窗口保留缺失并计为未通过。</li>
+<li>6 趟离开路径。无驱动记忆 2 s 在短程软地 1 趟中止。混合压力 V9、V10、V10.1 各 12 趟，完程分别 12、8、11 趟，联合通过 69/72、62/72、68/72。V10.1 仍在路线 13710337、种子 2170259 中止。没有在混合压力上验证 V10.2 或 V10.3。不能用其他组的完程代替。失败记录和未达窗口均保留。</li>
+<li>共 4,796,396 个控制时点，独立重算 81,215 个抽样预测。开发中两次复算而未保存中间计划的对照只查已记录部分。末次优化有 11 拍未成功。并行仿真计时有 80 拍超过 200 ms，其中每趟前 21 拍后仍有 23/4,763,636 拍超时。末批 V10.3 两工况合计 38,641 拍，超过 200 ms 共 5 拍，其中 4 拍发生于启动之后，运行中最大 421.6 ms。硬地、软地逐趟平均计算耗时为 11.9、10.2 ms，逐趟 99 分位均值为 39.4、29.0 ms。并行调度与仿真开销有关，不能当车载实时性证明，仿真也未把这些超时加入控制输入。</li>
+<li>这批工作没有做同探索下的持续学习对冻结更新重验，不能把所有跟踪变化都归因于持续学习。也没有轮式跨车迁移、田间验证或跨趟记忆。路线按指定车辆与道路区间选择，样本有限。各批登记为本地记录，不具备第三方时间证明。</li>
+</ul>
+<p>下一步优先用同一个历史前缀，把真实共同带速、预览车速和转向恢复假设分开交换，看早期误差究竟跟随速度改变、预测偏差还是转向决策。对一次命令错过后的实际闭环补救代价做同状态校准，检查车速损失与跟踪收益是否匹配。保留固定衰减、V9、V10.1 和 V10.3 对照，不以地面标签或弯向选择算法。</p>
+<p><a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始文件索引</a> · <a href="summary/totals.csv">逐组计数</a> · <a href="summary/timing.csv">计算成本</a> · <a href="summary/overruns.csv">超过 200 ms 的时点</a> · <a href="README.html">登记与复算</a></p>
+</body></html>

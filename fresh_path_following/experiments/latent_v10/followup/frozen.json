@@ -1,0 +1,18 @@
+{
+  "challenge_sha.json": "bbd31dd7f9402ce10120dbe5d2f1e4d88e2d1976a0681c609d42fe0c43418f0f",
+  "confirm.json": "44c5fa9208e2cac48e9647e221fb21e95c4b5cbf3f78a8037079f68fe95794ea",
+  "followup/+trust10/Policy.m": "05e5599c572f49d4d3c08828c4fc071f5d84d38068f84a0f244e8cf1361107ac",
+  "followup/+trust10/geometry.m": "baea9623680fd1e7d1aefed4cf7178373d4cf8a31d971871bb7f818c04531867",
+  "followup/batchtrust.m": "487c1ac6609431d152cc7e3d0280b2d12d9e63a810e61c573580b8ceab8fa71c",
+  "followup/build.py": "175fdc6ec4b14e406a1ae62bf2ee8c88c7dade014ddcf5346d54fb693aca61b8",
+  "followup/protocol.md": "a816903e931a7175ce5c1dc13b8bd5824083118e02cfe7b700fd9fbbc5829c64",
+  "followup/trialtrust.m": "865463aba4179637d43ab4a3f258457d4699335f65f29446af5be68dde8fca3d",
+  "plusload.json": "9c9c220842ffce81c3584ee178a50e69c6a02b776bbcdc09238c8f4cf5674b42",
+  "pluslong.json": "e233db744ae37549f0261c5099f0a681f3ba20548dab24b43add56536d84b536",
+  "plusmirror.json": "123f2a395cf62b795d45415c4206d50d0f2ff6d227b925b8be16730b8f1410da",
+  "plusopposite.json": "c7b384ba7028e141b5a19d737e99be57be094bd047acb5aa45883a9886efce51",
+  "plusreview.json": "9857c83d59a2a082aee7207ea22606806741ac85e38dd52e7ffe1fa8687c921d",
+  "plussharp.json": "d406fe0ad7998c3de8b03d136e3be7280df0403abe78194c0e0f31cee884ce7f",
+  "plusshort.json": "44945212b7654b9c1343e3519f77564b574f29934950740aba9bd2cbdf0f2167",
+  "registered.json": "a9bddad1e9742eccc806ce45dab920dc2971afeb1af6eb142b482881986cfd21"
+}

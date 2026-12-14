@@ -1,6 +1,6 @@
 # 新 agent 接手提示词
 
-复制下方整段到新会话。交接日期为 2026-12-14。优先打开含 consistency_v9、lookup_v8、uncertainty_v7、action_v6、memory_v5、capacity_v4、feedback_v3 和本地轨迹的现有工作副本。GitHub 版本包含 V2 与四组比较的代码和结果，原始轨迹和日志保留在本机。
+复制下方整段到新会话。交接日期为 2026-12-14。优先打开含 latent_v10、consistency_v9、lookup_v8、uncertainty_v7、action_v6、memory_v5、capacity_v4、feedback_v3 和本地轨迹的现有工作副本。GitHub 存档包含各版本代码、四组比较与结果摘要，原始轨迹和日志保留在本机。
 
 ~~~text
 请接续“收获机路径跟踪与快速在线学习”项目。工程根目录是 ~/Documents/GitHub/harvester-path-following-open/fresh_path_following。保留工作区现有改动。
@@ -47,16 +47,20 @@ V7.1 追加组 24 趟连续作业，和 V6.1 相比末次软地第一弯转出 R
 
 V8 阶段的独立研究为 experiments/lookup_v8。V8 沿首轮优化动作预测未来滑移，逐步调用长期模型、重评近期修正，并融入局部横纵响应。V8.1 还让割台几何投影使用同一套加权车速预测。默认入口不变。追加新路线每法每方向 24 趟，末次软地两弯转出 V8 → V8.1 原向 1.115 / 0.489 → 0.399 / 0.355 cm，镜像 0.428 / 2.065 → 0.307 / 1.500 cm，两弯同时改善 20/24、22/24。短程进软地 V8.1 独立预测中位 5.4 s / 27 次交互，6–20 s 实际跟踪持续在带 12/12。旧镜像进软地仍为 10/12。镜像回硬地在新路线和已见复查分别为 8/12 和 4/12。注意新旧独立考试读法、换地和正式出口分母不同。
 
-最新研究为 experiments/consistency_v9。正常测量，双履带大失配，每趟冷启动。V9 加上一拍已完成的横摆、速度和两种实发命令增量，前 5 步学习支路直接用局部响应，参数与价值持续学习。新短程进软地 V8.1 → V9 首 6 s 为 2.442 → 1.332 cm，6–20 s 为 1.043 → 0.744 cm，各 12/12 对下降。独立预测确认中位 5.3 → 4.7 s，26.5 → 23.5 次交互。镜像回硬地右弯持续通过 5/12 → 7/12，硬地加载 12/12 → 8/12。末次软地连续两弯同时改善仅原向 0/24、镜像 3/24。原向第一弯和镜像第二弯同为左转，RMS 各从 0.503、0.557 升到 0.593、0.629 cm。默认入口未改。
+V9 研究为 experiments/consistency_v9。正常测量，双履带大失配，每趟冷启动。V9 加上一拍已完成的横摆、速度和两种实发命令增量，前 5 步学习支路直接用局部响应，参数与价值持续学习。新短程进软地 V8.1 → V9 首 6 s 为 2.442 → 1.332 cm，6–20 s 为 1.043 → 0.744 cm，各 12/12 对下降。独立预测确认中位 5.3 → 4.7 s，26.5 → 23.5 次交互。镜像回硬地右弯持续通过 5/12 → 7/12，硬地加载 12/12 → 8/12。末次软地连续两弯同时改善仅原向 0/24、镜像 3/24。原向第一弯和镜像第二弯同为左转，RMS 各从 0.503、0.557 升到 0.593、0.629 cm。默认入口未改。
+
+最新独立研究为 experiments/latent_v10。V10 根据实发命令和历史带速恢复驱动记忆并对未来动作推演，V10.1 按样本覆盖度修正远期响应。相对 V9，原向、镜像末次软地两弯同时改善 15/24、17/24。独立确认短程软地 6–20 s 从 0.749 降到 0.604 cm，硬地加载持续在带却由 9/12 降到 8/12。V10.3 把下一步能否追赶原计划计入速度代价。最后独立急转硬地组持续在带由 V9 的 7/12 升至 12/12，第三弯转出 RMS 从 2.600 降到 0.749 cm，但整趟多 6.9 s。软地独立预测没有变慢，实际首 6 s 横偏反而在 12/12 对回退。在既有 22 弯硬地起步的同一子集，V10.3 相对 V9 两弯同时降低仅 1/12 和 2/12，尤其留意右转出的回退。保留默认入口，研究基线 V9 与 V10.1，调速候选 V10.3。所有路线都已见。
 
 四、从哪里继续
 
-先读 docs/CURRENT_STATUS.md、docs/PROJECT_OVERVIEW.md、experiments/consistency_v9 下的结果报告.md、README.md、protocol.md。在该实验目录运行 python3 -B check.py --raw。沿记录索引.html 取等比例实际割台 XY、带符号横偏和实发命令。每次最终答复直接展示控制器性能对比图。优先使用 figures/performance.png、sustained.png、split.png，注明版本、单位、分母和原始路径。旧路线开发、新路线整趟、事后干预与独立模型考试分开。
+优先读 docs/CURRENT_STATUS.md、docs/PROJECT_OVERVIEW.md、experiments/latent_v10 的结果报告.md、README.md、protocol.md、followup/protocol.md、reserve/protocol.md、recovery/protocol.md。运行 python3 -B check.py --raw。先看等比例割台 XY、带符号横偏和实发命令，再看比较。每次最终答复直接展示控制器性能图，优先 figures/performance.png 与 figures/recovery.png，列明单位、分母、旧路复查和未见验证的区别，给出本机原始记录链接。
 
-若我另给任务以新任务为先。否则从 V8.1 和 V9 的同状态规划分项试验继续。先看 summary/split_groups.csv、split_routes.csv、response_groups.csv、horizon_groups.csv。V9 的换地收益和左转回退主要随首轮可行计划上的预计响应变化出现。只换几何车速或只换灵敏度没有复现，多复算一次缓解但未消除。要检验驱动力尚在建立或衰减的影响能可靠预测几拍。分开验证维持计划的响应和改变动作后的响应差，比较各步偏差方向、峰值时刻和实际第一步收益。只许用当时可测和已完成转移。仿真隐藏状态、地面、路线、弯号、未来实发只供事后核验。不能按转向方向或越界时间做特判。现有路线全部已见。保留冷启动、短程软地、硬地加载 16–18 s、镜像回硬地、连续两弯转出、重入记忆、等里程、计算和工时，同时预先固定新验证路线、种子与评分标准。保留旧版基线和已有改动。
+若我另给任务则以新任务为先。否则从 summary/branch_groups.csv、speed_groups.csv、response_groups.csv、support.csv、routes.csv、seeds.csv 继续。核心问题是同一个速度调整，为何在重载反向转出有利，却在软地早期有害。保持同一历史、同一模型和约束，分开干预共模速度命令、速度预测及其对转向的影响。按时间和相同空间区间同时评价。对比可恢复性估计与真实分叉补救代价。另用固定衰减等简单模型检验状态是否真正学准。禁止使用真实载荷、路段、朝向、时刻或事后违例作控制信号。预先固定新验证路线与种子，保留旧失败、混合压力、连续双弯、时间、交互、计算与长期记忆复查。
 
 后续若扩展跨趟适应试验，采用多轮联合失配、不同路径组合和两种车辆，每轮至少 15 分钟，明确哪些状态跨轮保留。新试验另建目录，预先固定留出路线和评价标准。保留失败与回退记录，原始日志和论文留在本地。交付中文结论、图表和可点击的证据路径，最终答复以独立的“总结”小节收尾。
 ~~~
+
+[V10 系列图文报告](../experiments/latent_v10/结果报告.html) · [中文正文](../experiments/latent_v10/结果报告.md) · [复核说明](../experiments/latent_v10/README.md) · [原始记录索引](../experiments/latent_v10/记录索引.html) · [逐趟配对](../experiments/latent_v10/summary/pairs.csv) · [内部状态检验](../experiments/latent_v10/figures/force.png)
 
 [V9 图文报告](../experiments/consistency_v9/结果报告.html) · [中文正文](../experiments/consistency_v9/结果报告.md) · [复核说明](../experiments/consistency_v9/README.md) · [原始记录索引](../experiments/consistency_v9/记录索引.html) · [逐对比较](../experiments/consistency_v9/summary/pairs.csv) · [同状态干预图](../experiments/consistency_v9/figures/split.png)
 

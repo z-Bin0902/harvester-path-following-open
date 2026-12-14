@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.14</header><h1>双履带 V10 系列复核说明</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">图文报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">中文正文</a> · <a href="figures/performance.png">两弯与换地</a> · <a href="figures/recovery.png">调速对比</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始记录</a> · <a href="summary/raw_files.csv">文件清单</a></p>
+<p>位置为 fresh_path_following/experiments/latent_v10。保留原入口及 V2 到 V9 的各套方案。V10 系列仅在独立研究目录中供仿真验证。控制器、登记方案、逐趟分数、图和原始文件校验值随代码发布。runs 仅在本机保存。</p>
+<nav><a href="#part1">执行</a><a href="#part2">代码和试验清单</a><a href="#part3">记录和分母</a></nav><h2 id="part1">1　执行</h2>
+<p>在本目录运行。前两项只需 Python 3 标准库，第二项还需本机 runs。不要启用 -O。第三项用现有原始轨迹从头重建表格和图，第四项重新进行 MATLAB 仿真。两种方式均写到新临时目录。</p>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B check.py --raw
+python3 -B recompute.py
+python3 -B recompute.py --simulate
+</code></pre>
+<p>复算需 NumPy、SciPy、pandas、Matplotlib 和中文字体。MATLAB 仿真使用 R2026b、Optimization Toolbox、项目双履带 MEX 及相邻上游实验。若未生成 MEX，按项目 <a href="../../docs/PROJECT_OVERVIEW.md">总览</a> 准备。MATLAB_BIN 可指定 MATLAB 路径，P 可指定 fresh_path_following。完整重跑不依赖旧版 runs，耗时较长，需为新数据预留磁盘空间。轨迹中包含真实计算时间，新跑的散列值会变化。旧路线的 V8.1 和 V9 成绩直接取自 <a href="../consistency_v9/README.md">V9 归档</a>，不重复计算它们的原始成绩。</p>
+<p>复查代码见 <a href="recompute.py">recompute.py</a>。它在干净副本依次重建冻结时刻的方案，随后才生成追加清单 plusstress.json。V10.1 登记器会将 plus 开头的所有清单纳入当时的集合。直接在完整归档运行旧生成器会多读这个后加文件。核验完整归档请使用 <a href="check.py">check.py</a>，不要重新登记。网页可在副本运行 <a href="inventory.py">inventory.py</a> 和 node render.mjs 生成，需安装 marked 或将 MARKED_PATH 指向其 ESM 入口。</p>
+<h2 id="part2">2　代码和试验清单</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>如何更新驱动记忆并预测不同动作</td>
+<td><a href="+horizon10/Policy.m">命令和测量入库</a>、<a href="+horizon10/update.m">投影、局部回归与预演</a>、<a href="+horizon10/geometry.m">约束规划</a></td>
+</tr>
+<tr>
+<td>如何评价远期状态的适用性</td>
+<td><a href="followup/+trust10/Policy.m">V10.1 控制器</a>、<a href="followup/+trust10/geometry.m">并行短期参照与动态状态</a></td>
+</tr>
+<tr>
+<td>如何让未来动作影响车速</td>
+<td><a href="reserve/+reserve10/Policy.m">逐档复算</a>、<a href="reserve/+reserve10/geometry.m">整段延后</a>、<a href="recovery/+recover10/geometry.m">受限追赶</a></td>
+</tr>
+<tr>
+<td>如何隔离机制</td>
+<td><a href="diagnostic/drive10.m">五动作仿真分叉</a>、<a href="response10.py">五模型比较</a>、<a href="diagnostic/compare10.m">同状态干预</a>、<a href="branches10.py">干预评分</a></td>
+</tr>
+<tr>
+<td>如何复算</td>
+<td><a href="score10.py">逐趟</a>、<a href="common10.py">检查实际下发</a>、<a href="state10.py">独立动态预测</a>、<a href="exam10.py">独立驾驶测试</a>、<a href="support10.py">适用性与保留</a>、<a href="tables10.py">配对</a>、<a href="cost10.py">用时与速度</a>、<a href="plots10.py">制图</a></td>
+</tr>
+<tr>
+<td>三轮开发共 216 趟</td>
+<td><a href="dev.json">初始</a>、<a href="refine.json">投影</a>、<a href="span.json">时长</a></td>
+</tr>
+<tr>
+<td>主验证 576 趟与旧路复查 60 趟</td>
+<td><a href="protocol.md">方案</a>、<a href="short.json">短程</a>、<a href="long.json">长程</a>、<a href="mirror.json">镜像</a>、<a href="load.json">硬地</a>、<a href="opposite.json">反向</a>、<a href="stress.json">压力</a>、<a href="review.json">复查</a></td>
+</tr>
+<tr>
+<td>急转轻重载 96 趟</td>
+<td><a href="challenge.md">单独登记</a>、<a href="sharp.json">清单</a></td>
+</tr>
+<tr>
+<td>V10.1 共 336 趟</td>
+<td><a href="followup/protocol.md">方案</a>、<a href="confirm.json">独立确认 108 趟</a>、<a href="followup/build.py">其余追加清单生成</a>、<a href="stress10.py">事后追加压力复查</a></td>
+</tr>
+<tr>
+<td>V10.2 共 132 趟</td>
+<td><a href="reserve/protocol.md">方案</a>、<a href="hardtest.json">独立急转 72 趟</a>、<a href="reserve/build.py">复查清单生成</a></td>
+</tr>
+<tr>
+<td>V10.3 共 144 趟</td>
+<td><a href="recovery/protocol.md">方案</a>、<a href="retest.json">另一批急转 96 趟</a>、<a href="recovery/build.py">复查清单生成</a></td>
+</tr>
+<tr>
+<td>额外开环与闭环分支</td>
+<td><a href="diagnostic/design.md">诊断设计</a>、<a href="intervention.json">闭环前缀</a>、<a href="summary/probe_files.csv">开环前缀</a></td>
+</tr>
+</tbody></table></div>
+<p>方法名 sync、direct、observer、flat10、fixed10、deep、trust、reserve、recover 依次为 V8.1、V9、状态预测 1 s、2 s 去掉驱动记忆、2 s 固定衰减、V10、V10.1、V10.2、V10.3。这些对照都有在线学习。固定衰减指驱动状态的投影，不等同于冻结全控制器或 Fixed-MPC。旧四法可查 <a href="../fourway/README.md">四组对比</a>。</p>
+<h2 id="part3">3　记录和分母</h2>
+<ul>
+<li>runs/试验组/场景/种子/方法/trajectory.mat 是整趟记录，旁边是 outcome.json。按 names 解释 trace 的列。rawNav 为仿真真值，trace 第 47–54 列为提供给控制器的测量，43–44 列为左右最终实发带速命令，16 列为命令半差，46 列为每拍变化，62 列为计算耗时 ms。列号从 1 算起。仿真驱动将不可见驱动力存为 truthForce，仅在事后读。</li>
+<li>stage1 与 supportLog 分别存复算前后计划，49–64 列为学习分支的 16 步候选。extended 的 1–16、17–32 为原车速和修正车速，33–48 为查询的转向序列，49–58 为前十步回归杠杆，65–134 逐步记录两项记忆贡献和五个预测状态。部分开发对照采用其他预测长度。第 21 拍结束后才启用复算。</li>
+<li>runs/probe/场景/种子/branches.mat 中 ix 为 MATLAB 起点行号。U 和 M 为转向半差和共同命令，out、force 是同状态分叉的仿真响应。每个起点的五动作依次为初始计划、复算计划、保持、正斜坡、负斜坡。runs/intervention/场景/种子/compare.mat 的 Z 为连续 151 个时点，R 为各支路速度目标，按 labels 读取。runs/exam 与 runs/examload 保存测试信号。各文件的相对路径和 SHA-256 均列在 <a href="summary/raw_files.csv">清单</a>。</li>
+<li><a href="summary/totals.csv">总计</a> 按真实运行的不同试验组计数。每组的 _cases、_events、<em>turns 和 <em>records 分别为逐趟、逐事件、逐弯与来源。<a href="summary/groups.csv">汇总</a> 和 <a href="summary/pairs.csv">配对差</a> 为比较视图。seen</em> 表示和历史归档配对，return</em> 表示选同一批路线复查。它们会引用已有控制器成绩，禁止跨行加总。一个试验内按路线、种子、地面顺序和方向配对，差值为 mode 减 base。硬地加载在记录中记作 AHA。</li>
+<li><a href="summary/exam_groups.csv">独立预测确认</a> 的 sec 和 steps 为达标时长与交互中位数，确认只取前 10 s。新切换的 6–20 s 全窗与正式掉头后 6 s 回带分开报告。<a href="summary/failures.csv">逐趟异常</a> 保留未完程和末次优化求解异常。未完程保留在计划分母，未覆盖的后续窗口不补零。全程指标若有中止，仅能反映已走部分。所有速度和耗时均以真实下发动作产生的记录计算。</li>
+</ul>
+</body></html>

@@ -77,6 +77,16 @@ V8 在[首轮优化](../experiments/lookup_v8/+lookup_v8/Policy.m)后，沿学�
 
 [V9 图文报告](../experiments/consistency_v9/结果报告.html) · [中文正文](../experiments/consistency_v9/结果报告.md) · [复核说明](../experiments/consistency_v9/README.md) · [原始记录索引](../experiments/consistency_v9/记录索引.html) · [逐对比较](../experiments/consistency_v9/summary/pairs.csv) · [同状态干预图](../experiments/consistency_v9/figures/split.png)
 
+## 双履带 V10 系列的内部动力学与速度选择
+
+V10 在 V9 的实验架构内将一拍增量输入换成因果的左右履带驱动记忆。根据实际下发的左右命令和已完成区间平均带速的差更新三个时间尺度。用既有转移估计两侧读出，结合原始 14 个耦合特征，先从全趟历史再从相似工况估计增量响应。预演时将每个候选动作、预计车速、带速和驱动记忆一起向前推。整个规划仍为 16 步、3.2 s，仅执行本拍。仿真真值独立记录供离线核对。
+
+V10.1 保留前 5 步，从第 6–10 步按整段动作状态在历史数据中的覆盖度调节长预测的贡献。V10.2 把各速度方案逐档复算，用计划整体延后一拍时的代价评估转向余量。V10.3 在每个可能错过的动作之后允许按执行器变化率上限追赶。后两版仅在速度比较时评估假设，仿真中的命令仍按原流程正常执行。所有候选都保留 MHE、在线响应和价值更新。策略不接收真实载荷、换地时刻、路段标签或未来实发动作。
+
+[在线状态辨识与递推](../experiments/latent_v10/+horizon10/update.m) · [V10.1 并行预演](../experiments/latent_v10/followup/+trust10/geometry.m) · [V10.3 限速恢复](../experiments/latent_v10/recovery/+recover10/geometry.m) · [实发历史的独立重算](../experiments/latent_v10/state10.py) · [同前缀闭环核验](../experiments/latent_v10/diagnostic/compare10.m)
+
+[V10 系列图文报告](../experiments/latent_v10/结果报告.html) · [中文正文](../experiments/latent_v10/结果报告.md) · [复核说明](../experiments/latent_v10/README.md) · [原始记录索引](../experiments/latent_v10/记录索引.html) · [逐趟配对](../experiments/latent_v10/summary/pairs.csv) · [内部状态检验](../experiments/latent_v10/figures/force.png)
+
 ## 各阶段证据如何对应
 
 | 定位 | 包含的研究 | 从这里读取 |

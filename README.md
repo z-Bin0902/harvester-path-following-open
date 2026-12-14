@@ -4,6 +4,12 @@
 
 ## 最新研究进展　双履带在线动力学学习
 
+2026-12-14 新增 V10 系列。用实发命令与带速测量估计两侧驱动记忆，逐步预测不同动作的效果。V10.1 相对 V9，连续 22 弯的末次软地两弯转出同时改善，原向 15/24 对，镜像 17/24 对。最后一批独立急转路线，V10.3 在硬地加载后的 6–20 s 持续在带从 V9 的 7/12 提高到 12/12，平均每趟多 6.9 s。软地首 6 s 全部 12 对回退。在同一 22 弯子集，V10.3 右转出仍有回退。研究版本保留在独立目录，默认控制器不变。
+
+[中文报告](fresh_path_following/experiments/latent_v10/结果报告.md) · [连续两弯](fresh_path_following/experiments/latent_v10/figures/performance.png) · [调速对比](fresh_path_following/experiments/latent_v10/figures/recovery.png) · [数据复核](fresh_path_following/experiments/latent_v10/README.md)
+
+### V9 归档
+
 2026-12-14 更新 V3–V9 研究代码、复验清单和图表。正常测量下评估大失配、反复换地和连续掉头。V9 额外利用上一拍已完成的状态与动作变化。新短程进入软地的 0–6 s 割台横偏 RMS 从 V8.1 的 2.442 降到 1.332 cm，6–20 s 从 1.043 降到 0.744 cm，各 12/12 对改善。末次软地两弯转出同时改善仅原向 0/24、镜像 3/24，硬地加载持续在带从 12/12 降为 8/12。默认控制入口保留。原始轨迹只在本地保存。
 
 [当前状态](fresh_path_following/docs/CURRENT_STATUS.md) · [架构和历次实验](fresh_path_following/docs/PROJECT_OVERVIEW.md) · [V9 结果](fresh_path_following/experiments/consistency_v9/结果报告.md) · [控制器性能图](fresh_path_following/experiments/consistency_v9/figures/performance.png) · [复核说明](fresh_path_following/experiments/consistency_v9/README.md)

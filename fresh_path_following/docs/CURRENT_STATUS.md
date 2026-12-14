@@ -2,7 +2,25 @@
 
 更新于 2026-12-14。工作目录为 `harvester-path-following-open/fresh_path_following`。V1 基准提交为 `e1fab089`。V2 基准提交为 `cbc044b`，保留四组比较、降权诊断及原始索引。双履带首拍反馈和联合调速在独立实验目录内。原始轨迹和运行日志仅在本地保存。新克隆可从仓库根目录运行 `python3 -B fresh_path_following/experiments/verify_public.py` 核验公开文件。
 
-## 最新进展　V9 检验一拍历史在换地与转出时的作用
+## 最新进展　V10 系列从已执行动作恢复内部状态
+
+[V10 系列图文报告](../experiments/latent_v10/结果报告.html) · [中文正文](../experiments/latent_v10/结果报告.md) · [复核说明](../experiments/latent_v10/README.md) · [原始记录索引](../experiments/latent_v10/记录索引.html) · [逐趟配对](../experiments/latent_v10/summary/pairs.csv) · [内部状态检验](../experiments/latent_v10/figures/force.png)
+
+![控制器在连续两弯与换地中的对比](../experiments/latent_v10/figures/performance.png)
+
+**研究决策。** 保留 V9 对照，V10.1 是两弯和软地跟踪的研究基线，V10.3 是硬地加载的调速候选。尚无一个版本同时解决所有工况。保留默认入口，所有结论仅来自正常测量、无微探测、每趟冷启动的双履带大失配仿真。V3–V9 的工作副本已在 8fcdc8d 存档。
+
+**模型与响应。** 从历史实发带速命令和区间两端实测带速构造左右驱动记忆，用历次带速变化学习各时间尺度的权重。每种候选动作改变预计左右带速和后续记忆。84 趟、6,351 个相同前缀、31,755 条未来动作分支表明，成熟软地转出时，递推优于把内部状态固定不动。固定衰减在部分指标上更准。模型没有读真实驱动力，不能把学到的状态等同于真实驱动力。[动作响应对照](../experiments/latent_v10/figures/response.png)
+
+**两弯与快速适应。** 原向、镜像各 24 趟 22 弯。相对 V9，V10.1 的末次软地两弯转出合并 RMS 由 0.945、0.796 降到 0.567、0.555 cm，两弯同时下降 15/24 和 17/24 对。每方向两法均 528/528 出口联合通过。独立确认组切入软地后，首 6 s 为 1.368 → 1.362 cm，6–20 s 为 0.749 → 0.604 cm，11/12 对改善，独立 1 s 动作预测确认中位 4.6 s / 23 次 → 4.4 s / 22 次。混合压力 V10.1 仍有 1/12 趟中止。[逐对图](../experiments/latent_v10/figures/paired.png) · [学习曲线](../experiments/latent_v10/figures/learning.png)
+
+**硬地加载与代价。** 独立确认组 V10.1 仅 8/12 持续在带。相同前缀只把速度候选限制在中档，转出 RMS 从 2.203 降到 0.616 cm，平均多 1.59 s。V10.3 按候选计划中任意一步未更新、之后在原限速内追赶的最差代价选择车速。最后四条新急转路线每法每工况 12 趟，硬地从 200 加到 2100 kg，V9 → V10.3 的 6–20 s RMS 为 1.457 → 0.879 cm，持续在带 7/12 → 12/12，第三弯同站距转出 2.600 → 0.749 cm，全程多 6.9 s。加载后 10–30 m 横偏却从 0.769 升到 0.881 cm。软地独立预测确认 4.8 → 4.6 s，但实际首 6 s 从 1.452 升到 1.852 cm，12/12 对都回退。V10.3 在前一批急转复查软地还剩 1/12 趟越界。[相同起点干预](../experiments/latent_v10/figures/intervention.png) · [末批速度与横偏](../experiments/latent_v10/figures/recovery.png) · [计算超时](../experiments/latent_v10/summary/overruns.csv)
+
+**复验范围。** 在硬地起步的既有 22 弯子集，每方向 12 趟。V10.3 相对 V9 的原向第二弯从 0.360 升至 0.674 cm，镜像第一弯从 0.323 升至 0.558 cm，两弯同时下降只有 1/12 和 2/12。该子集不能与 V10.1 的 24 趟全样本直接比较。[同一子集的四法图](../experiments/latent_v10/figures/transfer.png) · [逐组总数](../experiments/latent_v10/summary/totals.csv)
+
+**后续重点。** 分离预演误差、履带可用变化率和调速后的空间进度。下轮应从相同状态分别替换实际速度序列与速度预览，保留相同站距、时间、全趟工时和把模型学准所需交互。检验预测到不同动作会怎样恢复，是否足以给多余的减速定价。旧路线都已见，另外选取未见路线验证。
+
+## V9 检验一拍历史在换地与转出时的作用
 
 [V9 图文报告](../experiments/consistency_v9/结果报告.html) · [中文正文](../experiments/consistency_v9/结果报告.md) · [复核说明](../experiments/consistency_v9/README.md) · [原始记录索引](../experiments/consistency_v9/记录索引.html) · [逐对比较](../experiments/consistency_v9/summary/pairs.csv) · [同状态干预图](../experiments/consistency_v9/figures/split.png)
 
