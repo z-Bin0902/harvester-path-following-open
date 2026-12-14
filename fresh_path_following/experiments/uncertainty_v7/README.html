@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.13</header><h1>双履带 V7 与 V7.1 复核说明</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">图文报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">中文正文</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始索引</a> · <a href="summary/raw_files.csv">全部文件摘要</a> · <a href="../action_v6/README.md">V6 基础工作</a></p>
+<p>本目录为 fresh_path_following/experiments/uncertainty_v7。独立研究代码，项目默认控制器未变。测量正常，每趟新建学习器，实发命令回写。先看等比例割台 XY 和带符号横偏，再看分段成绩、完程、回带及计算成本。</p>
+<nav><a href="#part1">从哪里复核</a><a href="#part2">两次冻结与边界</a><a href="#part3">模型与控制接口</a><a href="#part4">从表格回到原始轨迹</a><a href="#part5">总结</a></nav><h2 id="part1">从哪里复核</h2>
+<p>在本目录执行。静态核验仅用 Python 3 标准库。全量重算使用 NumPy、SciPy、pandas、Matplotlib 和中文字体。仿真沿用 MATLAB R2026b、Optimization Toolbox 和原工程 MEX。工作树外运行时可设环境变量 P 指向有相邻实验的 fresh_path_following。不要启用 Python 的 -O。</p>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B check.py --raw
+python3 -B recompute.py
+python3 -B recompute.py --simulate
+</code></pre>
+<p>依次为成果及链接核验、增加原始文件核验、从现有原始文件重建 107 张 CSV 并逐字节比较和重画 8 张图、在新临时目录从头仿真。最后两条不会写回本实验。重跑仿真时文件头与运行耗时会变化，不要求其文件字节相同。可以用 MATLAB_BIN 选择可执行文件。需要重新渲染本地 HTML 时，先用 Python 执行 inventory.py，再用 Node 执行 node render.mjs，需要 marked，可设 MARKED_PATH 指向 ESM 入口。</p>
+<p>原始记录在本机 runs 下，沿用仓库忽略规则。要复算或仿真还需 V6 的 runs/speedtest 中同场 joint 轨迹和 runs/speed_exam 独立动作记录，以及相邻 V2–V6 依赖。完整命令见 <a href="recompute.py">recompute.py</a>。静态核验只检查已归档的文件和约束，数值复算才会执行 Python 的独立控制审计。</p>
+<h2 id="part2">两次冻结与边界</h2>
+<ol>
+<li><a href="protocol.md">V7 主协议</a> 与 <a href="registered.json">本地 SHA-256</a> 记录控制代码、方法、开发及留出清单。开发组 dev、tune 和 fork 均使用先前已看过的工况。test 和 longrun 分别 396 与 48 趟。V7 先检验近期修正，调速沿用 V6.1。首次留出后追加的 <a href="balance/replay7.m">同状态复演</a>、<a href="balance/compare.py">结构消融</a>、实发序列复算及四种记忆读法均为诊断。</li>
+<li>结构简化后，在启动 extra 与 repeat 前另存 <a href="slip/protocol.md">V7.1 协议</a> 和 <a href="slip/registered.json">本地 SHA-256</a>。额外 252 与 72 趟。两批独立比较，路线和种子见 <a href="lock7.py">lock7.py</a>、<a href="slip/lock71.py">lock71.py</a>。哈希是本地一致性检查，无第三方时间戳。</li>
+<li><a href="batch7.m">调度</a> 和 <a href="slip/batch71.m">追加调度</a> 只写入新轨迹。训练过程只接收含小噪声的测量、路径、上一拍命令和时间。仿真驱动器拥有真值与切换站点。未来动作测试在整趟结束后从同一起点开分支，没有写回控制器。每个模型可利用本趟前缀，不能利用其他种子或以后的试题。</li>
+</ol>
+<h2 id="part3">模型与控制接口</h2>
+<p><a href="+uncertainty_v7/Policy.m">主控制</a> 保留 <a href="../memory_v5/+memory_v5/Learner.m">V5 持续记忆</a>、<a href="../action_v6/speed/+speed_v6/support.m">V6.1 覆盖</a> 和 <a href="../action_v6/+action_v6/geometry.m">首拍联合规划</a>。<a href="+uncertainty_v7/Model.m">V7 的耦合估计</a> 与 <a href="slip/+slip71/Model.m">V7.1 的简化估计</a> 只参与评估近期修正。它们与快慢模型用同一辆车的测量，预测误差可能相关。</p>
+<ul>
+<li>状态取横摆角速度 r（rad/s）、横向速度 l、实测履带半差 d、纵速 v、实测两带平均速度 b。速度单位均为 m/s。命令为共同带速 m 和差速半差 u。令 X 为 r、l、d、u、前一半差五个量。9 项基础输入为 X、常数、b−v、m−v、上拍 m−v。V7 加 |d|X 与 (b−v)X，V7.1 只加后者。拟合一步五维状态增量。</li>
+<li>当前驱动响应指标从 0 开始，每拍把上次值的 55% 和新观察的 45% 相加。新观察为上拍 m 减当前 b，再减 0.45 倍纵速增量。每个历史转移在末端测量到达后入库。以全部历史岭回归为先验，再用指标相似性的高斯权重拟合当前响应，宽度 0.03 m/s，正则为 0.002，常数项 5 倍。回归按原单位计算。该指标会混入加速和转向变化，不能直接解释为已知载荷。</li>
+<li><a href="+uncertainty_v7/evaluate.m">在线计算</a> 用上一拍共同命令和 RL 临时提案前 5 步推演。L、S 维持当前纵速，R 同时推演纵速和带速。以下长度用 m。令 D=S−L，投影 g=clip((R−L)D/(D²+ε),0,1)。5 步平均杠杆 h 为查询特征在带正则信息矩阵逆上的二次型。取 a=D²/(D²+0.01²(1+h))，前 5 步按 (1−a)λ+a g 调整，后 11 步仍用 λ。1 cm 是缩放尺度。判别裕量以 cm 表示，为 R 到两端中点的距离除以 √(1+h)，只作分层。杠杆和裕量均未经概率校准。</li>
+<li>原权重 λ=K+(1−K)E，K 为最近十拍的动作与状态覆盖，E 为长期信息不足程度。V6.1 的速度偏好为 2−0.4 mean((1−K)E) m/s。按 2、1.8、1.6 m/s 三个目标比较后才执行首拍。控制端没有输入 A、B、C 或切换站点。<a href="audit7.py">独立复算</a> 逐拍校验输入、记忆、计划、权重、限幅与调速，耦合估计按等距检查点和每次切换后 0、1、5、30、100 拍复算。<a href="assess.py">动作复验</a> 在所有分叉起点再核对提案预测。</li>
+</ul>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>原始方法名</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>baseNom</td>
+<td>V6，速度偏好 2 m/s</td>
+</tr>
+<tr>
+<td>joint</td>
+<td>V6.1，原覆盖权重加联合调速</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>V7，19 项耦合预测，只改前 5 步</td>
+</tr>
+<tr>
+<td>rateSlip</td>
+<td>V7.1，14 项耦合预测，只改前 5 步</td>
+</tr>
+<tr>
+<td>full</td>
+<td>所有步加全短期修正，调速同 V6.1</td>
+</tr>
+<tr>
+<td>rateNom</td>
+<td>V7 的动作判断，偏好 2 m/s</td>
+</tr>
+<tr>
+<td>jointUnion、rateUnion</td>
+<td>按历史相似样本权重和两模型分歧缩减降速量。其余探索方法见 evaluate.m</td>
+</tr>
+</tbody></table></div>
+<h2 id="part4">从表格回到原始轨迹</h2>
+<ul>
+<li><a href="summary/groups.csv">总成绩</a>、<a href="summary/pairs.csv">配对数</a>、<a href="summary/changes.csv">每对差值</a> 以趟为单位。差值为 after 减 before。每组前缀 dev、tune、test、longrun、extra、repeat 后接 _records、_cases、_turns、_events 对应路径、逐趟、逐弯、逐次切换。</li>
+<li>路径为 runs/组别/r路线号_工况/种子/方法/trajectory.mat，同目录有 outcome.json。示例为 <a href="runs/extra/r6180217_ABA/1101181/rateSlip/trajectory.mat">首次换地轨迹</a>、<a href="runs/repeat/r6737713_BABABABABAB/1180109/rateSlip/trajectory.mat">连续组</a> 与 <a href="runs/repeat/r6737713_BABABABABAB/1180109/joint/actions.mat">六路动作</a>。</li>
+<li>MATLAB 行号从 1 起。trace 对应 names，列 1 为秒，2 为站距 m，3 为实际带符号横偏 m，5–6 为割台真值 XY，16 为实发半差，43–44 为实发双履带命令，62 为计算毫秒。supportLog 每 16 列分别为近期修正权重、临时提案、物理和学习分支的优化计划。decision 列 1–3 为 L、S、R 的 m 值，其后依次为 g、a、归一化分歧、原降速量、实际降速量、h、响应指标、有效权重和、新息、上拍半差、纵速、上拍共同命令。数值从第 22 行起有意义。</li>
+<li><a href="summary/actions.csv">首批分叉</a> 和 <a href="summary/repeat_actions.csv">追加分叉</a> 的 branch 0–4 是固定增量，5 是提案。truth_cm 是位移，none_cm、all_cm、response_cm、slip_cm、used_cm、used2_cm 是相应预测减真值。weight 为原五步平均权重减 0.5。其他方向分数大于 0 表示预计有益。used 和 used2 是混合后预测的评分，不能当作实际控制的开关。<a href="flow7.py">实发复盘</a> 单独使用之后实际发生的动作序列测量差距，未进入策略。</li>
+<li><a href="fork.inc">最初的同状态干预</a> 存在 runs/fork 下，Z 维度为时间、列、分支。<a href="balance/branch.inc">追加干预</a> 存在 runs/matched 下的 branches.mat，Z 的第四维分别为首次换地、末次软地第一弯与第二弯。两类都核对未修改分支逐行重现原始非计时数据。独立考试见 <a href="exams7.py">记忆读法</a>、<a href="runs/exam/6180217.mat">独立动作</a> 和 <a href="../memory_v5/retention.py">V5 计分</a>。</li>
+</ul>
+<h2 id="part5">总结</h2>
+<p>先核对相同历史上的动作方向，再看整趟的闭环误差。控制器提案、实际优化命令、事后实发序列以及独立试题分别计分。V7 与 V7.1 均是本地研究候选。</p>
+</body></html>

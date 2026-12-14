@@ -1,0 +1,306 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首拍反馈与联合调速 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.12</header><h1>双履带大失配下，如何用好下一拍转向和车速</h1>
+<p><strong>建议保留联合调速作为下一轮候选，继续用 V2 作冻结基线。</strong> 4 条留出路线各跑 3 个新种子，联合版 12/12 完程，69/72 弯同时满足长弧精度和出口回带。V2 完程 6/12。只看同场完程的 6 趟，割台全程横偏 RMS 从 4.41 降到 2.22 cm。尚有一条路线的第六弯在三个种子下均超标，弯中加载后的短时恢复也未改善。</p>
+<p><a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">逐趟记录与原始轨迹</a> · <a href="README.html">评分口径与复现</a> · <a href="protocol.md">留出前协议</a> · <a href="summary/groups.csv">各组总表</a> · <a href="summary/comparisons.csv">相同工况配对</a></p>
+<nav><a href="#part1">先看割台走过的路</a><a href="#part2">如何评价同一批车</a><a href="#part3">首拍怎样决策</a><a href="#part4">调速为什么有效</a><a href="#part5">开多久能学到什么</a><a href="#part6">回退与待检验机制</a><a href="#part7">试验记录与复核</a><a href="#part8">总结</a></nav><h2 id="part1">一　先看割台走过的路</h2>
+<p><img src="figures/paths.png" alt="相同种子下两条留出路线的等比例割台 XY、带符号横偏及速度"></p>
+<p>左侧为路线 402107 第五弯，右侧为 318263 第六弯。上图标出 V2 中止点，下一行保留完整误差量程，再放大两个能完程方案的差异。XY 单位 m，真值横偏向路径左侧为正，单位 cm。各方案沿自己实走的里程取长弧。图中灰蓝底仅标联合版的长弧时间，时间对齐不等于里程对齐。</p>
+<ul>
+<li><strong>402107</strong> 的三个种子中，V2 均在第五弯离开路径。联合版该弯长弧 RMS 平均 8.06 cm，3/3 联合达标。图中目标下降时，实际车速已经低于 2 m/s。此时减少平均带速指令仍能改变随后几秒的轨迹。</li>
+<li><strong>318263</strong> 的三个种子中，V2 均在第六弯中止。联合版均完程并回带，但第六弯长弧 RMS 分别为 16.08、16.86、15.67 cm，超过 11.5 cm。联合版全组最差峰值 33.10 cm 也在这一弯。出口成绩不能代替弯内精度。</li>
+</ul>
+<p><a href="summary/turns.csv">逐弯表</a> · <a href="summary/arc_diagnostics.csv">触限与调速时刻</a> · <a href="summary/cases.csv">结束原因</a></p>
+<h2 id="part2">二　如何评价同一批车</h2>
+<p>默认车载测量正常，保留小噪声。位置两轴标准差各 4 mm，航向 0.0014 rad。车辆与地面采用 shifted 和 adverse，负载从 200 kg 加至 2100 kg，再卸回 200 kg。无主动微探测，每趟冷启动，控制周期 0.2 s。仿真器掌握真值、地形与事件时钟，控制器仅用测量、参考路径和自身历史。两条支路均按实发动作更新。</p>
+<p>开发用 8 条已观察路线，每条 3 个种子。原路线在 40 和 95 s 换载。其余路线按标称速度预计行至前两段长弧各四分之一时的时钟换载，同场各方案使用同一时钟和噪声序列。留出 318263、349871、381569、402107 与 127157、152657、183907 交叉得到 12 个工况，锁定后检验。不同控制器会走到不同里程。路线和种子的改变同时改变车辆、初始状态或噪声，独立路线只有 4 条。</p>
+<p><strong>计分</strong>　全程与长弧 RMS 先以真实割台横偏逐趟算，再对完程趟等权平均。长弧合并本趟六段。最大峰值取所有尝试实际走过的部分，含中止前。每趟 6 个计划出口，中止后未到达的出口也留在分母。从完整掉头结束观察 6 s 共 31 个点，最后连续 6 点即至少 1 s 在 ±5 cm 内算回带。同一弯还需长弧 RMS ≤11.5 cm 才联合达标。后两项在下表的分母均为 72。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>留出组方案</th>
+<th align="right">完程 /12</th>
+<th align="right">全程 RMS cm</th>
+<th align="right">长弧 RMS cm</th>
+<th align="right">最大峰值 cm</th>
+<th align="right">回带 /72</th>
+<th align="right">联合 /72</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-MPC</td>
+<td align="right">12</td>
+<td align="right">14.66</td>
+<td align="right">27.73</td>
+<td align="right">158.07</td>
+<td align="right">72</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>MHE-MPC</td>
+<td align="right">6</td>
+<td align="right">5.15</td>
+<td align="right">6.37</td>
+<td align="right">313.10</td>
+<td align="right">54</td>
+<td align="right">53</td>
+</tr>
+<tr>
+<td>V2 固定 50%</td>
+<td align="right">9</td>
+<td align="right">9.96</td>
+<td align="right">10.46</td>
+<td align="right">242.38</td>
+<td align="right">63</td>
+<td align="right">61</td>
+</tr>
+<tr>
+<td>V2 持续更新</td>
+<td align="right">6</td>
+<td align="right">4.41</td>
+<td align="right">5.02</td>
+<td align="right">308.52</td>
+<td align="right">63</td>
+<td align="right">63</td>
+</tr>
+<tr>
+<td>首拍限于两提案之间，原速度环 hull</td>
+<td align="right">12</td>
+<td align="right">6.30</td>
+<td align="right">9.69</td>
+<td align="right">111.27</td>
+<td align="right">72</td>
+<td align="right">65</td>
+</tr>
+<tr>
+<td>预测里程，固定目标 progress</td>
+<td align="right">12</td>
+<td align="right">6.20</td>
+<td align="right">9.60</td>
+<td align="right">112.01</td>
+<td align="right">72</td>
+<td align="right">66</td>
+</tr>
+<tr>
+<td>联合版，10 s 后冻结</td>
+<td align="right">12</td>
+<td align="right">6.78</td>
+<td align="right">12.25</td>
+<td align="right">64.68</td>
+<td align="right">72</td>
+<td align="right">56</td>
+</tr>
+<tr>
+<td>联合版，60 s 后冻结</td>
+<td align="right">12</td>
+<td align="right">3.50</td>
+<td align="right">6.99</td>
+<td align="right">50.64</td>
+<td align="right">72</td>
+<td align="right">66</td>
+</tr>
+<tr>
+<td><strong>联合版，持续更新 joint</strong></td>
+<td align="right"><strong>12</strong></td>
+<td align="right"><strong>2.87</strong></td>
+<td align="right"><strong>5.02</strong></td>
+<td align="right"><strong>33.10</strong></td>
+<td align="right"><strong>72</strong></td>
+<td align="right"><strong>69</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>比较必须对齐完程工况。</strong> 在 Fixed-MPC、MHE-MPC、固定 50%、V2、hull、联合版及其 3 个消融共同完程的 6 趟上，依次取 Fixed-MPC、MHE-MPC、V2、联合版 10 s 冻结、60 s 冻结与持续更新，全程 RMS 为 11.48、5.15、4.41、6.28、2.54、2.22 cm。仅涵盖 349871 和 381569。联合版相较 V2 在这 6/6 趟改善，相较固定 50% 在双方完程的 9/9 趟从 9.96 降至 2.63 cm。V2 在另外两条路线均为 0/3 完程，不能为中止后的路段补造误差。</p>
+<p><a href="summary/common_completion.csv">共同完程表</a> · <a href="summary/pairs.csv">逐对差值</a> · <a href="summary/routes.csv">路线表</a> · <a href="summary/seeds.csv">种子表</a></p>
+<h2 id="part3">三　首拍怎样决策</h2>
+<p>如果两套提案都要求最大半差，怎样调整转向占比都给出同一命令。即使两套提案不同，假设选中一套动作后要照走 3.2 s，也会低估下拍重算能做的修正。本轮把这两个问题分开检验。</p>
+<ol>
+<li><strong>预测与实发对齐。</strong> 在同一个测量状态上，用物理拟合时使用的命令预测横摆和横向速度，同时推进学习模型拟合的履带半差。物理和学习假设共享部分状态模型。先用最近至多 10 拍实发记录及窗口起点保存的模型回放，取得预测误差权重。它只表示历史拟合表现，不能当作哪个模型必然正确的概率。</li>
+<li><strong>第一拍共同，下拍可以纠偏。</strong> 两个模型必须给出同一条立即执行的转向命令，随后 15 拍可分别规划。二次规划同时考虑横偏、航向、横偏变化率与命令变化。每拍半差限制为 ±1.05 m/s，增量不超过 0.105 m/s。实际仅执行首拍，0.2 s 后用新测量重算。两个模型可各自规划是近似，实车下拍未必能分辨模型。</li>
+<li><strong>同时评价速度目标。</strong> 在首拍转向限于两提案之间的条件下，分别试算 2.0、1.8、1.6 m/s。由实测加速度和已发平均带速估计局部增量响应，推进速度环积分和每拍 0.09 m/s 的平均带速变化约束，按预测里程重取曲率。降低目标 0.2 m/s 的每拍代价相当于直线上 5 cm 横偏。这个代价在开发期选定，尚无产量或能耗标定。</li>
+</ol>
+<p>开发时，先解无约束反馈再逐拍限幅、放开首拍范围且用原末端评分的 wide 仅 9/24 完程。改评分的 free 达 24/24，但两组最差峰值仍有 199.00 和 179.44 cm。后续同时变更了约束处理和线性化，不能把这两轮差异全归于约束。</p>
+<p>留出时只改未来动作是否必须共同，保持首拍提案区间相同，common 完程 11/12，hull 完程 12/12。共同完程全程 RMS 从 10.01 降至 6.12 cm，改善 10/11。取消首拍提案区间的 fork 同样完程 12/12，RMS 5.96 cm，优于 hull 的 6.30 cm。故提案区间的必要性未得到支持。把连续解投影回九档的 grid 仅 8/12 完程。将响应模型延迟一版部署或用下一批数据择优分别得到 8.86 和 8.78 cm，均未优于直接使用当前版本。模型接口调整本身的独立贡献尚未被完全分离。</p>
+<p><a href="+feedback_v3/Policy.m">控制器</a> · <a href="+feedback_v3/solve.m">约束规划</a> · <a href="+feedback_v3/velocity.m">速度预测</a> · <a href="protocol.md">各方案定义</a></p>
+<h2 id="part4">四　调速为什么有效</h2>
+<p><img src="figures/channels.png" alt="只允许一个通道改变的第五弯时序和六个工况的实际结果"></p>
+<p>在已观察的 226381、267193 各 3 个种子的第五弯，V2 长弧 RMS 平均 26.52 cm，hull 为 19.96 cm，progress 为 22.34 cm，三者均 0/6 联合达标。事后从联合版首次降低目标的同一拍起做 8 s 干预。每一拍都在各自新状态上重新求解常速和联合方案，只选择允许改变的输出，40 拍后恢复联合控制并跑到终点。各臂分叉前轨迹、参数及分叉状态逐点相同。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>允许使用联合方案的输出</th>
+<th align="right">8 s 平均带速命令 m/s</th>
+<th align="right">8 s 平均实速 m/s</th>
+<th align="right">长弧 RMS cm</th>
+<th align="right">整弯峰值均值 cm</th>
+<th align="right">联合 /6</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>都不用</td>
+<td align="right">2.533</td>
+<td align="right">1.811</td>
+<td align="right">21.80</td>
+<td align="right">58.49</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>只用转向</td>
+<td align="right">2.533</td>
+<td align="right">1.813</td>
+<td align="right">21.57</td>
+<td align="right">59.55</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>只用速度</td>
+<td align="right">2.353</td>
+<td align="right">1.673</td>
+<td align="right">10.89</td>
+<td align="right">31.39</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>两者都用</td>
+<td align="right">2.343</td>
+<td align="right">1.674</td>
+<td align="right">8.24</td>
+<td align="right">23.51</td>
+<td align="right">6</td>
+</tr>
+</tbody></table></div>
+<p>这 6 个分叉里，改变速度指令产生了大部分改善。只改转向几乎无效，改变速度后再协调转向有额外收益。两路线单独看，两路都用时为 8.62 和 7.86 cm。四组第六弯均 6/6 通过。这里的起点来自联合版，故“都不用”和从起点就采用 progress 的结果有区别。这项干预检验已选出的难例，不能给出所有弯的平均因果效应。</p>
+<p><img src="figures/holdout.png" alt="留出路线逐趟配对的横偏和作业时长差"></p>
+<p>留出 12 趟的 progress、接近等时的恒目标 1.999 m/s、联合版平均用时为 362.08、362.30、362.45 s，全程 RMS 为 6.20、6.19、2.87 cm。联合版相对两项对照各改善 12/12，平均分别多 0.37 和 0.15 s。选低目标共 328/21,759 个控制计算点，约 1.51%。全程固定 1.8 m/s 的慢速对照平均 401.65 s、5.61 cm，仍只有 66/72 联合达标。联合版相对慢速仅 9/12 趟 RMS 更低。结果支持把时间用在需要的路段。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>留出路线，每条 3 趟</th>
+<th align="right">目标固定 2 m/s 的 RMS cm</th>
+<th align="right">联合版 RMS cm</th>
+<th align="right">联合版联合达标 /18</th>
+<th align="right">联合版最差峰值 cm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>318263</td>
+<td align="right">11.42</td>
+<td align="right">3.44</td>
+<td align="right">15</td>
+<td align="right">33.10</td>
+</tr>
+<tr>
+<td>349871</td>
+<td align="right">2.76</td>
+<td align="right">2.38</td>
+<td align="right">18</td>
+<td align="right">21.04</td>
+</tr>
+<tr>
+<td>381569</td>
+<td align="right">2.55</td>
+<td align="right">2.06</td>
+<td align="right">18</td>
+<td align="right">21.83</td>
+</tr>
+<tr>
+<td>402107</td>
+<td align="right">8.07</td>
+<td align="right">3.60</td>
+<td align="right">18</td>
+<td align="right">29.09</td>
+</tr>
+</tbody></table></div>
+<p>三个种子各汇总 4 条路线，固定目标至联合版的 RMS 分别为 5.91 → 2.77、6.65 → 2.93、6.04 → 2.91 cm。还有一个有竞争力的对照。hull 只改变速度积分累积条件就达到 3.81 cm、69/72，联合版相对它仅 6/12 趟更准，但最大峰值从 72.26 降到 33.10 cm，平均少用 2.90 s。两种纵向处理值得在新路线继续盲比。</p>
+<p><a href="summary/fifth_groups.csv">困难第五弯</a> · <a href="summary/interventions.csv">干预逐趟</a> · <a href="summary/intervention_groups.csv">通道汇总</a></p>
+<h2 id="part5">五　开多久能学到什么</h2>
+<p><strong>从冷启动观察实际表现。</strong> 联合版首弯 12/12 通过，中位确认时刻 47.0 s，对应 235 次交互、23 次响应更新、20 次价值更新。范围为 221–242 次交互。确认计入驶到弯道和出口观察的时间，之后仍有 3 趟在第六弯失去联合达标，六弯全通过为 9/12。</p>
+<p><strong>把持续更新和已有经验分开。</strong> 在联合版里，分别于 10 s 或 60 s 停止更新 RL 响应矩阵与价值权重，MHE、速度估计和控制反馈继续工作。与这两个对照相比，持续更新在 12/12 和 9/12 趟改善全程 RMS。相对 60 s 冻结，后五弯长弧 RMS 从 7.29 降至 5.05 cm，但路线 349871 的全程 RMS 从 2.17 升到 2.38 cm。仅在 RL 生成提案时去掉终端价值的 jointNV 仍达 2.84 cm、69/72，无法把持续更新收益归于价值项。冻结时已经积累经验，不等于完全无学习。</p>
+<p><img src="figures/learning.png" alt="固定车辆起点，五种经验预算得到的第二弯结果"></p>
+<p><strong>同状态比较模型经验。</strong> 使用固定速度的 hull 轨迹，每趟先完整执行至 60.0 s。在 60.2 s 发令前，分别装入本趟早先保存的响应矩阵与价值权重并冻结，统一清空回放，重置规划初值。车辆、MHE、纵向积分和速度估计保留同一时刻的状态。每一对的第二弯相同，检验的是此前学到的参数对相同任务的用途。所有分支都用过 60 s 的车辆与估计器历史，不能据此宣称从零只开 30 s 就达到全程水平。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>保存时间 s</th>
+<th align="right">交互次数</th>
+<th align="right">响应 / 价值更新</th>
+<th align="right">第二弯长弧 RMS cm</th>
+<th align="right">整弯最差峰值 cm</th>
+<th align="right">联合 /12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td align="right">50</td>
+<td align="right">5 / 2</td>
+<td align="right">11.26</td>
+<td align="right">91.74</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>20</td>
+<td align="right">100</td>
+<td align="right">10 / 7</td>
+<td align="right">10.21</td>
+<td align="right">78.55</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>30</td>
+<td align="right">150</td>
+<td align="right">15 / 12</td>
+<td align="right">3.61</td>
+<td align="right">8.86</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>40</td>
+<td align="right">200</td>
+<td align="right">20 / 17</td>
+<td align="right">3.42</td>
+<td align="right">9.79</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>60</td>
+<td align="right">300</td>
+<td align="right">30 / 27</td>
+<td align="right">3.17</td>
+<td align="right">7.94</td>
+<td align="right">12</td>
+</tr>
+</tbody></table></div>
+<p>20 → 30 s 的改善覆盖 12/12 组，中位数从 6.85 降到 3.54 cm。30 → 60 s 只有 8/12 继续改善。首次入弯位于 19.6–23.2 s，前缀命令标准差均值从 0.049 增至 0.245 m/s。额外交互、首次充分转向和换载时刻可能共同起作用。下一次应在相同交互预算下改变首段转向经历，固定后续测试弯，区分有效转向信息和经历的秒数。</p>
+<p><a href="summary/snap_turn2.csv">经验预算逐趟</a> · <a href="summary/snap_groups.csv">预算汇总</a> · <a href="summary/excitation.csv">首弯与命令激励</a></p>
+<h2 id="part6">六　回退与待检验机制</h2>
+<ul>
+<li><strong>弯中加载恢复仍差。</strong> 从加载时钟另起 6 s 窗，联合版窗末满足同一在带条件 0/12，V2 为 2/12。窗内 RMS 分别为 4.42 和 3.93 cm，最大峰值分别为 9.15 和 15.43 cm。卸载后在带为 9/12 和 8/12。两种时钟不可混用，缺少同状态取消加载对照时，也不能把窗内横偏全归给载荷。<a href="summary/events.csv">事件表</a> · <a href="summary/event_groups.csv">分组表</a></li>
+<li><strong>触限时机需检验。</strong> 318263 第六弯三趟长弧共 157 拍，47 拍半差触限，其中 45 拍两支路均达幅值上限。弧内第一次降低速度目标与首次触限同时或晚 0.4 s。成功的 402107 第五弯也存在同时或晚 0.2 s 的情况，排除了简单用“是否提前”分类。可用测得的速度、横摆响应和可执行命令预估未来路径所需转向与可实现转向之差，按这个量分层做提前与延后调速分叉，随后再在新路线比较全程。避免按路线或弯号写例外。</li>
+<li><strong>计算与适用范围。</strong> 联合版 12 趟共 21,759 个控制计算点，含每趟末行，所选规划失败 0 次，单趟 P99 的最大值 2.44 ms，最大 7.48 ms，超过 200 ms 为 0 次。此为本机仿真计时，不能推断车载实时保证。速度模型仍是局部增量近似，尚无轮式复核、长时跨轮适应或田间验证。</li>
+</ul>
+<h2 id="part7">七　试验记录与复核</h2>
+<p>开发组 552 条新记录与 144 条复用基线，另有留出 26 × 12 = 312 条及 5 × 12 = 60 条经验快照分支。合计 1,068 条评分记录、6,408 个计划弯、2,136 个换载窗口，含末行共 1,949,030 行。联合版在两开发组分别为 2.02 和 2.33 cm，均 72/72 达标。开发与留出不可作为同一批独立验证样本。另列 24 条通道干预与 276 条复演，均不叠加到效果分母。</p>
+<p>复演发现，整理代码时在早期开发方案入口重复了一段分支，使其重跑不能正确发出选中命令。已移除重复段，原评分记录保留。留出清单不含受影响的五种早期方案。保留<a href="holdout_lock.json">原锁定文件</a>、<a href="diagnostics/lock_delta.json">修复差异</a>和<a href="locked.json">现行清单</a>。72 条留出基线由原程序复跑，另复演 60 条留出候选及 144 条开发记录。276/276 在 59 个非计时轨迹列、参数、测量源、噪声、参考路径、地面与结束原因上一致。未根据留出成绩调参。</p>
+<p><a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始轨迹索引</a> · <a href="summary/records.csv">主试验 SHA-256</a> · <a href="summary/replication.csv">复演明细</a> · <a href="README.html">复现说明</a></p>
+<h2 id="part8">总结</h2>
+<p>在这批双履带大失配仿真里，两支路即将给出相同饱和命令时，速度环仍能明显改变割台轨迹。允许下拍分别纠偏、在约束下联合选择转向和速度，提高了完程率与共同完程精度。持续更新在多数工况有效，首弯带来的转向经验值得进一步隔离。下一轮的关键是给转向能力不足和弯中加载后的短时偏差分别做可证伪的检验。</p>
+</body></html>

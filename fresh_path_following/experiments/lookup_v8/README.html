@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.14</header><h1>双履带 V8 与 V8.1 复核说明</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">图文报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">正文</a> · <a href="figures/performance.png">控制器性能</a> · <a href="figures/sustained.png">软地持续性</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">按路线查原始轨迹</a> · <a href="summary/raw_files.csv">原始文件摘要</a></p>
+<p>本地目录为 fresh_path_following/experiments/lookup_v8。独立仿真实验，未改项目默认入口。沿用相邻的 V2–V7.1 代码和同一测量条件。建议先看原向与镜像的等比例割台 XY、横偏、实发半差和速度，再查看各分母。原始轨迹保存在本机 runs，默认被 Git 忽略。</p>
+<nav><a href="#part1">复查与重建</a><a href="#part2">实验批次</a><a href="#part3">每拍计算</a><a href="#part4">数据、单位与审计</a></nav><h2 id="part1">一　复查与重建</h2>
+<p>在本目录运行。静态检查仅需 Python 3 标准库，不要加 -O。重建使用 NumPy、SciPy、pandas、Matplotlib 和中文字体。MATLAB 仿真使用 R2026b、Optimization Toolbox 和原工程双履带 MEX。若移到工作树外，令环境变量 P 指向包含相邻实验的 fresh_path_following，MATLAB_BIN 可指定可执行文件。复算还需要 V7.1 本地 extra 和 repeat 对应的 12 趟旧记录。</p>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B check.py --raw
+python3 -B recompute.py
+python3 -B recompute.py --simulate
+</code></pre>
+<ol>
+<li>校验三份本地清单与成果哈希，交叉核对场景、分母、停机、输出文件和链接。<a href="check.py">校验器</a></li>
+<li>追加核对 1,520 份 MAT 和 1,020 份 JSON 的 SHA-256、旧实验 12 份轨迹。没有 runs 时，第一条可以单独运行。</li>
+<li>只读原始档案，在新临时目录重建各程序、150 张 CSV 和 14 张图，逐字节比较所有 CSV。不同 Python 和数值库版本可能带来浮点末位差异。程序会输出新目录供核对。<a href="recompute.py">重建脚本</a></li>
+<li>另起新目录从头仿真，按相同流程评分。该命令开销较大，文件头和计时会改变。重建网页可在有原始记录时运行 python3 -B inventory.py 和 node render.mjs，需 Node 和 marked，或用 MARKED_PATH 指定其 ESM 入口。归档版本请保留原件。</li>
+</ol>
+<h2 id="part2">二　实验批次</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>批次</th>
+<th>任务与趟数</th>
+<th>控制器与用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开发</td>
+<td>dev 56、cycles 28</td>
+<td>使用已见路线选择 V8，含 center 与 partial。基准复演 <a href="summary/dev_replay.csv">8 趟</a> 与 <a href="summary/cycles_replay.csv">4 趟</a></td>
+</tr>
+<tr>
+<td>首批</td>
+<td>test 168、long 168、mirror 72、stress 180</td>
+<td>短程、连续、连续镜像、单因素等。按 <a href="protocol.md">主协议</a> 与 <a href="registered.json">清单</a></td>
+</tr>
+<tr>
+<td>追加复验</td>
+<td>follow 72、confirm 72、reversed 72</td>
+<td>另选 8 条新路线检验 V8.1。见 <a href="speed/protocol.md">追加协议</a> 和 <a href="speed/registered.json">清单</a></td>
+</tr>
+<tr>
+<td>事后复查</td>
+<td>review 132</td>
+<td>V8.1 补跑首批全部 132 种场景。V7.1 和 V8 直接读旧档。通过 origin 字段区分长程与镜像。见 <a href="review_plan.md">复查说明</a> 和 <a href="review_sha256.json">清单</a></td>
+</tr>
+</tbody></table></div>
+<p>清单是本地一致性记录，无第三方时间戳。首批与追加的路线、种子不交叠，分别见 <a href="lock8.py">首批生成程序</a> 和 <a href="speed/study81.py">追加生成程序</a>。每个场景以路线、起始顺序、种子和镜像标记配对，镜像只反转参考 Y、航向和曲率。A 为硬地轻载，B 为软地重载，C 只改变 A 的侧向附着，H 和 S 为单独变载，轻重分别为 200、2100 kg。短程三段共六弯，交替连续十一段共二十二弯。几何、地面和真实参数仅驱动仿真与评分。</p>
+<h2 id="part3">三　每拍计算</h2>
+<ul>
+<li><a href="+lookup_v8/Policy.m">首批控制</a> 和 <a href="speed/+sync8/Policy.m">追加控制</a> 共用 <a href="../memory_v5/+memory_v5/Learner.m">长期与近期学习</a>、<a href="../action_v6/speed/+speed_v6/support.m">动作支持度</a> 及 <a href="../uncertainty_v7/slip/+slip71/Model.m">横纵耦合模型</a>。数据仅来自本趟已完成的命令与随后测得的状态。每 0.2 s 一拍，前 21 拍走基线。学习器逐趟重置。无微探测。</li>
+<li>joint、rate、rateSlip 分别是 V6.1、V7、V7.1。每拍用 2.0、1.8、1.6 m/s 三个共同速度目标各解一次 16 步规划，选定目标后等预算复算一次。基准复算保持首拍不变。半差绝对值上限 1.05 m/s，每拍最大增量 0.105 m/s。两支路共享首拍，后续分别受约束。最终命令回写两边。模型修正权重和 V2 的 RL 转向份额含义不同。</li>
+<li><a href="+lookup_v8/update.m">查询与重评</a> 中，query 用初始学习提案推算滑移，refine 用首轮优化动作重评近期权重，both 同时做两项。local 即 V8。模型对五个状态的增量作联合预测，包含横摆率、割台侧向速度、履带半差、车身纵速 v、两带平均速度 b。每步执行相同限速和积分逻辑以预测共同带速命令，用最近可见的转向占用估计反馈偏置。</li>
+<li>记当前长期响应为 A，工况系数为 C，近期修正为 D。第 i 步先取 cᵢ = tanh((bᵢ − vᵢ)/0.25)，再取 Qᵢ = A + (cᵢ − c₀) C。用 Qᵢ、Qᵢ + D 与耦合模型分别预测同一计划的 1 s 横移 L、S、R。把 R 在两端之间的投影截到 [0,1]。令 d = S − L，每步杠杆 h = qᵀG⁻¹q 由当时特征与历史加权信息矩阵计算。按 d² / (d² + 0.01² × (1 + 平均 h)) 从原权重向投影值插值。d 用 m，分母中的 0.01 是 1 cm。高杠杆表示样本支持弱，不能当作校准概率。</li>
+<li>给定预测的带速、车速和共同命令，耦合模型的前三个增量可写成局部线性响应 W。V8 从 Qᵢ + λᵢ D 向 W 插值，增益为 1 / (1 + hᵢ)，按步放入 <a href="+lookup_v8/geometry.m">联合规划</a> 的学习支路。sync 即 V8.1，同一增益还用于两支路从原纵速预测向耦合模型步内平均纵速插值，限在 0.3–3.4 m/s。只改复算前五步，保留原速度目标。候选只滚动重评一次，最终优化动作可偏离重评序列。</li>
+</ul>
+<h2 id="part4">四　数据、单位与审计</h2>
+<p>原始路径为 runs/批次/r路线号_顺序/种子/方法/trajectory.mat，镜像在顺序后加 _mirror。同目录 outcome.json 保存结束记录。按 names 读 trace，t 用 s，station、x、y、ey 用 m，yaw 用 rad/s，command 和左右带速用 m/s，controlMs 用 ms。横偏以左为正。stage1 和 supportLog 分别为首轮和终轮的 16 个权重、16 个初始提案、两支路各 16 个规划动作。lookup8 按顺序记录五步的工况量、共同命令、纵速、带速与纵速差、杠杆，三个末端横移，投影和插值系数，以及两个计划差异。trackSpeed 保存复算前后各五步车速。</p>
+<p><a href="results8.py">主评分</a> · <a href="audit8.py">逐拍核验</a> · <a href="predict8.py">前缀模型重建</a> · <a href="late8.py">持续性</a> · <a href="assay8.py">独立题</a> · <a href="tables8.py">汇总</a> · <a href="review8.py">复查</a> · <a href="plots8.py">画图</a></p>
+<p>逐拍检查测量、真实下发量、回写、限幅、更新次数、速度调节、候选及终轮结果。用换地前后、弯道和等间距采样点独立重建历史估计与五步滚动结果。V8.1 全拍复算原速度序列和修正后前四步，第五步在上述抽样点复核。未对每拍独立重解二次规划。完整掉头结束后的 6 s 回带窗与换地后 6 s 窗分别计分。hold 中 confirmed_s 是回看 20 s 内最后一次越界后再连续在带 1 s 的确认时刻，不是独立预测所需的学习时间。</p>
+<p><a href="branches8.py">开环分叉</a> 使用四个连续批次下的 actions.mat。每个起点保留五档固定增量、初始提案、首轮和最终学习计划。<a href="contrast/branch8.m">闭环干预</a> 读 runs/matched 内的 branches.mat。<a href="speed/velocity8.m">纵向分叉</a> 写 runs/speed 内的 speed.mat。runs/exam 为 20 份独立测试序列。free_static、free_roll、free_local 共用预测纵速。没有 free 前缀的独立题诊断中，frozen、static、roll、local、coupled 在积分评分时使用试题实测纵速，不能与全预测分数混算。</p>
+<p><a href="summary/groups.csv">分组总表</a> · <a href="summary/changes.csv">单趟差异</a> · <a href="summary/review_groups.csv">复查总表</a> · <a href="summary/retention.csv">前后干扰</a> · <a href="summary/confirm_questions.csv">动作分叉例</a> · <a href="summary/repeat.csv">越界复核</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">完整报告</a></p>
+</body></html>

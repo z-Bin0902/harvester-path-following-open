@@ -1,0 +1,602 @@
+[
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "snap10",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "snap20",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "snap30",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "snap40",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "snap60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  }
+]

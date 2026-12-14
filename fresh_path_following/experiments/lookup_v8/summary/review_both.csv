@@ -1,0 +1,13 @@
+﻿origin,pattern,before,after,n,first,second,both,neither,pair,all
+long,ABABABABABA,local,sync,12,12,12,12,0,12,12
+long,ABABABABABA,rateSlip,sync,12,12,12,12,0,12,12
+long,BABABABABAB,local,sync,12,12,12,12,0,12,11
+long,BABABABABAB,rateSlip,sync,12,12,12,12,0,12,12
+long,all,local,sync,24,24,24,24,0,24,23
+long,all,rateSlip,sync,24,24,24,24,0,24,24
+mirror,ABABABABABA,local,sync,12,12,12,12,0,12,12
+mirror,ABABABABABA,rateSlip,sync,12,12,12,12,0,12,12
+mirror,BABABABABAB,local,sync,12,12,12,12,0,12,11
+mirror,BABABABABAB,rateSlip,sync,12,12,12,12,0,12,12
+mirror,all,local,sync,24,24,24,24,0,24,23
+mirror,all,rateSlip,sync,24,24,24,24,0,24,24

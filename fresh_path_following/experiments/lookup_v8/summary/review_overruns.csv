@@ -1,0 +1,7 @@
+﻿cohort,pattern,route,seed,mode,origin,row,ms,mat
+review,ABABABABABA,7337717,1257803,sync,mirror,1,578.504166667,runs/review/r7337717_ABABABABABA_mirror/1257803/sync/trajectory.mat
+review,ABABABABABA,7337717,1302539,sync,mirror,1,461.048958333,runs/review/r7337717_ABABABABABA_mirror/1302539/sync/trajectory.mat
+review,ABABABABABA,7337717,1324777,sync,mirror,1,409.77025,runs/review/r7337717_ABABABABABA_mirror/1324777/sync/trajectory.mat
+review,BABABABABAB,7337717,1257803,sync,mirror,1,402.671208333,runs/review/r7337717_BABABABABAB_mirror/1257803/sync/trajectory.mat
+review,BABABABABAB,7337717,1302539,sync,mirror,1,397.363875,runs/review/r7337717_BABABABABAB_mirror/1302539/sync/trajectory.mat
+review,BABABABABAB,7337717,1324777,sync,mirror,1,411.918875,runs/review/r7337717_BABABABABAB_mirror/1324777/sync/trajectory.mat

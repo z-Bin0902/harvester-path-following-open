@@ -1,0 +1,5 @@
+﻿cohort,pattern,route,seed,mode,ticks,old,sha256
+cycles,ABABABABABA,6737713,1180109,rateSlip,6225,../uncertainty_v7/runs/repeat/r6737713_ABABABABABA/1180109/rateSlip/trajectory.mat,f1d4a1b00c50f7bb9ed7c5c73e7b7e8591538bf8ce47073e4ca2903a663f871c
+cycles,BABABABABAB,6737713,1180109,rateSlip,6277,../uncertainty_v7/runs/repeat/r6737713_BABABABABAB/1180109/rateSlip/trajectory.mat,2dbeb219e3c51157ddb3cef8b61f629e292d7a8d85ebf81eabf48680aff62421
+cycles,ABABABABABA,7115159,1180109,rateSlip,5618,../uncertainty_v7/runs/repeat/r7115159_ABABABABABA/1180109/rateSlip/trajectory.mat,e664bbe6477c8e77bab1f05c240694c49e7e270e88458e9563dc6a17a00f61dd
+cycles,BABABABABAB,7115159,1180109,rateSlip,5669,../uncertainty_v7/runs/repeat/r7115159_BABABABABAB/1180109/rateSlip/trajectory.mat,95bf206ac60e8481947fe65b34cc0d291da2dcf2a08c185c55a16037d03f87da

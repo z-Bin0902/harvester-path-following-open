@@ -1,0 +1,7 @@
+{
+  "original_lock_sha256": "c42ef98c8cdf02440fba87d3b2d40f6ffc7b8251d4e14db4d8bea0c72cda6ea0",
+  "path": "+feedback_v3/Policy.m",
+  "after_line": 92,
+  "removed": "                if which<=9,target=(which-1)/8;end\n            elseif ready\n                [mp,rp]=self.plans(ub,ur,rOK);\n                [actions,aa]=self.candidates(mp,rp,last,old,(0:8)/8);\n                [flag,criterion]=feedback_v3.Policy.options(self.mode);\n                if flag==2,actions=[actions,mp,rp];end\n                k=[a.k(1:16),a.k(2:17)]';v=self.speedPreview();\n                y=feedback_rollout(x,fit,k,v,actions,[flag;w]);\n                [which,cost]=feedback_v3.Policy.choose(y,criterion,aa(1,:),old);\n                if isfinite(self.holdIndex)\n                    which=self.holdIndex;self.holdIndex=NaN;\n                    assert(which>=1 && which<=size(y,3));\n                end\n",
+  "corrected_sha256": "2af7bba7b6e6e4ee673b8cc52cb3cd8c1905ed4358a588e59a285027f5473c6a"
+}

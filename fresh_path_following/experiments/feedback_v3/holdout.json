@@ -1,0 +1,3122 @@
+[
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 127157,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 152657,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r318263_shock",
+    "route": 318263,
+    "seed": 183907,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 127157,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 152657,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r349871_shock",
+    "route": 349871,
+    "seed": 183907,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 127157,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 152657,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r381569_shock",
+    "route": 381569,
+    "seed": 183907,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 127157,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 152657,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "online",
+    "variant": "online",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "half",
+    "variant": "half",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "fixed",
+    "variant": "fixed",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "mhe",
+    "variant": "mhe",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "freeze10",
+    "variant": "freeze10",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "freeze60",
+    "variant": "freeze60",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "hull",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "hull_10",
+    "variant": "hull",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "hull_60",
+    "variant": "hull",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "shared",
+    "variant": "shared",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "fork",
+    "variant": "fork",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "grid",
+    "variant": "grid",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "delay",
+    "variant": "delay",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "select",
+    "variant": "select",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "progress",
+    "variant": "progress",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "joint",
+    "variant": "joint",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "slow",
+    "variant": "slow",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "hull_anti",
+    "variant": "hull",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "online_anti",
+    "variant": "online",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "half_anti",
+    "variant": "half",
+    "budget": 100000,
+    "anti": true
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "holdout",
+    "scene": "r402107_shock",
+    "route": 402107,
+    "seed": 183907,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  }
+]

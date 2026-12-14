@@ -1,0 +1,1202 @@
+[
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "plan",
+    "variant": "plan",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "loop",
+    "variant": "loop",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "wide",
+    "variant": "wide",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "lq",
+    "variant": "lq",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "free",
+    "variant": "free",
+    "budget": 100000,
+    "anti": false
+  }
+]

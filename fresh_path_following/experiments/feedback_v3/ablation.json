@@ -1,0 +1,1442 @@
+[
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 46337,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 62773,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r102181_shock",
+    "route": 102181,
+    "seed": 90149,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 46337,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 62773,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r116593_shock",
+    "route": 116593,
+    "seed": 90149,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 46337,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 62773,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r138239_shock",
+    "route": 138239,
+    "seed": 90149,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 46337,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 62773,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "paired",
+    "scene": "r157271_shock",
+    "route": 157271,
+    "seed": 90149,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 51193,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 73589,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r208127_shock",
+    "route": 208127,
+    "seed": 95383,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 51193,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 73589,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r226381_shock",
+    "route": 226381,
+    "seed": 95383,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 51193,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 73589,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r244997_shock",
+    "route": 244997,
+    "seed": 95383,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 51193,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 73589,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "common",
+    "variant": "common",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "novalue",
+    "variant": "novalue",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "jointNV",
+    "variant": "jointNV",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "match",
+    "variant": "match",
+    "budget": 100000,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "joint_10",
+    "variant": "joint",
+    "budget": 50,
+    "anti": false
+  },
+  {
+    "cohort": "new",
+    "scene": "r267193_shock",
+    "route": 267193,
+    "seed": 95383,
+    "mode": "joint_60",
+    "variant": "joint",
+    "budget": 300,
+    "anti": false
+  }
+]

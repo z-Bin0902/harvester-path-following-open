@@ -2,7 +2,13 @@
 
 本项目研究如何让收获机在作业中学习转向响应，并据此在 MHE-MPC 与 RL 的候选命令间分配权限。18 状态后轮转向收获机和 10 状态双履带收获机共用学习方法与仲裁规则。每 0.2 秒，两支路各自产生候选命令。仲裁器合成命令后，将实际下发值写回两边。本页成绩来自闭环仿真。
 
-## 当前目标与双履带验证
+## 最新研究进展　双履带在线动力学学习
+
+2026-12-14 更新 V3–V9 研究代码、复验清单和图表。正常测量下评估大失配、反复换地和连续掉头。V9 额外利用上一拍已完成的状态与动作变化。新短程进入软地的 0–6 s 割台横偏 RMS 从 V8.1 的 2.442 降到 1.332 cm，6–20 s 从 1.043 降到 0.744 cm，各 12/12 对改善。末次软地两弯转出同时改善仅原向 0/24、镜像 3/24，硬地加载持续在带从 12/12 降为 8/12。默认控制入口保留。原始轨迹只在本地保存。
+
+[当前状态](fresh_path_following/docs/CURRENT_STATUS.md) · [架构和历次实验](fresh_path_following/docs/PROJECT_OVERVIEW.md) · [V9 结果](fresh_path_following/experiments/consistency_v9/结果报告.md) · [控制器性能图](fresh_path_following/experiments/consistency_v9/figures/performance.png) · [复核说明](fresh_path_following/experiments/consistency_v9/README.md)
+
+## V2 目标与双履带验证
 
 **导航与车载测量保持正常，重点考察未知或变化很大的车辆响应。** 每趟从无预训练的学习器开始，记录割台跟踪精度、达到精度所需的作业时间与真实交互，并检验负载变化后能否稳住。保留小幅测量噪声。失锁、读数保持和慢偏置只用于另列的压力测试。
 

@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.13</header><h1>V5 仿真与复现</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">中文研究报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">图文版</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始轨迹浏览</a> · <a href="protocol.md">主协议</a> · <a href="extended/protocol.md">长时协议</a></p>
+<p>在 fresh_path_following/experiments/memory_v5 运行。代码依赖相邻 capacity_v4、feedback_v3 和 V2、原工程。没有改动默认控制器。MAT 与 JSON 原始运行记录由仓库的 runs 忽略规则保留在本机。报告和汇总表可单独阅读。移出项目时以环境变量 P 指向原 fresh_path_following 目录。</p>
+<nav><a href="#part1">核验和重算</a><a href="#part2">控制方法</a><a href="#part3">轨迹与分母</a><a href="#part4">本地记录示例</a><a href="#part5">总结</a></nav><h2 id="part1">核验和重算</h2>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B check.py --raw
+python3 -B recompute.py
+</code></pre>
+<p>第一行仅使用标准库核验输入、结果、文档链接和分母。第二行还核对本地 2,100 个 MAT、1,272 个 JSON 和 12 个 V4 源文件。第三行在新临时目录只读引用 runs，复算所有 CSV 和图，逐字节比较 41 张表。留出前的 <a href="registered.json">registered.json</a> 与 <a href="extended/locked.json">扩展登记</a> 锁定各自的控制器、协议和清单。事后分叉、评分和文字与结果一起列入 <a href="results_sha256.json">最终摘要</a>。成绩包含运行时间，重新生成仿真时计时和文件哈希会变化。</p>
+<pre><code class="language-sh">export MATLAB_BIN=&quot;/Applications/MATLAB_R2026b.app/bin/matlab&quot;
+python3 -B recompute.py --simulate
+</code></pre>
+<p>这条命令在新的临时副本单进程重跑所有仿真，需要足够磁盘空间及 MATLAB 许可证。可按本机配置设置 MATLAB_JAVA。原始记录中 12 趟 V4 基线的核对需要本地 V4 轨迹。首次运行自动在临时缓存编译 MEX。实测环境为 macOS Apple Silicon、MATLAB R2026b、Optimization Toolbox、C++17、Python 3.12、NumPy 2.3.5、SciPy 1.18.1、pandas 2.2.3、Matplotlib 3.11.2。绘图需中文字体。需要重建 HTML 时使用 node render.mjs，依赖 marked，可用 MARKED_PATH 指定 marked.esm.js 文件。</p>
+<h2 id="part2">控制方法</h2>
+<p><a href="+memory_v5/Learner.m">响应学习器</a> 继承原工程的 ShadowValueRL，<a href="memory_trial.m">仿真驱动</a> 只在控制器首次调用前装入这个学习器。沿用 <a href="../capacity_v4/+capacity_v4/Policy.m">V4 首拍规划和速度反馈</a>，原速度与价值估计、执行器、状态测量和实发回写不变。入口只见测量、实发量、路径和本趟交互时钟。分叉的强制比较只在独立诊断脚本中启用。</p>
+<p>每 0.2 s 一次转移。z 为横摆率、割台侧速、实际履带半差。x 为转移开始时的 z、该拍半差实发命令、上拍命令和常数 1。y 为下一次 z 与起始 z 之差。c 为 tanh((平均实测带速 − 车速)/0.25)，速度单位 m/s。拟合历史时使用转移开始的 c。作出新决策时使用刚测得的 c。</p>
+<pre><code class="language-text">f = [x, c x]
+长期统计 G = Σ f fᵀ，B = Σ f yᵀ
+长期矩阵 C = (G + D₁)⁻¹ B
+当前读取 W = C[1..6] + c C[7..12]
+短期统计 Gf ← 0.90 Gf + x xᵀ，Bf ← 0.90 Bf + x yᵀ
+短期修正 Δ = (Gf + D₂)⁻¹ (Bf − Gf W)
+当拍响应预测 z_next = z + (W + Δ)ᵀ x
+</code></pre>
+<p>上式采用列向量。D₁ 对角为 (0.012, 0.012, 0.012, 0.004, 0.004, 0.035, 0.05 × 5, 0.5)，D₂ 对角为 (0.10 × 5, 5)。控制器每 10 次交互重估长期矩阵，短期修正逐拍计算，第 10 次交互才开始部署，前 20 次交互仍直接用基线。固定长期矩阵后，W 仍随测量变化。短期解会把最近的样本按当前 W 重新解释。0.90 的权重半衰期约 1.32 s。各回归仅保存定长统计矩阵，不向控制器传递未来状态。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>mode</th>
+<th>对照定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v4、freeze、step</td>
+<td>原 gservo、从 60 s 起冻结原 RL 响应与价值、原遗忘回归从第 10 次起每拍求解</td>
+</tr>
+<tr>
+<td>anchor、read</td>
+<td>两者前 300 次交互完全一致。之后都停止写入长期矩阵，前者逐拍修正，后者只检索</td>
+</tr>
+<tr>
+<td>adaptive、context</td>
+<td>持续写入长期矩阵，前者加短期修正，后者只检索</td>
+</tr>
+<tr>
+<td>short、dual</td>
+<td>在持续写入和短期修正的基础上，前者将长期统计也按 0.989 衰减，后者从长期特征中去掉 c x</td>
+</tr>
+<tr>
+<td>novalue、fixed、mhe</td>
+<td>anchor 从起步关闭价值更新、Fixed-MPC、MHE-MPC</td>
+</tr>
+<tr>
+<td>long、batch、aligned</td>
+<td>开发组专用。单一无遗忘回归、dual 每 10 拍部署修正、按各转移自身的 c 计算长期预测残差</td>
+</tr>
+</tbody></table></div>
+<h2 id="part3">轨迹与分母</h2>
+<ul>
+<li><a href="summary/records.csv">完整驾驶清单</a> 和 <a href="summary/long_records.csv">长时清单</a> 的 mat 均相对当前目录。每份 trajectory.mat 的 trace 按 names 读列。x、y、ey 单位 m，横偏左正。t 为 s，yaw 为 rad/s，command 为实发半差 m/s，actual 为实际半差 m/s。末行有计算记录，无新的交互。alpha 沿用 V4 的历史量，不能解读为当拍分权。</li>
+<li>paramsLog 的第 1–18 列为已部署的 6 × 3 响应矩阵，按 MATLAB 列优先展开。第 19–34 列为价值参数。memoryLog 的第 1–18 列为当前读取的 W，第 19–36 列为短期修正，第 37–54 列为长期矩阵中对应 c x 的部分，第 55–58 列为 c、累计短期求解次数、里程和时间。原控制器两侧的 modelUpdates 是继承的十拍计数，不能当作 anchor 持续改写长期矩阵的次数。anchor 最多写入 30 次。step 不使用 c，记录的是首值，原 V4 和纯 MPC 无 memoryLog 有效值。</li>
+<li><a href="exam.m">独立考试</a> 的 nav 为 181 个时点 × 8 通道 × 3 种地面。按照输入限制生成独立动作，不给学习器。每次排除起步 20 拍，取 156 个重叠的 1 s 窗口。<a href="identify.py">重建拟合</a> 复查实际部署矩阵。<a href="retention.py">独立评分</a> 区分本车历史 own 与共同历史 v4。每次用窗口首状态、过去命令、未来已指定命令和固定矩阵滚动 5 拍。横向位移用实测纵速及预测横摆率、割台侧速做梯形积分，对照实际割台 XY 在窗首横轴上的位移。使用真实传感器通道的无噪声版本，只用于离线考查转向响应。横摆率终点和割台侧速终点另计。</li>
+<li><a href="scoring.py">完整评分</a> 独立核对车况、起点、噪声、载荷、参数、输入约束和速度积分。<a href="aggregate.py">汇总</a> 按趟、路线和种子配对。new 与 back 在 ABA、BAB、ACA 指进入新工况和回到原工况，在 AAA 指同位置的空切换，mix 的两个事件指加载和卸载，arc3 与 arc5 仅表示弯号。</li>
+<li><a href="extended/score_long.py">长时实验</a> 从第 2 对弯开始计访问。pair 为第一弯入口至第二弯出口之间所有点，包含中间路段。每次访问的长期考试使用换地当拍已存知识和独立测试窗首测量。deployed_cm 使用换地当拍正在用的矩阵，当时尚未见到新地面的第一份响应。</li>
+<li><a href="diagnostics/fork.inc">换地分叉</a> 与 <a href="diagnostics/score_repeat.py">末段分叉</a> 的 Z 按 names 读列，Q 为每拍模型和价值，startX 为第一条共享命令执行后的车辆状态。前者 live、read、fixed、write、recent 依次为保留起步模型并修正、移除修正、锁死切换当拍部署矩阵、用截至当拍的全部历史重拟合长期矩阵、仅用过去 300 个转移重拟合。后两者仍保留短期修正。末段 live 表示持续写回，latest 与 read 固定分叉当拍最新长期矩阵，early 与 earlyread 恢复第 60 s 长期矩阵，名称含 read 时撤掉短期修正。point 1 为入口前约 6.4 m，point 2 为长弧结束前约 6.4 m。出弯分叉的完整弯成绩补上分叉之前共享的原轨迹，转出成绩完全来自实际分支。</li>
+</ul>
+<h2 id="part4">本地记录示例</h2>
+<p><a href="runs/test/r1094117_ABA/351061/v4/trajectory.mat">硬地返回原 V4</a> · <a href="runs/test/r1094117_ABA/351061/anchor/trajectory.mat">同场保留起步模型</a> · <a href="runs/exam/1094117.mat">独立响应</a> · <a href="runs/longrun/r1883759_ABABABABABA/448013/adaptive/trajectory.mat">长时持续写回</a> · <a href="runs/exit/r1883759_ABABABABABA/448013/point2_latest.mat">转出前最新模型加修正</a> · <a href="runs/exit/r1883759_ABABABABABA/448013/point2_read.mat">相同状态只读</a></p>
+<h2 id="part5">总结</h2>
+<p>完整驾驶、同状态干预和独立动作预测分别计数。保留期内的学习过程全部来自单趟实际交互。</p>
+</body></html>

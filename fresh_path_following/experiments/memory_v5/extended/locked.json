@@ -1,0 +1,10 @@
+{
+  "registered.json": "3b62c27d58e0df6e567eba6e87b6299e4f43f7f86570d6a350941ca94bb8f1df",
+  "extended/plan_long.py": "4a979ddaf9fb95df128fe4b4be9c71f46b13f1374c4ec369bf7b50c02a509c26",
+  "extended/protocol.md": "4385bf567381d086813e9f10c25da0e29c24941bb7f5153b2fa1d395309e30ba",
+  "extended/schedule.json": "7eff3f8520476f67ce46c0c17f97ac4d4c4010449cfa8ea575ffeca6a999eb84",
+  "extended/cycles.m": "981fafe5fdefb4b1037d8cb8db356cf4cd7b45d42531257f5f371d3268f20be4",
+  "extended/long_batch.m": "5c587ef5c24b0ccf3dd319d9654ca4e6166707ada19d8dc8dcb17ea1dcd1f655",
+  "extended/long_exam.m": "5bd1fbb2502ce8f2fd329d627e653c5d248b1c21f88e4544cdcd9b9ad34a80a2",
+  "extended/long_trial.m": "76b58c24576b06dc6359b612c22cfaac6053622dd63ed10d1ba655d8a2014b80"
+}

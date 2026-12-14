@@ -1,0 +1,15 @@
+{
+  "speed/+speed_v6/support.m": "700381f3423cd39a4973bcd29da951bba7a63eabb5e1ca44e449879ac826dd6d",
+  "speed/+speed_v6/Policy.m": "ad29007efb4980119cc021fabd0376f06191f1538b5d86fe6feaff9270b7adc9",
+  "speed/speed_exam.m": "c8269694b17238fc7357a06a0e3797cd185ac0f7979fa2b5f1ebae3fa4f2e699",
+  "speed/speed_trial.m": "406919611a1c72a0907387aba8f9e7029e3687b7ed4ca4d5e0174af687968a57",
+  "speed/speed_batch.m": "f033fc45a0c064cd33532713879d408fdfa4d428c2e203cacd01548deba6915d",
+  "speed/build.py": "30c4c224236b90b0c6f1a65dff8785e94a531cbf43c77184987384e96110489f",
+  "speed/timing.json": "cab4210a35c63729dae4cd0b9b4de208308bfff1dbdc35da4203ade34d021548",
+  "speed/speedtest.json": "4f3c2d4fdda13f63c11fca7df27836a134fbd662070aaccce87f006061e5ecc1",
+  "speed/continued.json": "79fa47a3804bae77e09ab772a420b3ae828b5c80e52291ea55d5578336e78e5a",
+  "speed/study_speed.py": "3da880ab2e180103d38ba708483d98fdd5c8b27d28b91ba2d9413bc3a7e27db7",
+  "speed/protocol.md": "08e4954d3af0e1d38181617f4167e6965463741adce6219af08e13a2a745ca08",
+  "registered.json": "613d3a49e38edbbbcff79b3745bbd7cafd75b4c7dc45aa4b1219a4e40c8ce549",
+  "transfer/frozen.json": "7e1fc666533cedda75da6b191816d7a6736d3b6fd832b162cf749f806afd3d0d"
+}

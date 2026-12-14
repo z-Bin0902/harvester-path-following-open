@@ -1,0 +1,1639 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双履带 V9 · 原始轨迹</title><style>
+
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+
+</style></head><body><header>双履带大失配仿真　/　2026.12.14</header><h1>按试验、路线和种子查阅轨迹</h1>
+<p>需要本机 runs。A 硬地轻载，B 软地重载。sync 为 V8.1，pure 仅直接调用，history 仅加历史，direct 为 V9。整趟 trace 按 names 读列。forks.mat 保存三种命令的响应。branches.mat 与 exits.mat 按 labels 区分干预。独立考试按路线共用。</p>
+<nav><a href="结果报告.html">研究报告</a><a href="README.html">复核说明</a><a href="summary/raw_files.csv">完整摘要</a>
+<a href="#short">六弯换地</a>
+<a href="#long">连续 22 弯</a>
+<a href="#mirror">镜像 22 弯</a>
+<a href="#stress">单项扰动与混合</a>
+<a href="#dev">开发长程</a>
+<a href="#split">规划分项干预</a>
+<a href="#contrast">新路线三套动作</a>
+<a href="#prefix">旧路线三套动作</a>
+<a href="#fork">换地同状态干预</a>
+<a href="#exits">转出同状态干预</a>
+<a href="#exam">独立动作测试</a>
+</nav>
+<h2 id="short">六弯换地　192 个文件</h2>
+<details><summary>路线 10300340　种子 1820183　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10300340　种子 1842893　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10300340　种子 1870049　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10300340_ABA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10300340_ABA/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10300340_ABA/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10300340_ABA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10300340_BAB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10300340_BAB/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10300340_BAB/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10300340_BAB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1820183　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1842893　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1870049　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10405188_ABA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10405188_ABA/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10405188_ABA/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10405188_ABA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10405188_BAB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10405188_BAB/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10405188_BAB/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10405188_BAB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1820183　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1842893　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1870049　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10510045_ABA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10510045_ABA/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10510045_ABA/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10510045_ABA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10510045_BAB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10510045_BAB/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10510045_BAB/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10510045_BAB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1820183　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1820183/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1820183/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1820183/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1820183/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1842893　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1842893/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1842893/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1842893/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1842893/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1870049　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · direct</td><td><a href="runs/short/r10615471_ABA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · history</td><td><a href="runs/short/r10615471_ABA/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · pure</td><td><a href="runs/short/r10615471_ABA/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABA · sync</td><td><a href="runs/short/r10615471_ABA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · direct</td><td><a href="runs/short/r10615471_BAB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1870049/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · history</td><td><a href="runs/short/r10615471_BAB/1870049/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1870049/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · pure</td><td><a href="runs/short/r10615471_BAB/1870049/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BAB · sync</td><td><a href="runs/short/r10615471_BAB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<h2 id="long">连续 22 弯　192 个文件</h2>
+<details><summary>路线 9300212　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9300212_ABABABABABA/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9300212_BABABABABAB/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9405060_ABABABABABA/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9405060_BABABABABAB/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9510320_ABABABABABA/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9510320_BABABABABAB/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/long/r9615343_ABABABABABA/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/long/r9615343_BABABABABAB/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<h2 id="mirror">镜像 22 弯　192 个文件</h2>
+<details><summary>路线 9300212　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9300212_ABABABABABA_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9300212_BABABABABAB_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9405060_ABABABABABA_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9405060_BABABABABAB_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9510320_ABABABABABA_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9510320_BABABABABAB_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1712951　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1712951/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1746277　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1746277/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1783027　共 16 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/mirror/r9615343_ABABABABABA_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/mirror/r9615343_BABABABABAB_mirror/1783027/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<h2 id="stress">单项扰动与混合　240 个文件</h2>
+<details><summary>路线 10300340　种子 1820183　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10300340　种子 1842893　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10300340　种子 1870049　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10300340_AAA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10300340_AAA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10300340_ACA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10300340_ACA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10300340_AHA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10300340_AHA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10300340_BSB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10300340_BSB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10300340_mix/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10300340_mix/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1820183　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1842893　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 1870049　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10405188_AAA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10405188_AAA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10405188_ACA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10405188_ACA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10405188_AHA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10405188_AHA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10405188_BSB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10405188_BSB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10405188_mix/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10405188_mix/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1820183　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1842893　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 1870049　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10510045_AAA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10510045_AAA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10510045_ACA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10510045_ACA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10510045_AHA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10510045_AHA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10510045_BSB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10510045_BSB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10510045_mix/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10510045_mix/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1820183　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1820183/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1820183/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1820183/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1820183/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1842893　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1842893/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1842893/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1842893/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1842893/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 1870049　共 20 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · direct</td><td><a href="runs/stress/r10615471_AAA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AAA · sync</td><td><a href="runs/stress/r10615471_AAA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · direct</td><td><a href="runs/stress/r10615471_ACA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ACA · sync</td><td><a href="runs/stress/r10615471_ACA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · direct</td><td><a href="runs/stress/r10615471_AHA/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>AHA · sync</td><td><a href="runs/stress/r10615471_AHA/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · direct</td><td><a href="runs/stress/r10615471_BSB/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BSB · sync</td><td><a href="runs/stress/r10615471_BSB/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1870049/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · direct</td><td><a href="runs/stress/r10615471_mix/1870049/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1870049/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>mix · sync</td><td><a href="runs/stress/r10615471_mix/1870049/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<h2 id="dev">开发长程　96 个文件</h2>
+<details><summary>路线 7599821　种子 1302539　共 48 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · body</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · body</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · smooth</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · smooth</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/dev/r7599821_ABABABABABA/1302539/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · body</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · body</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · smooth</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · smooth</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/dev/r7599821_ABABABABABA_mirror/1302539/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · body</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · body</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · smooth</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · smooth</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/dev/r7599821_BABABABABAB/1302539/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · body</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · body</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · smooth</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · smooth</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/dev/r7599821_BABABABABAB_mirror/1302539/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1517887　共 48 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · body</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · body</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · history</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · pure</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · smooth</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · smooth</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/dev/r8613883_ABABABABABA/1517887/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · body</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · body</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · history</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · pure</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · smooth</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · smooth</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/dev/r8613883_ABABABABABA_mirror/1517887/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · body</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · body</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · history</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · pure</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · smooth</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · smooth</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/dev/r8613883_BABABABABAB/1517887/sync/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · body</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/body/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · body</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/body/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/direct/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/direct/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/history/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · history</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/history/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/pure/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · pure</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/pure/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · smooth</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/smooth/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · smooth</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/smooth/trajectory.mat">trajectory.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/sync/outcome.json">outcome.json</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/dev/r8613883_BABABABABAB_mirror/1517887/sync/trajectory.mat">trajectory.mat</a></td></tr>
+</table></div></details>
+<h2 id="split">规划分项干预　48 个文件</h2>
+<details><summary>路线 9300212　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9300212_ABABABABABA/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9300212_ABABABABABA_mirror/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9300212_BABABABABAB/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9300212_BABABABABAB_mirror/1712951/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9300212_ABABABABABA/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9300212_ABABABABABA_mirror/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9300212_BABABABABAB/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9300212_BABABABABAB_mirror/1746277/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9300212_ABABABABABA/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9300212_ABABABABABA_mirror/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9300212_BABABABABAB/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9300212_BABABABABAB_mirror/1783027/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9405060_ABABABABABA/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9405060_ABABABABABA_mirror/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9405060_BABABABABAB/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9405060_BABABABABAB_mirror/1712951/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9405060_ABABABABABA/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9405060_ABABABABABA_mirror/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9405060_BABABABABAB/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9405060_BABABABABAB_mirror/1746277/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9405060_ABABABABABA/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9405060_ABABABABABA_mirror/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9405060_BABABABABAB/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9405060_BABABABABAB_mirror/1783027/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9510320_ABABABABABA/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9510320_ABABABABABA_mirror/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9510320_BABABABABAB/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9510320_BABABABABAB_mirror/1712951/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9510320_ABABABABABA/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9510320_ABABABABABA_mirror/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9510320_BABABABABAB/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9510320_BABABABABAB_mirror/1746277/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9510320_ABABABABABA/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9510320_ABABABABABA_mirror/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9510320_BABABABABAB/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9510320_BABABABABAB_mirror/1783027/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9615343_ABABABABABA/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9615343_ABABABABABA_mirror/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9615343_BABABABABAB/1712951/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9615343_BABABABABAB_mirror/1712951/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9615343_ABABABABABA/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9615343_ABABABABABA_mirror/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9615343_BABABABABAB/1746277/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9615343_BABABABABAB_mirror/1746277/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/split/r9615343_ABABABABABA/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/split/r9615343_ABABABABABA_mirror/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/split/r9615343_BABABABABAB/1783027/split.mat">split.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/split/r9615343_BABABABABAB_mirror/1783027/split.mat">split.mat</a></td></tr>
+</table></div></details>
+<h2 id="contrast">新路线三套动作　96 个文件</h2>
+<details><summary>路线 9300212　种子 1712951　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1746277　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1783027　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9300212_ABABABABABA_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9300212_BABABABABAB_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1712951　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1746277　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1783027　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9405060_ABABABABABA_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9405060_BABABABABAB_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1712951　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1746277　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1783027　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9510320_ABABABABABA_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9510320_BABABABABAB_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1712951　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB/1712951/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1712951/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1712951/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1746277　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB/1746277/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1746277/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1746277/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1783027　共 8 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · direct</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror · sync</td><td><a href="runs/contrast/r9615343_ABABABABABA_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB/1783027/sync/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · direct</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1783027/direct/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror · sync</td><td><a href="runs/contrast/r9615343_BABABABABAB_mirror/1783027/sync/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<h2 id="prefix">旧路线三套动作　96 个文件</h2>
+<details><summary>路线 7337717　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7337717_ABABABABABA/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7337717_ABABABABABA_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7337717_BABABABABAB/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7337717_BABABABABAB_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7337717　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7337717_ABABABABABA/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7337717_ABABABABABA_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7337717_BABABABABAB/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7337717_BABABABABAB_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7337717　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7337717_ABABABABABA/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7337717_ABABABABABA_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7337717_BABABABABAB/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7337717_BABABABABAB_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7461133_ABABABABABA/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7461133_ABABABABABA_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7461133_BABABABABAB/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7461133_BABABABABAB_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7461133_ABABABABABA/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7461133_ABABABABABA_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7461133_BABABABABAB/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7461133_BABABABABAB_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7461133_ABABABABABA/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7461133_ABABABABABA_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7461133_BABABABABAB/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7461133_BABABABABAB_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7599821_ABABABABABA/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7599821_ABABABABABA_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7599821_BABABABABAB/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7599821_BABABABABAB_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7599821_ABABABABABA/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7599821_ABABABABABA_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7599821_BABABABABAB/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7599821_BABABABABAB_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7599821_ABABABABABA/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7599821_ABABABABABA_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7599821_BABABABABAB/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7599821_BABABABABAB_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7720391_ABABABABABA/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7720391_ABABABABABA_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7720391_BABABABABAB/1257803/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7720391_BABABABABAB_mirror/1257803/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7720391_ABABABABABA/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7720391_ABABABABABA_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7720391_BABABABABAB/1302539/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7720391_BABABABABAB_mirror/1302539/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r7720391_ABABABABABA/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r7720391_ABABABABABA_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r7720391_BABABABABAB/1324777/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r7720391_BABABABABAB_mirror/1324777/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8394131_ABABABABABA/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8394131_ABABABABABA_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8394131_BABABABABAB/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8394131_BABABABABAB_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8394131_ABABABABABA/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8394131_ABABABABABA_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8394131_BABABABABAB/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8394131_BABABABABAB_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8394131_ABABABABABA/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8394131_ABABABABABA_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8394131_BABABABABAB/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8394131_BABABABABAB_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8517883_ABABABABABA/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8517883_ABABABABABA_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8517883_BABABABABAB/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8517883_BABABABABAB_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8517883_ABABABABABA/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8517883_ABABABABABA_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8517883_BABABABABAB/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8517883_BABABABABAB_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8517883_ABABABABABA/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8517883_ABABABABABA_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8517883_BABABABABAB/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8517883_BABABABABAB_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8613883_ABABABABABA/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8613883_ABABABABABA_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8613883_BABABABABAB/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8613883_BABABABABAB_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8613883_ABABABABABA/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8613883_ABABABABABA_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8613883_BABABABABAB/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8613883_BABABABABAB_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8613883_ABABABABABA/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8613883_ABABABABABA_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8613883_BABABABABAB/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8613883_BABABABABAB_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8730551_ABABABABABA/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8730551_ABABABABABA_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8730551_BABABABABAB/1493219/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8730551_BABABABABAB_mirror/1493219/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8730551_ABABABABABA/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8730551_ABABABABABA_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8730551_BABABABABAB/1517887/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8730551_BABABABABAB_mirror/1517887/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/prefix/r8730551_ABABABABABA/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/prefix/r8730551_ABABABABABA_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/prefix/r8730551_BABABABABAB/1534421/forks.mat">forks.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/prefix/r8730551_BABABABABAB_mirror/1534421/forks.mat">forks.mat</a></td></tr>
+</table></div></details>
+<h2 id="fork">换地同状态干预　96 个文件</h2>
+<details><summary>路线 7337717　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7337717_ABABABABABA/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7337717_ABABABABABA_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7337717_BABABABABAB/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7337717_BABABABABAB_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7337717　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7337717_ABABABABABA/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7337717_ABABABABABA_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7337717_BABABABABAB/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7337717_BABABABABAB_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7337717　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7337717_ABABABABABA/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7337717_ABABABABABA_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7337717_BABABABABAB/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7337717_BABABABABAB_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7461133_ABABABABABA/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7461133_ABABABABABA_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7461133_BABABABABAB/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7461133_BABABABABAB_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7461133_ABABABABABA/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7461133_ABABABABABA_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7461133_BABABABABAB/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7461133_BABABABABAB_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7461133　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7461133_ABABABABABA/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7461133_ABABABABABA_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7461133_BABABABABAB/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7461133_BABABABABAB_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7599821_ABABABABABA/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7599821_ABABABABABA_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7599821_BABABABABAB/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7599821_BABABABABAB_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7599821_ABABABABABA/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7599821_ABABABABABA_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7599821_BABABABABAB/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7599821_BABABABABAB_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7599821　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7599821_ABABABABABA/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7599821_ABABABABABA_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7599821_BABABABABAB/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7599821_BABABABABAB_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1257803　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7720391_ABABABABABA/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7720391_ABABABABABA_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7720391_BABABABABAB/1257803/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7720391_BABABABABAB_mirror/1257803/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1302539　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7720391_ABABABABABA/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7720391_ABABABABABA_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7720391_BABABABABAB/1302539/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7720391_BABABABABAB_mirror/1302539/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 7720391　种子 1324777　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r7720391_ABABABABABA/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r7720391_ABABABABABA_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r7720391_BABABABABAB/1324777/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r7720391_BABABABABAB_mirror/1324777/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8394131_ABABABABABA/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8394131_ABABABABABA_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8394131_BABABABABAB/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8394131_BABABABABAB_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8394131_ABABABABABA/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8394131_ABABABABABA_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8394131_BABABABABAB/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8394131_BABABABABAB_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8394131　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8394131_ABABABABABA/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8394131_ABABABABABA_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8394131_BABABABABAB/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8394131_BABABABABAB_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8517883_ABABABABABA/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8517883_ABABABABABA_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8517883_BABABABABAB/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8517883_BABABABABAB_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8517883_ABABABABABA/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8517883_ABABABABABA_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8517883_BABABABABAB/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8517883_BABABABABAB_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8517883　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8517883_ABABABABABA/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8517883_ABABABABABA_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8517883_BABABABABAB/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8517883_BABABABABAB_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8613883_ABABABABABA/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8613883_ABABABABABA_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8613883_BABABABABAB/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8613883_BABABABABAB_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8613883_ABABABABABA/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8613883_ABABABABABA_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8613883_BABABABABAB/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8613883_BABABABABAB_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8613883　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8613883_ABABABABABA/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8613883_ABABABABABA_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8613883_BABABABABAB/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8613883_BABABABABAB_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1493219　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8730551_ABABABABABA/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8730551_ABABABABABA_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8730551_BABABABABAB/1493219/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8730551_BABABABABAB_mirror/1493219/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1517887　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8730551_ABABABABABA/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8730551_ABABABABABA_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8730551_BABABABABAB/1517887/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8730551_BABABABABAB_mirror/1517887/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 8730551　种子 1534421　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/fork/r8730551_ABABABABABA/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/fork/r8730551_ABABABABABA_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/fork/r8730551_BABABABABAB/1534421/branches.mat">branches.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/fork/r8730551_BABABABABAB_mirror/1534421/branches.mat">branches.mat</a></td></tr>
+</table></div></details>
+<h2 id="exits">转出同状态干预　48 个文件</h2>
+<details><summary>路线 9300212　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9300212_ABABABABABA/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9300212_ABABABABABA_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9300212_BABABABABAB/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9300212_BABABABABAB_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9300212_ABABABABABA/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9300212_ABABABABABA_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9300212_BABABABABAB/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9300212_BABABABABAB_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9300212_ABABABABABA/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9300212_ABABABABABA_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9300212_BABABABABAB/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9300212_BABABABABAB_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9405060_ABABABABABA/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9405060_ABABABABABA_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9405060_BABABABABAB/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9405060_BABABABABAB_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9405060_ABABABABABA/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9405060_ABABABABABA_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9405060_BABABABABAB/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9405060_BABABABABAB_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9405060_ABABABABABA/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9405060_ABABABABABA_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9405060_BABABABABAB/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9405060_BABABABABAB_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9510320_ABABABABABA/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9510320_ABABABABABA_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9510320_BABABABABAB/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9510320_BABABABABAB_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9510320_ABABABABABA/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9510320_ABABABABABA_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9510320_BABABABABAB/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9510320_BABABABABAB_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9510320_ABABABABABA/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9510320_ABABABABABA_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9510320_BABABABABAB/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9510320_BABABABABAB_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1712951　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9615343_ABABABABABA/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9615343_ABABABABABA_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9615343_BABABABABAB/1712951/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9615343_BABABABABAB_mirror/1712951/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1746277　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9615343_ABABABABABA/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9615343_ABABABABABA_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9615343_BABABABABAB/1746277/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9615343_BABABABABAB_mirror/1746277/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 1783027　共 4 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>ABABABABABA</td><td><a href="runs/exits/r9615343_ABABABABABA/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>ABABABABABA_mirror</td><td><a href="runs/exits/r9615343_ABABABABABA_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB</td><td><a href="runs/exits/r9615343_BABABABABAB/1783027/exits.mat">exits.mat</a></td></tr>
+<tr><td>BABABABABAB_mirror</td><td><a href="runs/exits/r9615343_BABABABABAB_mirror/1783027/exits.mat">exits.mat</a></td></tr>
+</table></div></details>
+<h2 id="exam">独立动作测试　8 个文件</h2>
+<details><summary>路线 10300340　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/10300340.mat">10300340.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10405188　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/10405188.mat">10405188.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10510045　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/10510045.mat">10510045.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 10615471　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/10615471.mat">10615471.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9300212　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/9300212.mat">9300212.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9405060　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/9405060.mat">9405060.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9510320　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/9510320.mat">9510320.mat</a></td></tr>
+</table></div></details>
+<details><summary>路线 9615343　种子 —　共 1 个文件</summary><div class="grid"><table class="raw"><tr><th>组别与方法</th><th>文件</th></tr>
+<tr><td>独立仿真</td><td><a href="runs/exam/9615343.mat">9615343.mat</a></td></tr>
+</table></div></details>
+</body></html>

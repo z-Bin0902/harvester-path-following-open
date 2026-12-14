@@ -1,0 +1,13 @@
+﻿cohort,pattern,route,seed,mode,source,sha256,ticks
+pilot,mix,947243,213019,v4,../capacity_v4/runs/test/r947243_shock/213019/gservo/trajectory.mat,e1d83374bbc350acc2189559c2754329521398d67ec405e019999ab0e14c2978,1865
+pilot,mix,947243,270371,v4,../capacity_v4/runs/test/r947243_shock/270371/gservo/trajectory.mat,f4dea682af2bff5922f124563778b3a900502beaec94eef24c643295a7e03952,1865
+pilot,mix,947243,213019,freeze,../capacity_v4/runs/test/r947243_shock/213019/gservo_60/trajectory.mat,ca0147ba4590c5a68c1fc8d52d0c914574398270a69a06674b1da2f3a8c2fac0,1865
+pilot,mix,947243,270371,freeze,../capacity_v4/runs/test/r947243_shock/270371/gservo_60/trajectory.mat,50e1db90d0e01dff025c53891cb5a9901aef1163b48c8e2689d9e21c885cac79,1865
+pilot,mix,602317,213019,v4,../capacity_v4/runs/test/r602317_shock/213019/gservo/trajectory.mat,6a4ef804f2073c42697859b1b9c982ff094bcb99900b65763ba205ad64360791,1875
+pilot,mix,602317,270371,v4,../capacity_v4/runs/test/r602317_shock/270371/gservo/trajectory.mat,b5a423f02f25a30f6db68168396203c90110f8f2abc15d6fc99ccf48c6d93674,1874
+pilot,mix,602317,213019,freeze,../capacity_v4/runs/test/r602317_shock/213019/gservo_60/trajectory.mat,79b309e0b677aac301a5b493d67f81c74251e256cc766c7802bce70fb20727af,1874
+pilot,mix,602317,270371,freeze,../capacity_v4/runs/test/r602317_shock/270371/gservo_60/trajectory.mat,702ab9be6b58b1d3af24e412d73a726dcf7968cf9498cdba2ffa6000c6f06663,1874
+pilot,mix,511733,213019,v4,../capacity_v4/runs/test/r511733_shock/213019/gservo/trajectory.mat,9ac7afdb134b7b499205ae8934e3732ab9b006714c707288d0442a3bf01d08cd,1998
+pilot,mix,511733,270371,v4,../capacity_v4/runs/test/r511733_shock/270371/gservo/trajectory.mat,53d38b6c2e71f823e7b7532226102b1da4e1ec1f393e1668b561dfd34951a0be,1998
+pilot,mix,511733,213019,freeze,../capacity_v4/runs/test/r511733_shock/213019/gservo_60/trajectory.mat,d6bb405910affd293bc470b16cb3be13affc7aa8ab98b0e0e42f122e87c3c7f8,1998
+pilot,mix,511733,270371,freeze,../capacity_v4/runs/test/r511733_shock/270371/gservo_60/trajectory.mat,fe26c881be03232e6d32f92267c201b1c7d3318fae7c58926c53b5379bd622a5,1998

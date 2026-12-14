@@ -1,0 +1,23 @@
+{
+  "+feedback_v3/Policy.m": "2af7bba7b6e6e4ee673b8cc52cb3cd8c1905ed4358a588e59a285027f5473c6a",
+  "+feedback_v3/adopt.m": "848023672b3c96ca48a0b6545927108ce5faa2680b816eea3ecbdcd038a78bad",
+  "+feedback_v3/solve.m": "8753c97da2fc381613b36ebb9c829dc4b2e001a28459276d0a22f7b7c2546f71",
+  "+feedback_v3/velocity.m": "72fde77eedd50ed29b79e8e6e1505cba50bc38a3f9b3db0ae0513a2dbabde954",
+  "ablation.json": "aadb6e9b66feaa640af4fc82c6dfe63ab6149c0c139b5ececf4e0f3d812981a8",
+  "constrained.json": "d0f28a9d9fd8e70e43f3623fefb9024e07972648f82eec29f8be7994a44d2b9b",
+  "design.py": "6a4a3074529258957a0f5e69f5e1b34c33baa7d00c75802cba3a47d899650b34",
+  "development.json": "d222905d04adb8dddc7d5b62ec7a4817c1ac965c91a21209a7c8ed1a62238f28",
+  "extensions.json": "83a251ccf1805343d3e54aaaa8432584aebc1235804c6a1413234fbc67163b93",
+  "feedback_batch.m": "9ff7a56e3c446876a8c175951619b2091ab1e8213052f285eae1484cc7c1251d",
+  "feedback_rollout.cpp": "3b057437136837c8134fe5a1fc13bdda72bed83e7fbcb44a0d1dbf486fd773a6",
+  "feedback_trial.m": "7ce1c1f2e3c8f55a6d3de0e6278427e2bbb3befc83714ee543c68a3829c4bdd9",
+  "freeze_inputs.py": "fed5eaa91ff7e937c1b4e68998ca7f9da109de39f1d13959ceac2d2699a8f3bb",
+  "holdout.json": "f7030d1180b53ef39def163f54d4ca7f78a375955501bce89b6f8e077ac29b76",
+  "protocol.md": "9509a788148817a9151e1ac372463da37fefb3a79b722da623f2e4757251a8f1",
+  "setup_feedback.m": "44362fe022c2050ceab75b56f5b96f83fdc61264b9c5b666067d431f5b0255e1",
+  "snapshots.json": "eccf6f8b49ec28895d1ffc05a38b1139dab0509b6ff43577a9194ea49876f797",
+  "project/experiments/counterfactual_v2/registered_sha256.json": "24736bad513d1568301c2a5f843e5edefd875dcd7aa54e0eaa39c05838ae7f4c",
+  "project/experiments/normal_measurement_v2/registered_sha256.json": "35612548b3cbe9325977587d4252a2a139d8707ef59bb0edc45308973ef14e4b",
+  "project/experiments/normal_measurement_v2/score.py": "75536ff4289ecc35e3b8ce837106120dd7ff0cb4a824d748776482316856971b",
+  "project/experiments/fourway/summary/evidence.csv": "48a813704284f1a39b19933b359d4f4de769b7e437bb27157c87f1f4027bdd18"
+}

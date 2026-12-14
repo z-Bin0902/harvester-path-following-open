@@ -1,0 +1,455 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动作适用性、快速换地与转出精度 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.13</header><h1>什么时候该信刚学到的转向响应</h1>
+<p><strong>双履带软地转出的大误差，主要来自转向还没收回时速度环已经改变共同带速。</strong> 让速度反馈保留仍在执行的转向需求，再按未来动作分别使用近期修正，末次软地转出明显改善。模型对近期和长期都缺少经验的动作，V6.1 还会暂时偏向较低车速。它改善了首次换地的平均精度，仍有少数短时越界，独立预测考试也有回退。</p>
+<p><a href="README.html">复现与实现</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">本机原始轨迹</a> · <a href="protocol.md">主协议</a> · <a href="transfer/protocol.md">动作排序复验</a> · <a href="speed/protocol.md">调速复验</a> · <a href="summary/groups.csv">逐趟成绩</a></p>
+<nav><a href="#part1">先看割台实际走过的路</a><a href="#part2">从同一个状态拆开速度与转向</a><a href="#part3">近期知识对哪个未来动作有用</a><a href="#part4">历史预测偏差能否直接指导取舍</a><a href="#part5">快速适应为什么还需要调整速度</a><a href="#part6">连续作业、记忆与代价</a><a href="#part7">怎么使用这些结果</a><a href="#part8">总结</a></nav><h2 id="part1">一　先看割台实际走过的路</h2>
+<p><img src="figures/paths.png" alt="连续作业末次软地转出，等比例 XY、带符号横偏和两路实发命令"></p>
+<p>两例都从各自冷启动跑到最后一个软地双弯。红线的半差指令还为正时，共同带速指令先升高，随后很快降低。等到半差跨过零，横偏正迅速增大。蓝线和绿线提前收转，共同带速的波动较小。图中取追加连续组的首末路线与种子，<a href="summary/transfer_cases.csv">逐趟结果</a>和 <a href="summary/continued_cases.csv">V6.1 配对原始成绩</a>覆盖其余工况。</p>
+<p>试验只用正常测量的小噪声，关闭微探测。A 是硬地轻载 200 kg，B 是左右不对称的软地重载 2,100 kg。ABA 表示硬→软→硬，BAB 相反，每段一对左右弯。每次换地在新一对弯的第一弯入口后 1.6 m 发生。A、B 同时改变地面和载荷，无法单独归因。控制器看不到这些标签、事件和地面真值。每趟冷启动，每拍 0.2 s。</p>
+<p><strong>转出</strong>从长弧末算到完整掉头末。<strong>正式回带</strong>从完整掉头结束再看 6 s，最后 6 个采样点即连续 1 s 都在 ±5 cm 内。长弧横偏 RMS ≤11.5 cm 且回带才算联合达标。<strong>首次换地的 6 s 窗</strong>另起时钟，与正式回带分开。下文闭环 RMS 先在每趟或每个弯内计算，再等权平均。正横偏在前进方向左侧。</p>
+<h2 id="part2">二　从同一个状态拆开速度与转向</h2>
+<p><img src="figures/forks.png" alt="V5 的同状态干预"></p>
+<p>在 <a href="../memory_v5/%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">V5 原始连续组</a> 的 4 路线 × 3 种子 × 2 顺序共 24 个末次软地状态上，从长弧末前约 6.4 m 开始。先共同执行一拍，再复制车辆、控制器、学习器和噪声时序。原分支的非计时记录、模型与价值逐拍复现。所有分支继续从自己的实发动作更新。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>同状态闭环，各 24 组</th>
+<th align="right">转出 RMS（cm）</th>
+<th align="right">转出峰值均值（cm）</th>
+<th align="right">曲率过零到实际横摆反向（m）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V5 adaptive，持续写回</td>
+<td align="right">19.04</td>
+<td align="right">35.76</td>
+<td align="right">2.55</td>
+</tr>
+<tr>
+<td>只按动作适用性调整近期修正</td>
+<td align="right">14.90</td>
+<td align="right">28.54</td>
+<td align="right">2.52</td>
+</tr>
+<tr>
+<td>只改共同带速反馈，转向照常重算</td>
+<td align="right">3.12</td>
+<td align="right">6.65</td>
+<td align="right">1.95</td>
+</tr>
+<tr>
+<td>再允许联合规划直接选择物理可行首拍</td>
+<td align="right">2.87</td>
+<td align="right">6.39</td>
+<td align="right">1.94</td>
+</tr>
+<tr>
+<td>上一行再按动作使用修正，即 V6</td>
+<td align="right">2.26</td>
+<td align="right">4.99</td>
+<td align="right">1.92</td>
+</tr>
+<tr>
+<td>同一联合规划完全不用近期修正</td>
+<td align="right">1.83</td>
+<td align="right">4.00</td>
+<td align="right">1.93</td>
+</tr>
+</tbody></table></div>
+<p><a href="summary/forks.csv">各分支与原始路径</a> · <a href="summary/fork_groups.csv">同状态统计</a> · <a href="summary/new_groups.csv">首次换地分叉</a></p>
+<p>V5 在参考曲率过零到实车横摆反向间有 187/187 拍已经按最大速率收转。原速度反馈使用前方约 1 s 的参考需求，遇到曲率反向，需求会先降低。但已发出的正向半差、履带响应和横摆仍在。此时速度环减少滑移补偿，推动共同带速上升。V6 保留已发转向经滞后处理后的占用程度，直到车辆有机会把方向收回来。单改这部分，转出期间共同带速指令的平均极差从 0.709 降到 0.288 m/s，参考过零时实发半差从 0.594 降到 0.422 m/s。</p>
+<p>为检验两路命令能否独立替换，把原控制器与只改速度反馈的控制器实际发出的序列交叉回放。对角线复现相应实车轨迹。每格均为同 24 组的转出 RMS，单位 cm。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>共同带速序列</th>
+<th align="right">原半差</th>
+<th align="right">调速后闭环产生的半差</th>
+<th align="right">原半差提前 0.2 s</th>
+<th align="right">原半差提前 0.4 s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原序列</td>
+<td align="right">19.04</td>
+<td align="right">25.27</td>
+<td align="right">18.22</td>
+<td align="right">41.61</td>
+</tr>
+<tr>
+<td>新序列</td>
+<td align="right">43.75</td>
+<td align="right">3.12</td>
+<td align="right">18.08</td>
+<td align="right">19.75</td>
+</tr>
+</tbody></table></div>
+<p>交叉替换使轨迹偏移的方向都可能变。提前两拍即使遵守增量限制也会过度反打。能解释改善的是<strong>反馈改变后，速度与转向重新配合</strong>。这里提前读出的命令只用于事后开环干预。<a href="summary/streams.csv">交叉回放</a> · <a href="summary/stream_groups.csv">统计</a></p>
+<p>完全移除近期修正虽能改善成熟转出，却在第一次软→硬的同状态分叉中把前 6 s RMS 从 V5 的 5.28 推到 13.35 cm。长期记忆和短期修正各自都需要保留。</p>
+<h2 id="part3">三　近期知识对哪个未来动作有用</h2>
+<p>V5 在每个未来动作上用同一份近期修正。V6 保持长期持续写入和逐拍快速学习，在联合规划里增加两项判断。</p>
+<ol>
+<li><strong>最近是否做过类似动作。</strong> 从本拍已算出的 RL 提案出发，逐步预测横摆、履带半差。将未来 16 拍各自的状态、动作与增量同最近 10 个实发样本相比，得到相似度 K。越相似越保留近期修正。</li>
+<li><strong>长期模型能否接手。</strong> 用长期回归的杠杆值估计这条查询受到多少历史约束。长期样本也少时，直接切回长期模型风险较大，因此给近期修正留出权重。这里算出的数是修正比例，不是判断正确的概率，也不是 RL 转向权限。<a href="README.html">数学定义与数据接口</a></li>
+</ol>
+<p><img src="figures/actions.png" alt="六种未来动作的横移预测误差"></p>
+<p>用另 4 路线 × 3 种子 × 2 顺序的 V5 实发历史，在 5,257 个状态各复制 6 次。未来 1 s 保持上拍共同带速指令，5 个分支每拍分别改变半差 −0.105、−0.0525、0、+0.0525、+0.105 m/s 并限幅，第六条采用本拍已有的 RL 提案。预测只用起点测量和待评价动作，纵速用当拍测量固定，车体仿真真实前进。误差是割台在起点车身坐标中的 1 s 横移预测误差，单位 cm，和闭环路径横偏分开。下面为初试第六条提案的窗口合并 RMS。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">窗口数</th>
+<th align="right">只用长期</th>
+<th align="right">全用近期修正</th>
+<th align="right">只看近期相似度</th>
+<th align="right">双侧覆盖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初到软地</td>
+<td align="right">1,412</td>
+<td align="right">8.95</td>
+<td align="right">5.16</td>
+<td align="right">6.62</td>
+<td align="right">5.10</td>
+</tr>
+<tr>
+<td>初到硬地</td>
+<td align="right">1,027</td>
+<td align="right">8.30</td>
+<td align="right">3.06</td>
+<td align="right">6.11</td>
+<td align="right">3.34</td>
+</tr>
+<tr>
+<td>末次软地</td>
+<td align="right">2,818</td>
+<td align="right">1.59</td>
+<td align="right">4.27</td>
+<td align="right">2.15</td>
+<td align="right">2.32</td>
+</tr>
+<tr>
+<td>其中末次软地转出</td>
+<td align="right">647</td>
+<td align="right">1.86</td>
+<td align="right">7.66</td>
+<td align="right">2.80</td>
+<td align="right">3.28</td>
+</tr>
+</tbody></table></div>
+<p>同一模型在不同动作上确实表现不同。末次软地反向的 1,093 个窗口，全修正误差 4.69 cm，长期 3.19 cm。减小但未反向的 4,543 个窗口，双侧覆盖 2.47 cm，优于全修正 2.74 cm 与长期 2.81 cm。单看近期相似度会伤害初次换地，双侧覆盖弥补了大部分损失。V6 在这批连续组中，末次软地第一弯长弧的平均修正权重为 0.801，转出降至 0.235。权重来自提案，联合求解后的实际计划可能不同。</p>
+<p><a href="summary/action_groups.csv">逐动作分母与单位</a> · <a href="summary/proposal.csv">提案分段</a> · <a href="summary/action_by_run.csv">逐路线与种子</a> · <a href="runs/probe/r2931037_ABABABABABA/613117/actions.mat">原始试题</a></p>
+<h2 id="part4">四　历史预测偏差能否直接指导取舍</h2>
+<p><strong>动作见过多少次，只能说明数据覆盖。历史预测向哪边偏，才提供修正方向的证据。</strong> 为此额外做一项旁路检验。保留本趟已经走完的 1 s 窗口。每个旧窗口用起点模型及后来实际发出的动作回算长期预测，将实测横移减去该预测。根据相似状态和动作估计本次的有符号残差 r。若加上近期修正会让预测移动 D cm，则预计平方误差可减少 2Dr−D² cm²。正值支持修正。试题结果没有送回学习器。</p>
+<p><img src="figures/rank.png" alt="独立路线复验动作判断"></p>
+<p>在初试后另锁定 4 条新路线、3 个种子、2 种顺序，分别由 V5 与 V6 实际驾驶，共 48 趟、10,508 个起点、63,048 条动作分叉。每个起点的 5 条固定增量动作两两比较。只选真实结果一条受益、一条受害的配对，检查谁得到更高分。<strong>配对分母不是独立试验次数</strong>，相邻窗口重叠。下表为 V6 历史，括号为正确数 / 可判配对数。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th align="right">按覆盖排序</th>
+<th align="right">按有符号收益排序</th>
+<th align="right">改善的行驶历史</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初到软地</td>
+<td align="right">64.6%（3,761/5,820）</td>
+<td align="right">93.4%（5,434/5,820）</td>
+<td align="right">12/12</td>
+</tr>
+<tr>
+<td>末次软地</td>
+<td align="right">62.8%（8,975/14,284）</td>
+<td align="right">94.7%（13,528/14,284）</td>
+<td align="right">24/24</td>
+</tr>
+<tr>
+<td>初到硬地</td>
+<td align="right">60.7%（1,602/2,640）</td>
+<td align="right">31.1%（822/2,640）</td>
+<td align="right">0/12</td>
+</tr>
+</tbody></table></div>
+<p>V5 历史上同样分化，有符号排序正确率依次为 91.8%、90.0%、45.2%。V6 末次软地，把预计残差限制在两种预测之间，第六条提案的横移 RMS 从双侧覆盖的 1.95 降到 1.32 cm。首次硬地从 4.50 升到 4.73 cm。</p>
+<p><strong>原因检验。</strong> 在 V6 历史的异号配对中，两动作历史相似权重和的均值再取中位数，末次软地为 72.91，首次硬地仅 2.10。历史很少时，带覆盖先验的收益分会更多依赖预测变动幅度。事后只按 |D| 排序，在首次软地正确 4,983/5,820，首次硬地只有 828/2,640。这个方向反转与样本稀少共同出现，尚不能证明单一因果。末次软地只按幅度正确 47.4%，有符号历史提供了额外信息。</p>
+<p><strong>排序与单个动作的正负判断差别很大。</strong> 初次进入软地时，V6 历史上按收益正负识别出 4,277/4,381 个受益动作，却只识别出 263/2,609 个有害动作。末次软地的两项为 4,314/6,140 和 6,855/7,780。首次硬地为 3,500/4,074 和 357/1,226。当前只把收益分用于研究。V6 和 V6.1 的闭环结果都未接入这个评分。</p>
+<p><a href="summary/confirmation_rank.csv">逐组排序</a> · <a href="summary/confirmation_by_run.csv">逐历史</a> · <a href="summary/confirmation_margin.csv">只计双方超过或达到 1 cm</a> · <a href="summary/sign_diagnostics.csv">有益和有害分母</a> · <a href="summary/amplitude_control.csv">幅度对照</a> · <a href="summary/confirmation_err.csv">独立横移误差</a></p>
+<h2 id="part5">五　快速适应为什么还需要调整速度</h2>
+<p>V6 首批 6 条新短路线 × 3 种子，第一次从软地进入硬地，V5 的前 6 s 横偏 RMS 为 5.93 cm，只改速度反馈为 8.30 cm，再放开提案区间为 8.40 cm，完整 V6 为 9.21 cm。只看近期相似度升到 11.90 cm，联合预测完全不用近期修正升到 15.26 cm。V6 的独立模型考试中位确认时间只从 3.0 s 变为 3.4 s。模型开始学会转向时，车辆可能已经带着先前累积的横偏和横摆进入下一段动作。</p>
+<p>V6.1 把两边都缺少数据的程度交给速度规划。仍然只比较 2.0、1.8、1.6 m/s 三档目标。若计划中的动作既离近期实发样本较远，又缺少长期数据支撑，规划代价里偏好的速度便连续下移。学习、权重、首拍物理约束和速度环与 V6 相同。此改动无需判断当前是什么地面，也没有换地计时器。首批 18 个硬地案例已用于方案开发，不用来证明泛化。</p>
+<p><img src="figures/switch.png" alt="新路线换地前后横偏、纵速、实发转向、近期权重与调速"></p>
+<p>下面采用另 4 条新短路线 × 3 种子，每方向每方法 12 趟，共 72 个计划出口。全程、长弧、转出和前 6 s 均为横偏 RMS，单位 cm。转出列统一报本趟第一次换地后经历的软地第一弯，ABA 为第 3 弯，BAB 为第 5 弯。最后一列是整趟平均用时。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>第一次换地与方法</th>
+<th align="right">前 6 s</th>
+<th align="right">换地窗通过 /12</th>
+<th align="right">第 3 弯长弧</th>
+<th align="right">软地转出</th>
+<th align="right">全程</th>
+<th align="right">全程最差峰值</th>
+<th align="right">联合 /72</th>
+<th align="right">时间（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬→软 V5</td>
+<td align="right">3.79</td>
+<td align="right">12</td>
+<td align="right">2.77</td>
+<td align="right">14.62</td>
+<td align="right">2.83</td>
+<td align="right">43.56</td>
+<td align="right">71</td>
+<td align="right">328.7</td>
+</tr>
+<tr>
+<td>硬→软 V6</td>
+<td align="right">3.65</td>
+<td align="right">12</td>
+<td align="right">1.90</td>
+<td align="right">3.13</td>
+<td align="right">1.66</td>
+<td align="right">26.26</td>
+<td align="right">72</td>
+<td align="right">331.9</td>
+</tr>
+<tr>
+<td>硬→软 V6.1</td>
+<td align="right">2.80</td>
+<td align="right">8</td>
+<td align="right">1.93</td>
+<td align="right">0.94</td>
+<td align="right">1.31</td>
+<td align="right">19.04</td>
+<td align="right">72</td>
+<td align="right">336.0</td>
+</tr>
+<tr>
+<td>硬→软 恒低速偏好</td>
+<td align="right">2.34</td>
+<td align="right">12</td>
+<td align="right">2.53</td>
+<td align="right">1.70</td>
+<td align="right">1.52</td>
+<td align="right">19.04</td>
+<td align="right">72</td>
+<td align="right">413.0</td>
+</tr>
+<tr>
+<td>软→硬 V5</td>
+<td align="right">5.96</td>
+<td align="right">9</td>
+<td align="right">2.98</td>
+<td align="right">17.23</td>
+<td align="right">3.57</td>
+<td align="right">45.51</td>
+<td align="right">71</td>
+<td align="right">336.1</td>
+</tr>
+<tr>
+<td>软→硬 V6</td>
+<td align="right">9.80</td>
+<td align="right">2</td>
+<td align="right">4.70</td>
+<td align="right">2.84</td>
+<td align="right">1.77</td>
+<td align="right">27.00</td>
+<td align="right">72</td>
+<td align="right">341.8</td>
+</tr>
+<tr>
+<td>软→硬 V6.1</td>
+<td align="right">4.23</td>
+<td align="right">12</td>
+<td align="right">1.77</td>
+<td align="right">2.29</td>
+<td align="right">1.34</td>
+<td align="right">19.30</td>
+<td align="right">72</td>
+<td align="right">346.0</td>
+</tr>
+<tr>
+<td>软→硬 恒低速偏好</td>
+<td align="right">6.76</td>
+<td align="right">9</td>
+<td align="right">2.68</td>
+<td align="right">1.71</td>
+<td align="right">1.71</td>
+<td align="right">19.30</td>
+<td align="right">72</td>
+<td align="right">425.1</td>
+</tr>
+</tbody></table></div>
+<p>相对 V6，V6.1 两方向前 6 s RMS 在 24/24 组降低，整趟分别增加 4.12、4.27 s。相对 V5，前 6 s 的改善为 23/24，软地转出为 24/24。软→硬实际首次连续回带的中位确认时间从 V6 的 6.4 s、32 次交互缩至 4.0 s、20 次。硬→软三种主方法在 1.0 s、5 次交互便首次满足，随后仍有波动。</p>
+<p><strong>初到软地的 4 个反例。</strong> 所有峰值均为实际割台误差。保持 ±5 cm 原口径，窗末越界即失败。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>路线 / 种子</th>
+<th align="right">前 6 s 峰值（cm）</th>
+<th align="right">最后越界时刻（s）</th>
+<th align="right">再次满 1 s 的时刻（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4001737 / 813137</td>
+<td align="right">5.013</td>
+<td align="right">5.2</td>
+<td align="right">6.4</td>
+</tr>
+<tr>
+<td>4179529 / 813137</td>
+<td align="right">5.641</td>
+<td align="right">5.2</td>
+<td align="right">6.4</td>
+</tr>
+<tr>
+<td>4497157 / 787123</td>
+<td align="right">5.186</td>
+<td align="right">5.2</td>
+<td align="right">6.4</td>
+</tr>
+<tr>
+<td>4497157 / 853189</td>
+<td align="right">5.377</td>
+<td align="right">5.6</td>
+<td align="right">6.8</td>
+</tr>
+</tbody></table></div>
+<p>V6.1 初到软地的前 6 s 平均实际纵速从 V6 的 1.70 降至 1.52 m/s。图中波峰变小也推迟了。时间窗刚好落在波峰上。波峰推迟是轨迹观察，还不能断言全部由降速引起。4 组在 8 s 与 12 s 窗末均已通过。正式掉头后的回带均通过。</p>
+<p><a href="summary/speedtest_cases.csv">逐趟</a> · <a href="summary/speedtest_turns.csv">逐弯</a> · <a href="summary/switch_groups.csv">切换后 2、6、10、20 s</a> · <a href="summary/window_followup.csv">四个反例</a> · <a href="summary/pairs_route.csv">路线配对</a> · <a href="summary/pairs_seed.csv">种子配对</a></p>
+<h3>识别与跟踪分开看</h3>
+<p>沿用 V5 的独立 1 s 横移预测试题。每次使用当拍完整响应矩阵，连续 6 个时点 RMS ≤5 cm 才确认。下表均在 10 s 内 12/12 确认。中位交互数出现半次是因为有 12 趟。20 s 列单独重测。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th align="right">V5 中位秒 / 交互</th>
+<th align="right">V6 中位秒 / 交互</th>
+<th align="right">V6.1 中位秒 / 交互</th>
+<th>20 s 仍过，V5、V6、V6.1 各 /12</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬→软</td>
+<td align="right">4.9 / 24.5</td>
+<td align="right">4.8 / 24</td>
+<td align="right">5.4 / 27</td>
+<td>0、11、6</td>
+</tr>
+<tr>
+<td>软→硬</td>
+<td align="right">3.0 / 15</td>
+<td align="right">3.4 / 17</td>
+<td align="right">3.0 / 15</td>
+<td>12、12、12</td>
+</tr>
+</tbody></table></div>
+<p>V6.1 加快了硬地的实际恢复，软地的独立识别比 V6 多 3 次交互。一半的软地独立试题在 20 s 时重新超线。闭环走得稳与其他动作也预测得准仍有差别。<a href="summary/speedtest_confirm.csv">独立考试</a> · <a href="summary/speedtest_curve.csv">逐时刻</a></p>
+<h2 id="part6">六　连续作业、记忆与代价</h2>
+<p><img src="figures/paired.png" alt="各路线配对与三个种子的分散情况"></p>
+<p>每个方法连续 24 趟，每趟 22 弯，10 次切换，同趟不重置学习。下表每行完程 24/24，回带与联合均 528/528。前 3 行和后 3 行路线不同。追加组已用于检验旁路评分，V6.1 在该组为后续复查。完整数值见<a href="summary/long_groups.csv">长时汇总</a>。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>批次与方法</th>
+<th align="right">末次软地首弯长弧（cm）</th>
+<th align="right">该弯转出 RMS（cm）</th>
+<th align="right">该段最差峰值（cm）</th>
+<th align="right">第二弯转出 RMS（cm）</th>
+<th align="right">全程 RMS（cm）</th>
+<th align="right">每趟时间（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首批 V5</td>
+<td align="right">2.26</td>
+<td align="right">23.84</td>
+<td align="right">61.40</td>
+<td align="right">2.13</td>
+<td align="right">4.35</td>
+<td align="right">1,161.8</td>
+</tr>
+<tr>
+<td>首批 V6 全量修正</td>
+<td align="right">0.92</td>
+<td align="right">3.47</td>
+<td align="right">17.36</td>
+<td align="right">0.63</td>
+<td align="right">1.51</td>
+<td align="right">1,177.0</td>
+</tr>
+<tr>
+<td>首批 V6</td>
+<td align="right">0.86</td>
+<td align="right">3.29</td>
+<td align="right">16.41</td>
+<td align="right">0.62</td>
+<td align="right">1.50</td>
+<td align="right">1,176.4</td>
+</tr>
+<tr>
+<td>追加 V5</td>
+<td align="right">2.09</td>
+<td align="right">18.43</td>
+<td align="right">47.76</td>
+<td align="right">1.72</td>
+<td align="right">3.47</td>
+<td align="right">1,210.5</td>
+</tr>
+<tr>
+<td>追加 V6</td>
+<td align="right">0.93</td>
+<td align="right">3.63</td>
+<td align="right">15.34</td>
+<td align="right">0.56</td>
+<td align="right">1.48</td>
+<td align="right">1,226.4</td>
+</tr>
+<tr>
+<td>追加 V6.1</td>
+<td align="right">0.90</td>
+<td align="right">3.38</td>
+<td align="right">14.61</td>
+<td align="right">0.56</td>
+<td align="right">1.29</td>
+<td align="right">1,230.7</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>方法归因。</strong> 首批末次软地转出，V6 比 V5 好 24/24，比相同调速和可行域但全量使用修正好 16/24。路线 3075581 的平均值从 5.69 增到 6.39 cm。追加组 V6.1 比 V5 好 24/24，比 V6 好 14/24，整趟比 V6 好 22/24。<a href="summary/pairs.csv">逐趟差值</a></li>
+<li><strong>保留后来学到的响应。</strong> 追加组 V6.1 在后来才遇到的地面上，第 1 次到第 5 次进入前的长期模型独立横移 RMS，软地 17.62 → 1.49 cm，硬地 13.54 → 0.87 cm，每方向 12 趟。新短程原地面考试从出发地离开到返回前，硬地 0.85 → 1.04 cm，软地 1.35 → 1.96 cm，仍有遗忘。<a href="summary/continued_visits.csv">长期考试</a> · <a href="summary/speedtest_memory.csv">原地面保留</a></li>
+<li><strong>正常及较弱变化。</strong> 新短程每组 12 趟，V6 → V6.1 的全程 RMS，恒定硬地 0.81 → 0.95 cm，仅侧向附着改变 1.08 → 1.28 cm，空间变化与负载阶跃 1.07 → 1.15 cm。分别有 0、1、0 趟改善。V6.1 的稳态精度和作业时间均有代价。首批复查旧路线 244997 的三个种子，V5 → V6 首弯转出 4.34 → 4.23 cm。此旧例没有补跑 V6.1。<a href="summary/recheck_cases.csv">复查</a></li>
+<li><strong>计算开销。</strong> V6.1 新短程共 60 趟、103,049 条控制记录，全完程，联合 360/360，0 拍超过 200 ms。连续复查 24 趟、147,704 条，4 拍超过 200 ms，全部在各自进程首次调用，最慢 550.86 ms，单趟第 99 百分位最大 12.21 ms。两组联合求解失败均为 0。仿真未插入超时造成的额外车辆延迟，未验证车载实时性。<a href="summary/timing_overruns.csv">超时明细</a></li>
+</ul>
+<h2 id="part7">七　怎么使用这些结果</h2>
+<p>优先保留 V6.1 作为双履带大失配研究候选，同时保留 V6 作为弱变化对照。两者都不替换默认控制器。下一步要检验同样的首段速度能否既保留让模型学会新动作的激励，又避免转向饱和。先在相同起点和相同速度预算下比较速度与动作的可辨识程度，把新硬地的有害动作识别率和初到软地 20 s 复测列作独立验收项。收益分仍只作旁路诊断。</p>
+<p>本轮共 1,470 趟，1,461 趟完程。9 趟未完程都在首批 mix 的纯 MPC 基线，Fixed-MPC 完程 15/18，MHE-MPC 12/18。全部计入分母，实走 RMS 与完程率一起看。V4 与学满 60 s 后冻结响应和价值的全程 RMS 为 1.87、2.02 cm，各 18/18 完程。V6 为 1.20 cm。该比较同时涉及多个模块。首批 ABA、BAB 禁用 V6 价值更新后全程 RMS 为 1.51、1.74 cm，接近保留价值更新的 1.54、1.75 cm，尚无证据把本轮收益归于价值学习。</p>
+<h2 id="part8">总结</h2>
+<p>在目前双履带仿真中，转出误差最大的可改因素是共同带速与差速转向的配合。按动作评估近期知识有附加价值，把两边都缺少经验的信息送给速度规划能减轻首次大失配。不同地面的适用性判断仍不对称。轮式、跨趟保留、同一路线以外的连续变化及真实田间表现尚未验证。</p>
+</body></html>

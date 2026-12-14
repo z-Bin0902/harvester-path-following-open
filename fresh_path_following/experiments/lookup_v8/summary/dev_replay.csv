@@ -1,0 +1,9 @@
+﻿cohort,pattern,route,seed,mode,ticks,old,sha256
+dev,ABA,6180217,1101181,rateSlip,1595,../uncertainty_v7/runs/extra/r6180217_ABA/1101181/rateSlip/trajectory.mat,7745d8d6bf71fb4814ebc4bd2830fcb61be6381ce690218d681a9c7cd13c0785
+dev,BAB,6180217,1101181,rateSlip,1641,../uncertainty_v7/runs/extra/r6180217_BAB/1101181/rateSlip/trajectory.mat,ec2204a280291e105188d43cd4a1447959b26475751ff47afd635cf85bb76645
+dev,AAA,6180217,1101181,rateSlip,1538,../uncertainty_v7/runs/extra/r6180217_AAA/1101181/rateSlip/trajectory.mat,664f8ab0bf92144c396a927b8c231240c54c6a487f32dcb840ae83b63914299c
+dev,mix,6180217,1101181,rateSlip,1907,../uncertainty_v7/runs/extra/r6180217_mix/1101181/rateSlip/trajectory.mat,684d90ed39bba87ad736b55a6e40dc66bf9b649f804b8b67de23f79ad30f8b3b
+dev,ABA,6583351,1101181,rateSlip,1758,../uncertainty_v7/runs/extra/r6583351_ABA/1101181/rateSlip/trajectory.mat,4b0cd6b22ad5adeeaa149900feb18f9f6571622f38d87986ac9b6912e03af11b
+dev,BAB,6583351,1101181,rateSlip,1806,../uncertainty_v7/runs/extra/r6583351_BAB/1101181/rateSlip/trajectory.mat,bae3afe9862ea4880d9673ca15df72ee79d4249e8300b30227be0c5f40203dd8
+dev,AAA,6583351,1101181,rateSlip,1699,../uncertainty_v7/runs/extra/r6583351_AAA/1101181/rateSlip/trajectory.mat,0efb1e029e54dc75674cb9f283baf5f8c54985b87b30e11cbd507322565c661f
+dev,mix,6583351,1101181,rateSlip,1881,../uncertainty_v7/runs/extra/r6583351_mix/1101181/rateSlip/trajectory.mat,7395b2d6189b33cbb32381a5bdc671959b6f7b59cc1fcfb4fab3b8bd052ea639

@@ -1,0 +1,11 @@
+{
+  "registered.json": "613d3a49e38edbbbcff79b3745bbd7cafd75b4c7dc45aa4b1219a4e40c8ce549",
+  "transfer.json": "7f64739f9c8781cd44bf2a08295146c2f7048a1cddbb2d25abda23f2e1e9998e",
+  "risk6.py": "e60bcb9663b491e700bbc06eab2cb1e17144b5a74b57fb1cfd969c409c5a620b",
+  "query6.py": "cb1952e023656657d5e99a80e9dd677a7095ae85a13e7922beef42a33bccefc0",
+  "predict6.py": "3a1872d6298ce2f0406afe575da257d2cb0ea8af2735f73adcd89bdfe524650b",
+  "transfer/lock.py": "b5bc14ff7a74adc5ad7a85630e477d0f9a746419258833c0f2e027ae38825cfb",
+  "transfer/protocol.md": "ce58badd63591f8ba548a2aa63513e25d77ee5e4e33e772cc38ececc05539221",
+  "transfer/transfer_batch.m": "08a9531120d8df47d8841602ec98c3303b3961cb232bc60e579f423f1c7462da",
+  "transfer/confirm_actions.m": "d4b2fbf980ef006d18ec51d6af61c3debf47c67d00d75bf015a50573cb5cccc9"
+}

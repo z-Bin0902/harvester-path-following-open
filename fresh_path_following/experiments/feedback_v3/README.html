@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.12</header><h1>双履带首拍反馈与联合调速实验</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">研究报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">浏览器阅读版</a> · <a href="protocol.md">协议</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">本机记录浏览器</a> · <a href="check.py">试验核验程序</a></p>
+<p>研究原型位于 <code>fresh_path_following/experiments/feedback_v3</code>。正常测量，微探测关闭。V2 的原始类和入口保持不变。默认控制器仍为 V2。已有工作副本保留所有 MAT，Git 忽略 <code>runs/</code>。先看报告里的等比例 XY 和带符号横偏，再看完成情况、分段精度和回带。</p>
+<nav><a href="#part1">只读核验</a><a href="#part2">重算与重跑</a><a href="#part3">原始通道与索引</a><a href="#part4">总结</a></nav><h2 id="part1">只读核验</h2>
+<p>从本目录运行，Python 3.10 或以上的标准库即可。第一条核对原 V2 和历史实验，第二条核对本轮冻结输入、结果、表格计数、修订记录与链接。第三条还要求本地原始文件，核对全部 1,368 份 MAT 及对应结束记录的 SHA-256。</p>
+<pre><code class="language-sh">python3 -B ../verify_public.py
+python3 -B check.py
+python3 -B check.py --raw
+</code></pre>
+<p><a href="holdout_lock.json">试验锁定快照</a> 保留留出计算时的代码和协议摘要。复演发现早期五个开发方案的复现入口有重复分支，修复只删除该段。程序用<a href="diagnostics/lock_delta.json">修订记录</a>和<a href="locked.json">当前清单</a>还原原哈希，验证受影响的方案未进入留出清单。原始评分轨迹保持不变。<a href="results_sha256.json">结果摘要</a>覆盖程序、数据表、图表和文档。该摘要供交付后比对，独立于留出前的锁定。</p>
+<h2 id="part2">重算与重跑</h2>
+<p>已检验环境为 macOS Apple Silicon、Python 3.12.16、NumPy 2.3.5、SciPy 1.18.1、pandas 2.2.3、Matplotlib 3.11.2，图用 Hiragino Sans GB。原始仿真使用 MATLAB R2026b、Optimization Toolbox 的 quadprog 及 C++17 MEX。检查新快照和重算表格无需 MATLAB。</p>
+<pre><code class="language-sh">python3 -B recompute.py
+</code></pre>
+<p><a href="recompute.py">重算脚本</a>新建临时工作目录，用本地轨迹重算全部 CSV 和 PNG，对照交付表的字节内容并输出目录。CSV 浮点文本和 PNG 字形会受软件版本影响。脚本与本实验所在项目分离时，可指定 <code>--project</code> 为 <code>fresh_path_following</code> 的绝对路径。重算需要本轮全部记录、<code>normal_measurement_v2</code> 和 <code>fourway</code> 各 72 条复用记录。</p>
+<p>要重新生成 924 条 V3 评分轨迹、24 条干预和 276 条复演，在同一目录改用下列命令。原有两组共 144 条基线仍需取自本地的原始工作副本。MATLAB_BIN 可换为本机路径，外部 JVM 按原 MATLAB 设置使用。重跑使用单进程，MEX 缓存写在临时目录。运行结束输出新目录，已有记录不被覆盖。</p>
+<pre><code class="language-sh">export MATLAB_BIN=&quot;/Applications/MATLAB_R2026b.app/bin/matlab&quot;
+python3 -B recompute.py --simulate
+</code></pre>
+<p>批次依次为 <a href="development.json">早期开发</a>、<a href="constrained.json">全时域约束</a>、<a href="extensions.json">扩展</a>、<a href="ablation.json">消融</a>、<a href="holdout.json">留出</a>、<a href="snapshots.json">经验快照</a>。每个批次调用 <a href="feedback_batch.m">feedback_batch.m</a> 和 <a href="feedback_trial.m">feedback_trial.m</a>。<a href="diagnostics/intervene.m">同状态干预</a> 操作由 <a href="diagnostics/build.py">build.py</a> 从主试验生成的独立副本。<a href="diagnostics/reproduce.m">复演入口</a> 对照 72 条 V2 入口结果，另核对 60 条留出和 144 条开发记录。MAT 文件头及计算耗时随重跑变化，核对动作与物理轨迹时排除 trace 的第 36、37、62 列。</p>
+<p><a href="evaluate.py">评分</a>读取原始 MAT，核对测量、场景、实发动作、限幅、参数版本、冻结前轨迹、纵向积分与速度选择，调用原正常测量评分函数。<a href="aggregate.py">汇总</a>区分计划分母与共同完程。<a href="diagnose.py">诊断</a>输出阶段、激励和饱和统计。<a href="plots.py">画图</a>使用实际割台及速度数据。需要重新生成网页时，可运行 <code>python3 -B index.py</code> 及 <code>node render.mjs</code>。后者使用 Node.js 的 marked 包，也可用 MARKED_PATH 指定 marked.esm.js。报告文字对应交付时的试验，不由脚本自动推断。</p>
+<h2 id="part3">原始通道与索引</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>查询内容</th>
+<th>文件与口径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每趟原始记录</td>
+<td><a href="summary/records.csv">records.csv</a> 的 study 是 experiments 下的子目录，trajectory 相对此目录。MAT 同级为 outcome.json。主试验 1,068 条含 60 条快照分支</td>
+</tr>
+<tr>
+<td>分母与逐趟精度</td>
+<td><a href="summary/cases.csv">cases.csv</a> 含退出原因、交互和耗时。<a href="summary/groups.csv">groups.csv</a> 按方案分组。空白为未观测或不适用</td>
+</tr>
+<tr>
+<td>计划弯和换载</td>
+<td><a href="summary/turns.csv">turns.csv</a> 每个计划弯一行。<a href="summary/events.csv">events.csv</a> 分别以加卸载时钟开始观察，独立于出弯窗口</td>
+</tr>
+<tr>
+<td>配对与重复性</td>
+<td><a href="summary/pairs.csv">pairs.csv</a> 对齐同一组别、路线和种子，差值为左侧方案减右侧方案。<a href="summary/comparisons.csv">comparisons.csv</a> 按共同完程统计精度，联合达标差值使用全部计划弯</td>
+</tr>
+<tr>
+<td>机制核对</td>
+<td><a href="summary/snap_turn2.csv">snap_turn2.csv</a> 是五份经验面对同一第二弯。<a href="summary/interventions.csv">interventions.csv</a> 与 <a href="summary/replication.csv">replication.csv</a> 的 mat 均相对本目录</td>
+</tr>
+</tbody></table></div>
+<p>本轮主试验原始路径模板为 <code>runs/组别/r路线号_shock/种子/方案/trajectory.mat</code>。例如 <a href="runs/holdout/r318263_shock/127157/joint/trajectory.mat">318263 第六弯超标</a>、<a href="runs/holdout/r318263_shock/127157/online/trajectory.mat">同场 V2</a>、<a href="runs/holdout/r402107_shock/127157/joint/trajectory.mat">402107 第五弯通过</a>、<a href="runs/attribution/r226381_shock/51193/speedOnly/trajectory.mat">只改速度的分叉</a>。原始文件的列名由 MAT 中的 names 给出。位置与路径里程单位 m，角度 rad，速度与左右带速半差 m/s。表中横偏和峰值已换算 cm。</p>
+<ul>
+<li>trace 中的 x、y、ey 是割台真值，向参考线左侧为正。uPrev 是上拍实发，uBase 与 uRL 为本拍提案，command 为发出的半差，actual 为执行器响应。末行计入计算耗时和观测，完成的交互次数按 transitions 读取。</li>
+<li>V2 的 alpha 是实际混合权重。V3 连续首拍解沿用旧权限记忆，<strong>不能把 alpha 当成当前 RL 占比</strong>。若首拍限在两个提案之间且差值绝对值超过 1e-8，可用 <code>(command-uBase)/(uRL-uBase)</code> 复算等效占比。两路同令时该比值无定义。无提案区间的 fork 不解释为分权。</li>
+<li>audit 前八列为物理模型权重、两模型回放误差、旧权限、选择序号、目标权限、记忆权限及直接动作标志。约束方案第 9–17 列为最优首拍、成功状态、迭代数、九档上下界和提案区间的最小最大值、预测最大增量及幅值。连续解的选择序号为 15。</li>
+<li>longitudinal 为平均带速指令、积分量和积分暂停标志。后期记录的 additional 为部署版本、速度目标、局部响应系数、三档代价及部署矩阵。早期开发的前 216 条没有 additional。paramsLog 的 1–18、19–34、35–36、37–44 列分别记录响应、价值、物理拟合与速度估计。gates 的四列为整弯起点、长弧起点、长弧终点和整弯终点。</li>
+</ul>
+<h2 id="part4">总结</h2>
+<p>使用原工作副本可从交付快照追溯每趟实发命令、测量与成绩。核验和重算入口相互独立。试验分母、干预和复演分开保存，后续应另选未观察的路线和种子。</p>
+</body></html>
