@@ -1,0 +1,402 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同代控制器与作业内学习 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带与轮式仿真　/　2026.12.14</header><h1>在线学习能否帮助收获机转出并稳住下一行</h1>
+<p>2026-12-14　双履带与后轮转向收获机闭环仿真。正常导航，动力学大失配，0.2 s 更新一次。全部比较来自本次重跑，无历史版本成绩。</p>
+<p><strong>结论</strong>　双履带联合在线控制在 72/72 趟完成任务，816/816 个计划出口回带。与同一控制器学习 60 s 后冻结相比，持续更新把全程 RMS 从 1.762 降至 0.824 cm，72 对全部下降，平均用时增加 0.18%。独立 RL 仍会在软地和连续两弯中止。关闭价值更新后联合控制达到 0.821 cm，优势不能单独归给价值函数。</p>
+<p><a href="%E9%80%90%E5%9C%BA%E5%AF%B9%E7%85%A7.html">逐场切换工况、路线、种子与控制器</a> · <a href="summary/cases.csv">逐趟表</a> · <a href="summary/turns.csv">逐弯表</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始记录索引</a> · <a href="README.html">复核说明</a></p>
+<nav><a href="#part1">先看割台实际路径和带符号横偏</a><a href="#part2">同代控制器的公平对照</a><a href="#part3">现在学什么</a><a href="#part4">把内部状态预测用到实际控制决策</a><a href="#part5">连续两弯是否一起改善</a><a href="#part6">纵向速度在变化时发生了什么</a><a href="#part7">轮式能复用多少</a><a href="#part8">失配范围与证据边界</a><a href="#part9">总结</a></nav><h2 id="part1">1　先看割台实际路径和带符号横偏</h2>
+<p>第一条预定硬地路线 22000024，第一颗种子 3200051。每个控制器单独闭环，按同一路径站距对齐。第三弯开始 1.6 m 后，载荷从 200 kg 变为 2,100 kg，下一次切换时卸回 200 kg。XY 横纵等比例。横偏沿参考切线左正右负。厘米级差别在路径图里容易被线宽遮住。</p>
+<p><img src="figures/path.png" alt="同一起点下的实际轨迹、全程横偏和加载后局部放大"></p>
+<p>加载后的横偏有两类。长弧上持续偏向一侧，说明实际响应与所需的转弯能力不匹配。转出时横偏会变号，这时还要考察从正在执行的命令反向调整需要多久。相同瞬时航向和带速下，内部驱动力可能仍在建立或已经开始释放。</p>
+<h2 id="part2">2　同代控制器的公平对照</h2>
+<p>双履带每法 72 个起点。硬地加载、软地加载、硬地叠加起伏、混合地块各 4 条路线 × 3 颗种子。另 4 条 22 弯路线以原向、镜像各跑 3 颗种子。每法 48 × 6 + 24 × 22 = 816 个计划出口。路线与车辆参数配对，路线是主要重复单位。同一条长路的不同弯存在相关性。</p>
+<p><img src="figures/performance.png" alt="同代控制器完程、回带、共同完程的全程 RMS"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>控制器</th>
+<th align="right">完程 / 72</th>
+<th align="right">回带 / 816</th>
+<th align="right">回带且长弧达标 / 816</th>
+<th align="right">共同完程 RMS（cm）</th>
+<th align="right">逐趟峰值均值（cm）</th>
+<th align="right">工时（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-MPC</td>
+<td align="right">45</td>
+<td align="right">358</td>
+<td align="right">6</td>
+<td align="right">12.81</td>
+<td align="right">41.35</td>
+<td align="right">345.13</td>
+</tr>
+<tr>
+<td>MHE-MPC</td>
+<td align="right">36</td>
+<td align="right">288</td>
+<td align="right">269</td>
+<td align="right">6.34</td>
+<td align="right">45.13</td>
+<td align="right">343.11</td>
+</tr>
+<tr>
+<td>独立 RL 冻结</td>
+<td align="right">51</td>
+<td align="right">389</td>
+<td align="right">384</td>
+<td align="right">4.10</td>
+<td align="right">23.88</td>
+<td align="right">341.91</td>
+</tr>
+<tr>
+<td>独立 RL 在线</td>
+<td align="right">48</td>
+<td align="right">408</td>
+<td align="right">377</td>
+<td align="right">3.51</td>
+<td align="right">21.60</td>
+<td align="right">341.84</td>
+</tr>
+<tr>
+<td>联合冻结</td>
+<td align="right">72</td>
+<td align="right">816</td>
+<td align="right">816</td>
+<td align="right">1.07</td>
+<td align="right">10.29</td>
+<td align="right">348.18</td>
+</tr>
+<tr>
+<td>联合在线</td>
+<td align="right">72</td>
+<td align="right">816</td>
+<td align="right">816</td>
+<td align="right">0.83</td>
+<td align="right">9.95</td>
+<td align="right">348.52</td>
+</tr>
+</tbody></table></div>
+<p>右三列只比较六法都完成的 36 个起点，恰为硬地、起伏、混合三组。每趟先独立计算，再等权平均，不能推广到遗漏的软地与长路。回带从完整掉头结束开始，6 s 窗末连续 1 s 共 6 个采样点在 ±5 cm 内。未到达也计失败。联合通过另要求该弯长弧 RMS ≤11.5 cm。硬地 MHE-MPC 完程 12/12，软地 0/12。固定和 MHE 使用同一个履带 MPC，固定使用横摆增益 0.85 和零偏置，MHE 用过去 10 个区间重估这两项。</p>
+<p><a href="summary/totals.csv">起跑分母</a> · <a href="summary/shared_cases.csv">共同完程子集</a> · <a href="summary/groups.csv">工况细表</a> · <a href="summary/stops.csv">中止明细</a></p>
+<p><strong>只隔离持续更新。</strong> 独立 RL 两组在 48 个共同完程起点从 11.783 降至 9.460 cm，48/48 对改善，平均工时增加 0.027%。但持续更新额外损失 3 趟完程。在镜像路线 23150583，三颗种子都在 198.6 s 离开路径。两种独立控制均长期触及带速半差上限 1.05 m/s。冻结组也一度接近 2 m 横偏。联合控制通过调节共同带速保留转向能力。这是反馈与纵向控制共同变化的证据，单凭轨迹无法分解各项贡献。</p>
+<p><img src="figures/failure.png" alt="独立 RL 的失败案例，含速度和带速命令"></p>
+<p>联合控制在线与冻结两法在全部 72 个起点都完程。全程 RMS 降低 53.23%，平均用时从 644.49 到 645.64 s。此处含 24 趟长路，所以工时与上表不同。联合控制比独立 RL 多了 MHE 估计、约束规划、驱动状态和主动调速，二者差值不能当作单独的 RL 收益。</p>
+<h2 id="part3">3　现在学什么，学得多快</h2>
+<p>当前 RL 支路采用基于模型的作业内在线学习。每趟随机初始化冷启动系数，响应和价值权重从零开始。无额外微探测，使用真正执行的指令和随后收到的测量。独立 RL 从第一拍发令。联合控制前 21 拍执行 MHE-MPC，学习器也用这段数据，4.2 s 后才具备进入联合规划的条件。两组均无跨趟权重继承。</p>
+<ul>
+<li>每拍更新近期响应，慢模型每 10 次交互重新估计一次，首次在 2 s。长期知识由与滑移相关的响应系数保留。快速修正用 0.90 遗忘因子，避免把瞬态直接写成全部历史规律。</li>
+<li>用实际横偏、航向、横向速度和转向变化构造跟踪代价。12 步自举目标按 0.985 折扣学习价值，首次权重更新在 8 s / 40 次交互，此后每 2 s。价值作为独立 RL 的 28 步计划末端代价。联合规划把该提案用于预测起点和适用性评估，最后的约束优化不直接加入此价值项。</li>
+<li>60 s / 300 次交互后，冻结组不再增加学习样本，停止响应、快速修正、价值、速度回归、局部动力学及调速斜率更新。仍以当前测量查询固定数据，状态滤波、反馈、滚动规划和联合组的 MHE 继续运行。冻结前两组命令和轨迹逐拍一致。每趟冻结前完成 30 次慢响应重估、27 次价值更新。</li>
+</ul>
+<p><img src="figures/values.png" alt="独立 RL 的慢响应重估和价值更新"></p>
+<p><strong>时间和交互。</strong> 双履带首次满足第一弯联合通过，独立 RL 为 71/72 趟，中位 48.4 s / 242 次。联合在线 72/72 趟，中位 49.8 s / 249 次。此时间包含到达第一弯和出弯观察窗。它不能直接解释为学会动力学所需时间。冻结点晚于大部分第一弯成绩。</p>
+<p><img src="figures/learning.png" alt="独立测试动作的预测与实际横偏"></p>
+<p>独立测试每隔 0.2 s 取一份当前模型，对同车同目标地面、不同于训练的固定转向序列做 1 s 外推。每次取 156 个互相重叠的初始状态，评估割台相对起始航向的横向位移 RMS。每次考试重置测试状态，结果不回传。变化后 10 s 内连续 6 个时点 RMS ≤5 cm 才确认。只在同种预测器之间解释增益。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>试验</th>
+<th align="right">0 s（cm）</th>
+<th align="right">6 s（cm）</th>
+<th align="right">20 s（cm）</th>
+<th align="right">10 s 内确认</th>
+<th align="right">确认时间中位数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬地，独立 RL 冻结</td>
+<td align="right">2.62</td>
+<td align="right">2.67</td>
+<td align="right">2.69</td>
+<td align="right">12/12</td>
+<td align="right">1.0 s</td>
+</tr>
+<tr>
+<td>硬地，独立 RL 在线</td>
+<td align="right">3.29</td>
+<td align="right">0.97</td>
+<td align="right">0.83</td>
+<td align="right">12/12</td>
+<td align="right">1.0 s</td>
+</tr>
+<tr>
+<td>软地，联合冻结</td>
+<td align="right">15.06</td>
+<td align="right">14.29</td>
+<td align="right">14.30</td>
+<td align="right">0/12</td>
+<td align="right">未达到</td>
+</tr>
+<tr>
+<td>软地，联合在线</td>
+<td align="right">15.22</td>
+<td align="right">2.11</td>
+<td align="right">1.38</td>
+<td align="right">12/12</td>
+<td align="right">4.3 s</td>
+</tr>
+<tr>
+<td>软地，联合去驱动记忆</td>
+<td align="right">20.05</td>
+<td align="right">2.19</td>
+<td align="right">1.51</td>
+<td align="right">12/12</td>
+<td align="right">5.5 s</td>
+</tr>
+</tbody></table></div>
+<p>软地联合在线每趟 18–29 次交互确认。12 趟中位数介于第 21 和 22 次。硬地两组最早就满足 5 cm 标准，不能从 1.0 s 得出已完成辨识。硬地独立在线 RL 的 6–20 s 实际跟踪 RMS 为 4.16 cm，仍然 0/12 趟能持续在带。独立 RL 软地只有 6/12 趟形成完整测试窗，未用于上表。</p>
+<p><strong>价值学习消融。</strong> 同探索下，独立 RL 保留价值和去掉价值均完程 48/72。共同完程 RMS 为 9.460 和 9.484 cm，前者只在 20/48 对更低，回带 408 和 426 / 816。联合在线与去价值均完程 72/72，RMS 为 0.824 和 0.821 cm，前者 37/72 对更低。价值参数确实在更新，本批未显示稳定的额外跟踪收益。持续学习的对照改变了多项在线估计，不能把差值归因于其中单个估计器。</p>
+<p><a href="summary/learning.csv">逐次考试</a> · <a href="summary/exam.csv">每趟确认时间</a> · <a href="summary/effects.csv">同结构消融</a> · <a href="summary/by_route_seed.csv">路线和种子</a></p>
+<h2 id="part4">4　把内部状态预测用到实际控制决策</h2>
+<p>左右带速相同的两拍，内部驱动力仍可能不同。两侧驱动时间常数不同，并且地面纵横向力受共同附着条件制约。若只对最终选中的车速作精细预测，选车速时就缺少对驱动历史和未来反向能力的判断。新方案在每拍只辨识一次，然后对每个候选速度分别推演。</p>
+<ol>
+<li>用两侧实发带速指令减去拍首拍末实测带速的均值，得到驱动响应误差。每侧以 0.25、0.50、0.75 三种离散衰减保留历史。利用在线带速增量辨识各个记忆分量的权重。这些量是潜在状态的代理量，不等于实测驱动力。</li>
+<li>用当前转向、前拍转向、共同带速、滑移和历史状态，预测横摆率、割台横速、带速半差、车身纵速、平均带速五个量的变化。全趟数据给出先验，按当前驱动响应相似度局部更新。每个 2.0、1.8、1.6 m/s 候选各先求一条可行转向计划，再沿它推演内部状态和灵敏度。前 2 s 采用状态预测，远期按历史支持度衰减，整个规划窗 3.2 s。</li>
+<li>物理模型和学习模型共用本拍动作，后续允许分别补救。若未来一拍转向增量没有执行，计算在 ±0.105 m/s 每拍的变化率限制下，后面哪些动作仍无法追上。用同一跟踪二次型评估这部分动作偏差，取 16 个时点中的最大代价，与名义跟踪和速度损失一起选指令。这是对恢复能力的近似，试验没有人为丢包。</li>
+</ol>
+<p>三个候选各做一次局部线性化，单次优化内部固定纵速预览。选出的新转向还会改变真实速度。下一拍再依据实测重算。这个近似保留了实时计算余地，也留下转出时纵横向耦合的误差。</p>
+<p><img src="figures/mechanism.png" alt="余量代价、驱动记忆与速度选择的消融"></p>
+<p><strong>硬地加载。</strong> 每行 12 趟，时间相对载荷变化，站距相对同一物理切换点。6–20 s 共 71 点须全部在 ±5 cm。第三弯转出是长圆弧末端至完整掉头末端，与出弯后的回带窗分开。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>控制设置</th>
+<th align="right">0–6 s RMS（cm）</th>
+<th align="right">6–20 s RMS（cm）</th>
+<th align="right">10–30 m RMS（cm）</th>
+<th align="right">第三弯转出 RMS（cm）</th>
+<th align="right">持续达标 / 12</th>
+<th align="right">用时（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>联合冻结</td>
+<td align="right">2.005</td>
+<td align="right">1.702</td>
+<td align="right">1.749</td>
+<td align="right">1.749</td>
+<td align="right">12</td>
+<td align="right">327.62</td>
+</tr>
+<tr>
+<td>固定目标 2 m/s，无滑移反馈</td>
+<td align="right">2.321</td>
+<td align="right">1.709</td>
+<td align="right">0.938</td>
+<td align="right">2.993</td>
+<td align="right">7</td>
+<td align="right">321.98</td>
+</tr>
+<tr>
+<td>固定目标 2 m/s，保留滑移反馈</td>
+<td align="right">2.141</td>
+<td align="right">1.531</td>
+<td align="right">0.865</td>
+<td align="right">2.592</td>
+<td align="right">7</td>
+<td align="right">323.13</td>
+</tr>
+<tr>
+<td>联合去余量代价</td>
+<td align="right">2.141</td>
+<td align="right">1.531</td>
+<td align="right">0.865</td>
+<td align="right">2.592</td>
+<td align="right">7</td>
+<td align="right">323.13</td>
+</tr>
+<tr>
+<td>联合去驱动记忆</td>
+<td align="right">1.414</td>
+<td align="right">1.041</td>
+<td align="right">0.878</td>
+<td align="right">1.280</td>
+<td align="right">12</td>
+<td align="right">328.23</td>
+</tr>
+<tr>
+<td>联合在线</td>
+<td align="right">1.609</td>
+<td align="right">0.929</td>
+<td align="right">0.894</td>
+<td align="right">0.970</td>
+<td align="right">12</td>
+<td align="right">328.08</td>
+</tr>
+</tbody></table></div>
+<p>与去余量相比，联合在线 12/12 对的持续 RMS 和转出 RMS 下降，4/4 路线、3/3 种子均值同向。转出平均实速从 1.998 降至 1.785 m/s，用满转向变化率的拍数从 7.08 降至 3.00。10–30 m 的误差却略升，用时增加 1.53%。去掉驱动记忆时早期略优，转出 11/12 对变差。不能用一个时间窗替代整段空间判断。</p>
+<p><strong>滑移与速度选择。</strong> 软地常规 2 m/s 目标、无滑移反馈只完成 5/12。保留滑移反馈、仍给定 2 m/s 就能完成 12/12。两种 22 弯方向也分别从 3/12 提到 12/12。仅改变速度目标带来的贡献要在此基础上看。硬地取平均余量代价时转出 1.49 cm、持续 10/12、工时 325.65 s。最坏时点代价提高了持续性，也增加了时间。</p>
+<h2 id="part5">5　连续两弯是否一起改善</h2>
+<p>长路每趟原样重复双弯，硬地轻载与软地重载交替。取第五次进入软地的第 19、20 弯。原向和镜像各 12 趟。数字为逐趟转出 RMS 均值。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th>方案</th>
+<th align="right">第 19 弯（cm）</th>
+<th align="right">第 20 弯（cm）</th>
+<th align="right">全程时间（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原向，先左后右</td>
+<td>联合冻结</td>
+<td align="right">3.324</td>
+<td align="right">5.742</td>
+<td align="right">1242.55</td>
+</tr>
+<tr>
+<td>原向</td>
+<td>联合去余量</td>
+<td align="right">0.922</td>
+<td align="right">0.284</td>
+<td align="right">1229.38</td>
+</tr>
+<tr>
+<td>原向</td>
+<td>联合在线</td>
+<td align="right">0.775</td>
+<td align="right">0.698</td>
+<td align="right">1244.50</td>
+</tr>
+<tr>
+<td>镜像，先右后左</td>
+<td>联合冻结</td>
+<td align="right">7.093</td>
+<td align="right">3.159</td>
+<td align="right">1243.15</td>
+</tr>
+<tr>
+<td>镜像</td>
+<td>联合去余量</td>
+<td align="right">0.419</td>
+<td align="right">0.342</td>
+<td align="right">1228.52</td>
+</tr>
+<tr>
+<td>镜像</td>
+<td>联合在线</td>
+<td align="right">0.532</td>
+<td align="right">0.411</td>
+<td align="right">1246.73</td>
+</tr>
+</tbody></table></div>
+<p><img src="figures/exits.png" alt="两种方向的转出轨迹及带符号横偏"></p>
+<p>相对冻结，两个方向各 12/12 对的两弯同时改善。在线组两弯峰值均值分别为原向 1.46、1.50 cm，镜像 1.04、0.91 cm。相对去余量，原向和镜像的两弯同时改善只有 0/12、1/12。原向第二弯 12/12 对回退。全程也分别多 15.12、18.22 s。持续学习解决了本批大部分误差，最坏时点代价仍会对本可恢复的转向多付时间。综合判据未通过，默认控制器保持不变。</p>
+<p><a href="summary/paired.csv">配对统计</a> · <a href="summary/paired_details.csv">逐趟差值</a> · <a href="secondary.md">补充消融说明</a></p>
+<h2 id="part6">6　纵向速度在变化时发生了什么</h2>
+<p><img src="figures/speed.png" alt="速度目标、实际车速和带符号误差"></p>
+<p>硬地起伏组给沿车身方向的坡度加入幅值 4.5%、周期 13 s 的波动，滚阻系数围绕 0.032 按幅值 0.020、周期 9 s 波动。外部扰动随作业时钟变化。目标一直为 2 m/s 的独立 RL，12 趟实际速度范围 1.865–2.144 m/s。联合在线还会主动调速，范围 1.441–2.181 m/s。这证明存在明显波动，不能据此断言纵向闭环发散。</p>
+<p>联合在线持续窗 RMS 为 1.342 cm，低于冻结 1.943 cm，但通过率是 9/12 对 11/12。在线组 3 次失败出现在加载后 17.0–18.4 s，距第三弯结束 1.76–2.55 m，横偏峰值为 +5.37、+6.43、+6.65 cm，峰值前 1.6 s 车速上升 0.30–0.49 m/s。为判断共同带速恢复是否参与了误差形成，另作 36 次同状态干预。</p>
+<p><img src="figures/intervention.png" alt="同状态暂停共同带速命令上升的闭环响应"></p>
+<p>在完整第三弯结束前 5.5 m 分叉，接下来 1 s 不许共同带速命令增大。其他反馈及转向每拍重新求解。逐趟检查分叉前的车辆内部真值、测量噪声、模型参数及实发动作一致。干预由仿真端真值触发，只作解释。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>工况</th>
+<th align="right">改善转出 / 12</th>
+<th align="right">正常 → 干预转出 RMS（cm）</th>
+<th align="right">持续达标 / 12</th>
+<th align="right">正常 → 干预工时（s）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>起伏加载</td>
+<td align="right">9</td>
+<td align="right">1.892 → 1.471</td>
+<td align="right">9 → 12</td>
+<td align="right">328.10 → 328.05</td>
+</tr>
+<tr>
+<td>平地硬地</td>
+<td align="right">9</td>
+<td align="right">0.970 → 0.817</td>
+<td align="right">12 → 12</td>
+<td align="right">328.08 → 328.07</td>
+</tr>
+<tr>
+<td>软地加载</td>
+<td align="right">3</td>
+<td align="right">3.227 → 3.238</td>
+<td align="right">12 → 12</td>
+<td align="right">337.03 → 337.02</td>
+</tr>
+</tbody></table></div>
+<p>起伏组 11/12 趟实际命令改变，3 个原失败起点的峰值均降到 3.16 cm 以下。该结果确认改变共同带速命令能影响这些闭环结果。时机依据本批失败提出，未做新路线确认。转向会随测量重算，仍不能把影响全归于车速本身。软地的反例提示应让规划器在转出前同时决定左右带速和恢复过程。下一步应把共同带速和转向半差同时作为决策变量，推演左右驱动力、滑移、速度积分及转向恢复，比较不同方向和新起伏相位，避免固化弯号或 1 s 延时。</p>
+<p><a href="summary/intervention.csv">全部分叉</a> · <a href="summary/fork_groups.csv">分叉汇总</a> · <a href="fork.md">分叉设计</a></p>
+<h2 id="part7">7　轮式能复用多少</h2>
+<p><img src="figures/wheel.png" alt="18 状态轮式仿真的实际路径与误差"></p>
+<p>本次直接实跑了 18 状态轮式车的 8 个双 Ω 场景，各 3 颗种子。轮式以实际后轮角代替履带半差的执行器反馈，归一化转向量 d 通过 −32° × d / 1.05 映射为命令。两个等效通道的均值就是车速，额外履带滑移信息为零。复用了独立 RL 的状态响应回归、快速修正、价值和规划，每趟冷启动。未迁移履带权重。联合控制器依赖左右带速、共同驱动及滑移回归，不能直接套到后轮转向车上。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>轮式控制器</th>
+<th align="right">完程 / 24</th>
+<th align="right">回带 / 48</th>
+<th align="right">四法共同完程 8 趟 RMS（cm）</th>
+<th align="right">8 趟峰值均值（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fixed-MPC</td>
+<td align="right">8</td>
+<td align="right">2</td>
+<td align="right">44.80</td>
+<td align="right">148.29</td>
+</tr>
+<tr>
+<td>MHE-MPC</td>
+<td align="right">17</td>
+<td align="right">29</td>
+<td align="right">18.40</td>
+<td align="right">76.41</td>
+</tr>
+<tr>
+<td>独立 RL 冻结</td>
+<td align="right">24</td>
+<td align="right">30</td>
+<td align="right">33.24</td>
+<td align="right">96.65</td>
+</tr>
+<tr>
+<td>独立 RL 在线</td>
+<td align="right">24</td>
+<td align="right">32</td>
+<td align="right">29.11</td>
+<td align="right">94.80</td>
+</tr>
+</tbody></table></div>
+<p>独立在线与冻结在全部 24 个起点的 RMS 为 29.54 和 31.41 cm，17/24 对改善。在线组第一弯、第二弯长弧 RMS 均值分别 45.86、31.85 cm，回带 14/24、18/24。48 个弯中同时满足长弧 11.5 cm 与回带的为 0 个。仅凭第二弯变准不能隔离学习作用，两弯方向和扰动都变了。下一步需要轮式转角、角速度、执行器滞后和轮胎侧偏的状态接口。</p>
+<h2 id="part8">8　失配范围与证据边界</h2>
+<ul>
+<li>双履带 10 状态模型按路线改变干质量 6,700–7,500 kg、偏航惯量 14,550–16,050 kg·m²、履带中心距 2.08–2.26 m、割台前伸 2.37–2.57 m。左右驱动时间常数分别 0.21–0.25 s 和 0.365–0.435 s，右侧增益比例 0.84–0.90。以上为建模范围，实际抽样见各趟 veh。</li>
+<li>硬地左右纵向附着系数 0.70、0.72，横向 0.45，滚阻 0.032。软地分别为 0.29、0.21、0.23、0.105，并改变左右载荷分配。软地加载同时改变土壤与载荷，硬地组只改载荷。混合地块叠加空间泥斑、分侧附着、纵横坡、滚阻和载荷切换。混合组按时间切换，其第一次加载早于 60 s，早期窗不应用来归因冻结效果。</li>
+<li>轮式场景轮胎系数 1.005–1.177，转向固有角频率 1.627–2.619 rad/s、阻尼比 0.544–0.838，载荷节点 117–2,090 kg，横向力节点 −745 至 +739 N，纵向扰动力幅值参数 1,060–2,469 N。轮式试验以 2 m/s 为目标。两类车均使用正常小噪声，位置标准差 4 mm、航向 0.0014 rad，无人为失锁。</li>
+<li>792 趟双履带主对照、144 趟补充机制试验、120 趟轮式构成 1,056 趟主表，876 趟完程，180 趟中止。另有 36 趟分叉。混合总数仅用于核查，不能当控制器成功率。核查 2,421,774 个控制时点，另独立重算 29,376 个分层抽样预测起点及考试窗。联合在线平均每拍计算 5.17 ms，逐趟 99 分位均值 12.25 ms，232,501 拍中 2 拍超过 200 ms，均在启动前 21 拍内。仿真未注入计算延迟。并行计时不代表车载实时保证。</li>
+<li>复用设计过的工况与少数车辆参数抽样，未进行真实田间试验。相关代码、清单和原始路径见 <a href="README.html">复核说明</a>。</li>
+</ul>
+<h2 id="part9">总结</h2>
+<p>作业内持续更新最稳定的贡献出现在联合控制。驱动记忆有助于软地快速辨识，转向余量有助于硬地转出。最坏情形代价的时间成本和反向转出回退仍未消除。下一步应让规划器联合决定恢复驱动力与反向转向，并用未参与分析的新车辆和起伏相位检验。</p>
+</body></html>

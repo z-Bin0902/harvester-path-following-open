@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　速度与角速度请求仿真　/　2026.12.15</header><h1>同一上位机学习核心的复核说明</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">中文结果</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">全部轨迹入口</a> · <a href="protocol.md">主试验设计</a> · <a href="supplement.md">补充方案</a></p>
+<nav><a href="#part1">上位机能看到什么</a><a href="#part2">方法和数据文件对应关系</a><a href="#part3">车辆侧未知转换</a><a href="#part4">原始字段与复算</a><a href="#part5">复现流程</a><a href="#part6">总结</a></nav><h2 id="part1">1　上位机能看到什么</h2>
+<p><a href="public.hpp">公开类型</a>中只有参考线、割台位置 X、Y、车身航向、车身前进速度以及上位机速度和角速度请求。正角速度表示向左。主程序把上一次实发的两项请求交给同一个 <a href="core.hpp">Core</a>，每次只把新观测和路径传入。构造器只收试验方法名称和目标作业速度。<a href="core.cpp">控制逻辑</a>独立编译，无需包含模拟车辆头文件。底盘、土壤、车辆参数、队列和命令转换只在 <a href="sim.cpp">模拟器</a>和<a href="plant.hpp">车辆侧</a>可见。三种模拟底盘使用同一份核心与先验。</p>
+<p>闭环每 0.2 秒更新。速度请求限 0.55–2.65 m/s，每拍变化至多 0.125 m/s。角速度请求限 ±0.415 rad/s，每拍变化至多 0.048 rad/s。约束是本次公共命令范围。上位机对参考线前方 6.16 m 的曲率与曲率变化预估速度上限，叠加跟踪误差调节、速度比例积分反馈和速度预测修正。实际速度可以远离请求值。预瞄中用当前速度向速度目标指数过渡，未实现完整的速度、角速度双输入多步联合优化。</p>
+<p>共同低阶先验使用单位稳态增益、分布在最近 14 拍命令上的延迟响应和 1.65 m 等效横向力臂。学习转向响应时，从车身航向差得到角速度，再用 6 个平滑时间基函数及偏置回归，遗忘因子 0.991。利用割台侧向位移和横摆估计等效力臂。纵向回归使用当前速度、近 3 拍的速度请求误差与角速度请求绝对值，遗忘因子 0.978。当前结构对连续响应较自然，对有记忆的离散转换可能欠拟合，未单独辨识阀、方向盘、车轮或液压环节。</p>
+<p><a href="math.hpp">价值学习</a>使用横偏、修正航向误差和角速度请求变化的二次代价。从 12 步折扣回报和缓慢更新的目标值拟合非负终端代价权重，初值为零。未来 21 拍滚动求解角速度序列，按增量限制计算，执行第一步。动作优化求解器、速度回路和初始响应先验相同。每一趟从无已学样本开始，不跨趟共享经验。先验固定，初始车辆状态和测量随种子变化，未验证随机网络权重或从静止起步。</p>
+<h2 id="part2">2　方法和数据文件对应关系</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>轨迹文件名</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>online</td>
+<td>低阶运动学基线控制前 4 秒并同步学习，此后在线学习转向、速度响应、等效力臂和后续代价</td>
+</tr>
+<tr>
+<td>fixed</td>
+<td>同一低阶模型和反馈调速全程工作，从不学习</td>
+</tr>
+<tr>
+<td>stop4、stop12、stop60</td>
+<td>与持续学习同结构，分别完成 20、60、300 次交互后停止参数更新。命令历史、测量和反馈调速继续</td>
+</tr>
+<tr>
+<td>response</td>
+<td>持续学习响应与力臂，终端学习权重恒为零</td>
+</tr>
+<tr>
+<td>early</td>
+<td>第一拍就使用可更新模型，初始先验相同，没有前 4 秒基线独占控制</td>
+</tr>
+<tr>
+<td>evidence</td>
+<td>追加对照。以已经结束的 1、5、10 拍累计预测残差，在线估计初始与新转向响应的组合系数。保留速度和力臂更新</td>
+</tr>
+</tbody></table></div>
+<p>主试验 <code>wide</code> 和 <code>tight</code> 采用相同路线原型、镜像、种子、车辆和加载。前者把参考几何放大 1.5 倍，后者取原尺度，首弯都从 5.6 m 开始。<code>straight</code> 将首弯移到 42 m，<code>hold</code> 让上位机在指定时刻不发新命令，<code>fast</code> 将速度目标从 1.2 改为 2.0 m/s。后三组为较缓掉头组中的配对子集。</p>
+<p><code>review</code>、<code>review_tight</code> 分别复核上述两个主组，同时检验预测误差组合。<code>fresh</code> 和 <code>alternate</code> 更换原型、种子、相位与延迟，前者保留第一套转换，后者改变下层转换。追加实现由 <a href="extra.py">extra.py</a> 和 <a href="confidence.hpp">confidence.hpp</a> 从封存的主试验生成。两组复核中的持续学习轨迹删除新增诊断列后，与原主组逐行相同，不计为独立样本。</p>
+<h2 id="part3">3　车辆侧未知转换</h2>
+<ul>
+<li>轮式在内部将速度与角速度请求换算为方向盘目标角，经过转向柱限速、随时间和载荷变化的液压增益、后轮执行器动态，再由轮胎与车身方程产生运动。轮式底盘使用项目后桥转向的 18 状态模型。旧液压标定来源仍需实车核对，可能重复计入部分响应延时。</li>
+<li>差速双履带由内部映射给左右驱动不同的速度目标，测得的车身运动受带速伺服、地面作用力和滑移影响。</li>
+<li>单侧制动使用归一化前进电流和左、直、右三种状态。第一套转换逐次累积角速度请求，量化产生一条开关状态并保留余量。另一套使用带滞环的开关。两套映射均是待检验的假设。无拍内定时复位。开关经延迟后直接锁住对应侧，释放后重新建立带速。</li>
+<li>新命令到达时更新寄存器，否则完整保持，包括连续两拍未发送的情况。默认每 200 毫秒一次更新，队列附加延迟分别为 100、260 或 420 毫秒，追加组再增加 40 毫秒。延迟与车辆参数在路线和种子之间轮换。仿真器使用 <a href="../../src/+dualtrack/advance.cpp">履带底盘方程</a>和<a href="../../src/+wheeled/wheel18.cpp">轮式底盘方程</a>，中点积分步长分别为 5 和 0.5 毫秒。</li>
+<li>导航噪声标准差为 X、Y 各 4 mm，航向 0.0014 rad，车速 0.008 m/s。初始车速取目标的 82%。第三弯入口后 1.6 m 从 200 kg 加载到 2,100 kg，软地组同时换地。模拟器还包含车辆增益差异、泵漂移、硬地阻力和外力变化。轮式和履带的软地参数分别在车辆模型中定义，无跨车型实地标定。</li>
+</ul>
+<h2 id="part4">4　原始字段与复算</h2>
+<ul>
+<li>逐趟文件为 <code>runs/批次/三位编号/方法.csv</code>。<code>t</code> 为秒，<code>s</code> 为沿参考线已行距离 m，<code>ey</code> 为割台横偏 m，左正右负。<code>x,y,psi,v</code> 是仿真真值，<code>mx,my,mpsi,mv</code> 是带噪导航。角度 rad，角速度 rad/s，速度 m/s。</li>
+<li><code>request_v,request_omega</code> 是拟发值，<code>sent</code> 表示本拍是否更新，<code>held_v,held_omega</code> 是实际保持的上位机指令。<code>stamp</code> 是当前寄存器最后更新的拍号，<code>applied_stamp</code> 是前一拍结束时延迟队列实际生效的拍号。<code>register_a,register_b</code> 依次记录轮式的速度目标和方向盘目标角（度）、差速的左右带速目标、制动的归一化电流与占位零。<code>side</code> 表示制动侧。<code>lockL_ms,lockR_ms</code> 为上一拍内实际锁止的毫秒数。所有底层字段只用于核对。</li>
+<li><code>model_n,td_n</code> 为学习到的响应样本数、价值回报样本数，后者并非优化次数。<code>rate_pred,speed_pred</code> 预测下一间隔的角速度和下一拍速度。<code>stop</code> 为 1 完程，2 连续六个采样点横偏超过 2 m 或航向差超过 90°，3 超时，4 积分无效。终止行仅计入轨迹与观察窗，未新增交互。全程均方根按时间序列逐趟计算再等权平均。配对只使用双方完程的相同起点，未到达事件在成功率中计失败。</li>
+<li><code>*.fork.csv</code> 为同状态的六条动作序列。目标角速度取 −0.145、0、+0.145 rad/s，速度目标在作业目标上下各偏移 0.18 m/s，按共同变化率限制过渡，每条 10 拍。<code>*.isolate.csv</code> 仅用于单侧制动，分别只改变速度换算、只改变开关逻辑及同时改变两者。<a href="summary/totals.csv">全部汇总</a> · <a href="summary/comparisons.csv">按种子和路线</a> · <a href="summary/paired.csv">逐对差值</a> · <a href="summary/future.csv">分叉</a> · <a href="summary/isolate.csv">转换拆分</a></li>
+<li>轨迹在本机保存。方向例和镜像有共同母线，分叉和重复运行也不是独立试验。<code>*.sha256</code> 为本地阶段性记录，不代表外部预注册。</li>
+</ul>
+<h2 id="part5">5　复现流程</h2>
+<p>在本目录使用 C++17、Python 3、NumPy、pandas、Matplotlib 与中文字体。网页需要 Node.js 和 marked，或设置 MARKED_PATH 指向 marked.esm.js。本机使用 macOS 与 clang++。另一个随机数库或编译器可能不逐字节相同。现有路径与清单可独立重放，不需要重新生成。仅重新设计路线时才使用前序实验的路径文件。</p>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B build.py
+python3 -B run.py wide tight straight hold fast
+python3 -B extra.py review review_tight fresh alternate
+python3 -B score.py
+python3 -B aggregate.py
+python3 -B isolate.py
+python3 -B figures.py
+python3 -B index.py
+node render.mjs
+python3 -B check.py --raw --docs --replay
+</code></pre>
+<p>默认只补缺失闭环轨迹。设置 REPLACE=1 会覆盖所选批次的轨迹。分叉拆分脚本和汇总脚本会重算相应派生文件。主试验脚本依次核对割台横偏、停更前一致性、命令保持、队列延迟和锁止时间。复核命令从源码编译并在临时目录重跑七个样例。</p>
+<h2 id="part6">总结</h2>
+<p>同一控制核心面向速度和角速度请求工作。复核以实际发送历史为准，车辆内部状态只用于仿真和事后诊断。物理基线与所有参数均未取得实车安全或可行性保证。</p>
+</body></html>

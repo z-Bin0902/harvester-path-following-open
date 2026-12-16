@@ -1,0 +1,311 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>液压命令与在线学习 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带与轮式仿真　/　2026.12.15</header><h1>当控制器只能发液压开关或方向盘目标角</h1>
+<p><strong>原控制器的动作和反馈都比实车条件更理想。</strong> 双履带要学习前进电流和开关时长怎样共同改变车速与航向。轮式要学习方向盘动作经过液压系统后怎样改变车身运动。下面用同一套可见信息做闭环仿真，先检验这个接口能否工作。没有实车电流表、阀响应标定或整套液压转向参数，数字只适用于注明的仿真假设。</p>
+<p><a href="README.html">复现与字段</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">本机逐趟原始记录</a> · <a href="summary/locked_cases.csv">单侧锁止逐趟成绩</a> · <a href="summary/locked_turns.csv">逐弯</a> · <a href="summary/locked_paired.csv">更新与冻结逐对比较</a> · <a href="summary/global.csv">所有条件</a></p>
+<nav><a href="#part1">先看同一条路的两种结果</a><a href="#part2">原来的强化学习输出哪里有问题</a><a href="#part3">短脉冲能不能真正起作用</a><a href="#part4">持续学习到底贡献了什么</a><a href="#part5">学到响应和稳定跟踪相隔多久</a><a href="#part6">前进电流、转向时长和速度怎样耦合</a><a href="#part7">方向盘目标角还不能解决高速掉头</a><a href="#part8">哪些论文可以同条件比较</a><a href="#part9">下一步先辨识什么</a><a href="#part10">总结</a></nav><h2 id="part1">1　先看同一条路的两种结果</h2>
+<p>两条曲线都由<strong>电流与转向时长联合规划控制器</strong>产生。它用已经下发的指令和导航响应，预测下一段车速、转向、割台偏差及后续跟踪代价。绿色全程更新，橙色从第 60 秒起固定学习参数，保留测量、历史、调速和滚动决策。两者前 300 次交互相同。本轮独立检验基于学习模型的规划，未接入原物理模型或仲裁器。</p>
+<p><strong>软地加载例。</strong> 第三弯切换到软地并加载，持续更新使该弯转出横偏均方根从 6.93 降到 2.82 cm。加载后第 6–20 秒从 9.36 降到 1.93 cm。等比例轨迹几乎重合，带符号横偏显示停更后持续偏右。<a href="runs/locked/022/unscaled.csv">持续学习原始轨迹</a> · <a href="runs/locked/022/unscaledhold.csv">停更原始轨迹</a></p>
+<p><img src="figures/path.png" alt="软地例的等比例割台实际路径、横偏、电流和转向时长"></p>
+<p><strong>硬地反例。</strong> 仍取路线 23150583 镜像、种子 55163、附加延时 120 毫秒，只改变加载后的地面条件。两者第三弯前的环境相同。持续学习的全程横偏均方根反而比停更高 0.25 cm，后两弯转出均回退。这里能看到重复打向、释放和误差摆动。它们与时长受限、延迟和过强修正均相容，尚不能把这一次回退归给某一个环节。两个案例为事后选取。<a href="runs/locked/019/unscaled.csv">持续学习原始轨迹</a> · <a href="runs/locked/019/unscaledhold.csv">停更原始轨迹</a></p>
+<p><img src="figures/counterexample.png" alt="同路线硬地反例"></p>
+<h2 id="part2">2　原来的强化学习输出哪里有问题</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>底盘</th>
+<th>已核实的旧仿真接口</th>
+<th>本轮实际允许控制器给出的量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>双履带</td>
+<td>平均目标带速减去和加上转向半差，分别给两侧速度环。学习还用到了左右带速反馈</td>
+<td>前进电流指令、左转或直行或右转、这次通电持续多久。前进电流用无量纲数表示，毫安量程未知</td>
+</tr>
+<tr>
+<td>后轮转向轮式</td>
+<td>原独立强化学习把后轮等效目标角送入有动态、死区和限速的执行器，读取等效车桥角反馈</td>
+<td>方向盘目标转角，单位为度。方向盘跟随、液压传动、后桥响应都在模拟车辆内部，纵向沿用原调速环</td>
+</tr>
+</tbody></table></div>
+<p>查了 <a href="../drive_v12/trial12.m">原履带下发</a>、<a href="../drive_v12/+drive12/Policy.m">带速反馈</a>、<a href="../../src/+dualtrack/advance.cpp">驱动方程</a>、<a href="../decision_v11/wheel11.m">原轮式下发</a>和<a href="../../src/+wheeled/wheel18.cpp">后桥执行器</a>。原履带联合控制 72 趟共 230,372 个有效控制间隔，左右目标带速始终都为正，最慢侧最低仍有 0.920 m/s。独立强化学习另 72 趟共 110,116 个间隔也都是双侧正目标。原轮式独立强化学习 24 趟共 12,682 个间隔，指令与下一拍等效后轮角之差的逐趟均方根平均为 5.59°。这个差包含动态和工况等因素，不能当作纯延迟。<a href="summary/input_audit.csv">逐记录核查</a></p>
+<p>当小幅带速差变成短脉冲时，实际效果可能为零，可能只是开始制动，也可能已锁住一侧并明显掉速。轮式给相同方向盘目标角时，当前方向盘位置、前次打向、液压增益和滞后都会改变车身响应。仅对原控制量缩放或取符号会改变其物理含义，也使先前学到的动作后果失去依据。</p>
+<p>本轮每 0.2 秒读取割台位置、车身航向和前进速度，结合参考路径与已经过限幅和量化的下发历史。没有使用带速、后轮角、油压、真实载荷、土壤标签或未来事件。横摆角速度由相邻导航航向算出。<strong>命令已经发出不表示液压机构一定响应。</strong> 这两项在仿真中分开保存。</p>
+<h2 id="part3">3　短脉冲能不能真正起作用</h2>
+<p>本轮模拟两种制动过程。一种让制动力逐渐增加，另一种在附加延迟结束后立刻锁住所选内侧履带，通电期间始终锁住，释放后再建立带速。后者更贴近你描述的动作形式，所以单独作为下文重点。两者都没有经过实车标定。</p>
+<p><img src="figures/timing.png" alt="脉冲间隔、最短有效通电和延时试验"></p>
+<p>在目标 1.2 m/s、单侧锁止的 48 个起点中，持续学习方案共下发 82,535 拍，其中转向 31,144 次，<strong>28,533 次只有 20 毫秒，占 91.6%</strong>，余下 2,611 次均为 40 毫秒。这个控制器的平均精度高度依赖极短动作。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>同样 48 个起点，控制器保持持续学习</th>
+<th align="right">横偏均方根 cm</th>
+<th align="right">最大绝对横偏 cm</th>
+<th align="right">出口回带</th>
+<th align="right">加载 6–20 秒持续达标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每 20 毫秒一档，全部有效</td>
+<td align="right">2.78</td>
+<td align="right">19.50</td>
+<td align="right">191/192</td>
+<td align="right">6/48</td>
+</tr>
+<tr>
+<td>每 20 毫秒一档，短于 40 毫秒无效</td>
+<td align="right">7.66</td>
+<td align="right">45.99</td>
+<td align="right">37/192</td>
+<td align="right">0/48</td>
+</tr>
+<tr>
+<td>只发 40 毫秒整数倍，短于 40 毫秒无效</td>
+<td align="right">4.13</td>
+<td align="right">21.00</td>
+<td align="right">69/192</td>
+<td align="right">4/48</td>
+</tr>
+</tbody></table></div>
+<p>三组全部完程。第二组 57,428 次转向中有 39,138 次在模拟执行器中被忽略。第三组相对第二组 48/48 对改善。第四个校验组允许任意短动作生效，仍只发 40 毫秒整数倍，48 份记录与第三组逐字节相同。这个检验改变了可选时长，未证明控制器能自行辨识未知的最小有效时间。<strong>40 毫秒仅为反例设定。</strong> <a href="summary/minimum_cases.csv">短动作试验</a> · <a href="summary/lock_check.csv">延迟后逐拍锁止核对</a></p>
+<p>另在固定种子 55163 的 16 个起点上，延迟固定 120 毫秒，计时分辨率依次为 10、20、100、200 毫秒，全程均方根分别为 1.83、2.50、8.94、16.89 cm，回带分别为 64、64、6、2 次，各 64 个出口。固定 20 毫秒一档，附加延迟取 40、120、480 毫秒，均方根分别为 2.17、2.50、3.38 cm，加载持续达标分别为 12、4、0 趟，各 16 趟。每个对照只改一个条件。<a href="summary/sensitivity.csv">敏感性明细</a></p>
+<h2 id="part4">4　持续学习到底贡献了什么</h2>
+<p>四条原型路线和镜像，分别配硬地加载、加载同时进入软地和三个种子，共 48 个配对起点。每趟四弯，第三弯入口过 1.6 m 载荷从 200 增至 2,100 kg。目标车速为 1.2 m/s，持续学习组实际速度范围为 0.44–1.97 m/s。队列延迟为 120、320、420 毫秒，均属于模拟值。使用 20 毫秒时长网格，假设每个脉冲经过延迟都能使单侧锁止。</p>
+<p><img src="figures/performance.png" alt="持续学习、停止学习、只学习响应及两种规划模型的性能"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>电流与转向时长联合规划，每行均完程 48/48</th>
+<th align="right">全程横偏均方根 cm</th>
+<th align="right">第三弯转出 cm</th>
+<th align="right">第四弯转出 cm</th>
+<th align="right">回带</th>
+<th align="right">加载持续达标</th>
+<th align="right">平均工时 s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>持续学习车辆响应和后续代价</td>
+<td align="right">2.776</td>
+<td align="right">3.58</td>
+<td align="right">3.03</td>
+<td align="right">191/192</td>
+<td align="right">6/48</td>
+<td align="right">343.896</td>
+</tr>
+<tr>
+<td>同上，60 秒后停止学习</td>
+<td align="right">4.151</td>
+<td align="right">5.70</td>
+<td align="right">5.73</td>
+<td align="right">142/192</td>
+<td align="right">0/48</td>
+<td align="right">343.867</td>
+</tr>
+<tr>
+<td>只持续学习车辆响应，不学后续代价</td>
+<td align="right">2.756</td>
+<td align="right">3.19</td>
+<td align="right">2.86</td>
+<td align="right">186/192</td>
+<td align="right">5/48</td>
+<td align="right">343.829</td>
+</tr>
+<tr>
+<td>持续学习，转向模型额外乘车速</td>
+<td align="right">2.927</td>
+<td align="right">4.00</td>
+<td align="right">3.41</td>
+<td align="right">190/192</td>
+<td align="right">4/48</td>
+<td align="right">343.854</td>
+</tr>
+<tr>
+<td>持续学习，整段搜索离散时长</td>
+<td align="right">2.877</td>
+<td align="right">3.97</td>
+<td align="right">3.35</td>
+<td align="right">187/192</td>
+<td align="right">1/48</td>
+<td align="right">343.904</td>
+</tr>
+</tbody></table></div>
+<p>均方根先按各趟的时间序列计算，再等权平均。第三、四弯转出也取逐弯均方根。完整掉头结束后观察 6 秒，末 1 秒的 6 个采样点全部在 ±5 cm 内算回带。加载持续达标要求第 6–20 秒的 71 个点全部在带。两者的起算时刻不同。</p>
+<ul>
+<li><strong>持续学习的收益主要来自软地。</strong> 与第 60 秒停止学习相比，全程误差在 39/48 对下降，平均作业时间只多 0.029 秒，约 0.009%。软地 24/24 对改善，5.33 降至 2.80 cm。硬地 15/24 对改善，2.98 降至 2.75 cm，另 9 对回退。四条原型路线分别改善 12、9、9、9 对，各 12 对。三个种子分别改善 15、11、13 对，各 16 对。路线与车辆参数、种子与延迟有绑定，不能当作 48 辆独立车辆。</li>
+<li><strong>转出和持续性要分开。</strong> 加载后的两弯合计，按方向分，左弯转出 4.46 降到 3.58 cm，右弯 6.97 降到 3.03 cm，各 48 个弯。持续学习组仍只有硬地 1/24、软地 5/24 趟在整个加载观察窗内达标。</li>
+<li><strong>尚无证据把主要收益归给强化学习的价值部分。</strong> 只持续学习动作响应与调速模型的方案全程均方根略低。加上后续代价学习后，只有 16/48 对误差更低，但多 5 个出口回带。两种方案都需要在线辨识，停止学习组也有开头 60 秒经验。</li>
+<li><strong>提速的代价很明显。</strong> 目标 2.0 m/s 时仍然各 48/48 完程，持续学习相对停更有 43/48 对改善，均方根为 4.28 与 6.30 cm，平均用时为 209.56 与 210.50 秒。持续学习组最差峰值 54.13 cm，回带 167/192，加载持续达标 0/48。不能用降速组的跟踪精度代替高速工况。</li>
+</ul>
+<p><a href="summary/matched.csv">全组配对、路线与种子</a> · <a href="summary/terrain.csv">按地面分组</a> · <a href="summary/lockfast_paired.csv">提速逐对记录</a></p>
+<h2 id="part5">5　学到响应和稳定跟踪相隔多久</h2>
+<p><img src="figures/learning.png" alt="不同地面下跟踪误差与下一拍预测误差"></p>
+<p>持续学习方案在冷启动后首次确认连续 1 秒进入 ±5 cm 的中位时间为 3.3 秒，48 趟中间两项分别为 16 和 17 次交互。它发生在初始直线段，两组此时仍运行相同策略，<strong>不能解释成 3.3 秒就学会了掉头</strong>。持续学习组每趟交互中位数为 1,707 次，实际用于响应更新的中位数为 1,706 次，形成价值样本的中位数为 1,695 次。</p>
+<p>加载后前 6 秒内，持续学习组 48/48 趟都曾连续 1 秒在带，停更组为 46/48。随后 6–20 秒，持续学习组累计 2,936/3,408 个采样点在带，只有 6/48 趟全窗在带。若允许更晚恢复，38/48 趟在 20 秒前能确认连续 1 秒在带并保持至窗末，仅这 38 趟的确认时间中位数为 16.6 秒、83 次交互。其余 10 趟在窗内未确认。这个指标用窗末回看，不能直接用于车上实时判断。<a href="summary/recovery.csv">逐趟恢复时间与更新次数</a></p>
+<p>加载后第 6–20 秒，软地下一拍横摆角速度预测误差从停更的 3.43 降至持续学习的 1.23 °/s，割台误差从 9.04 降至 2.95 cm。硬地预测误差从 0.96 降至 0.75 °/s，割台误差从 4.48 降至 3.63 cm。两组会选择不同动作，这些是闭环结果。按加载后 10–30 m 的同距离比较，全部 48 对均值也从 7.14 降至 3.35 cm。<a href="summary/event_history.csv">两秒分窗数据</a></p>
+<h2 id="part6">6　前进电流、转向时长和速度怎样耦合</h2>
+<p><img src="figures/probe.png" alt="不同车辆、运行时间、车速与转向时长的同状态对照"></p>
+<p>同样的归一化电流 0.45，三组模拟车辆运行到第 10 秒时分别为 1.27、1.40、1.52 m/s，第 160 秒时为 1.04、1.15、1.24 m/s。变化来自预设的泵漂移和车辆差异。0.45 没有对应毫安值，也不能直接解释成实车满量程的 45%。</p>
+<p>从同一仿真状态分别执行左转和继续直行，比较 5 秒后的航向差。中间车辆运行到第 10 秒，在初速度 0.95、1.40、1.87 m/s 下，左转 100 毫秒分别多转 7.07°、7.75°、8.10°，相对直行最多掉速 0.54、0.59、0.62 m/s。改成 200 毫秒则分别多转 9.55°、12.66°、14.07°。初速度随供油指令一起变化，各车速之间并未隔离泵工况。不能据此拟合实车通用比例。<a href="summary/locked_probe.csv">同状态汇总</a> · <a href="runs/probe_locked.csv">原始响应</a></p>
+<p>因此保留车速作为预测条件，允许最近的动作历史决定转向强度。移除预先乘在转向通道上的车速因子后，单侧锁止 45/48 对误差更低，均值由 2.93 降到 2.78 cm。渐进制动下同一批起点由 5.20 降至 2.70 cm，但后一组在 48 趟中没有检测到完全锁止。强制单侧锁止的结果应当单列。制动力加倍的敏感性试验由 3.94 降到 2.87 cm。全工况的 20 毫秒离散搜索没有进一步降低均方根。<a href="summary/extra_cases.csv">渐进制动</a> · <a href="summary/strong_cases.csv">加倍制动</a></p>
+<h2 id="part7">7　方向盘目标角还不能解决高速掉头</h2>
+<p><img src="figures/wheel.png" alt="轮式掉头、横偏和两级转角"></p>
+<p>上图是方向盘持续学习控制器的回退例。仿真中向左打方向盘记正，后轮反向偏转。相同的 +180° 目标由三次 60° 增量发出，5 秒后模拟后轮角在 −11.24° 至 −8.31° 之间。这里只是说明方向盘目标角和后轮角不能互换。方向盘目标上限 ±720°、每拍变化上限 60°、转向柱跟随、液压增益和滞后皆为待核实的假设。<a href="summary/probe.csv">单次动作记录</a> · <a href="runs/field/025/online.csv">案例原始轨迹</a></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>轮式目标与路线</th>
+<th align="right">持续学习响应和后续代价</th>
+<th align="right">同一控制器 60 秒后停止学习</th>
+<th>共同完程范围内的横偏均方根</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.2 m/s，连续四弯</td>
+<td align="right">21/24 完程</td>
+<td align="right">22/24 完程</td>
+<td>20 对，13.93 与 19.75 cm，持续学习 16 对更低</td>
+</tr>
+<tr>
+<td>2.0 m/s，连续四弯</td>
+<td align="right">0/24</td>
+<td align="right">0/24</td>
+<td>无共同完程，不能报全程均方根</td>
+</tr>
+<tr>
+<td>1.2 m/s，S 形及双移线</td>
+<td align="right">8/8</td>
+<td align="right">8/8</td>
+<td>2.93 与 2.94 cm</td>
+</tr>
+<tr>
+<td>2.0 m/s，S 形及双移线</td>
+<td align="right">8/8</td>
+<td align="right">8/8</td>
+<td>均为 8.83 cm，全程不足 60 秒</td>
+</tr>
+</tbody></table></div>
+<p>1.2 m/s 时，持续学习的全部 21 趟完程均值为 14.45 cm，所有计划出口中 30/96 回带。几何纯追踪完程 24/24，全程均方根 38.08 cm。需同时评价精度和完程。2.0 m/s 的 24 趟持续学习试验都在 29.2–32.8 秒内越界，尚未到达加载事件，且都触及方向盘角度上限。首弯开始时两种学习组仍完全相同，无法检验停更的影响。固定种子、只改附加延迟为 40、240、480 毫秒，1.2 m/s 分别完程 6/8、8/8、5/8，延迟本身不能解释所有失败。</p>
+<p><a href="../../../legacy_archive/fresh_path_following/identify_steering_actuator_from_test_data.m">历史转向辨识</a>的脚本把输入和输出标为期望与实际后轮角。日志中的目标角是否经过方向盘控制器、具体采样节点和时钟仍要核实。若原参数已经包含方向盘到车身的整段滞后，串接新增环节会重复计算。暂时不能把高速失败外推到真车。下一轮应先核对转向柱命令、方向盘实际运动和车身响应的时间关系，再检验当前速度下是否存在可行的掉头动作。<a href="summary/field_cases.csv">四弯</a> · <a href="summary/fast_cases.csv">提速</a> · <a href="summary/wheellane_cases.csv">缓弯</a> · <a href="summary/delay_cases.csv">延迟</a></p>
+<h2 id="part8">8　哪些论文可以同条件比较</h2>
+<p><strong>最接近履带实车接口的工作。</strong> 杨焕兵等在洪珠 4ULZ-110 马铃薯联合收获机上，用单边制动和转向电磁阀的通电时间修正偏差。原文给出了前馈、航向比例微分及横向偏差判断。水泥路与旱地直线路径试验速度为 0.55、0.83、1.11 m/s。0.55 m/s 田间收获的平均绝对横偏为 2.00 cm，最大绝对偏差为 5.10 cm。两项均不能直接与四弯的均方根排序。<a href="https://nyjxxb.ijournals.cn/jcsam/article/abstract/20241221">《农业机械学报》原文与试验结果</a> · <a href="https://nyjxxb.ijournals.cn/jcsam/article/pdf/20241221#page=5">转向控制与流程</a></p>
+<p><strong>可以借鉴的辨识实验。</strong> 水稻履带联合收获机的水田试验在 0.4–1.5 m/s 内测得 1.07–1.70 m 的转弯半径范围，并用最小二乘支持向量机辨识转向特征。值得对齐的量是实际车速、控制输入、车身转向响应三者的关系。<a href="https://www.sciencedirect.com/science/article/pii/S153751102100218X">Biosystems Engineering 原文</a></p>
+<p><strong>可以移植的对照方法。</strong> 差速履带农机论文比较了几何纯追踪、滑模和超螺旋滑模等方法，使用 S 形、双移线和 0.5、0.8、1.0 m/s 三档速度。该平台能把角速度请求转换成左右履带速度。本地使用其式（32）的控制结构，把角速度请求近似换为通电时长，没有复现作者对不同路线和速度的离线优化。<a href="https://www.mdpi.com/2077-0472/16/15/1589">Agriculture 原文第 4 节</a></p>
+<p><strong>怎样解释本地对照。</strong> 使用同一套单侧锁止仿真、90 m 自建参考线、20 毫秒网格、四组相同的车辆与起点。三种路线各三档速度，每种控制器共 36/36 趟完程。下表每格是 4 趟均值，只比较本机实现。直线报平均绝对横偏，曲线报均方根，单位均为 cm。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>路线和指标</th>
+<th align="right">速度 m/s</th>
+<th align="right">电流与转向时长联合规划，持续学习</th>
+<th align="right">车速补偿与航向比例微分适配</th>
+<th align="right">几何纯追踪</th>
+<th align="right">超螺旋滑模适配</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直线，平均绝对值</td>
+<td align="right">0.55</td>
+<td align="right">1.96</td>
+<td align="right">5.88</td>
+<td align="right">5.87</td>
+<td align="right">30.04</td>
+</tr>
+<tr>
+<td>直线，平均绝对值</td>
+<td align="right">0.83</td>
+<td align="right">1.99</td>
+<td align="right">5.28</td>
+<td align="right">7.72</td>
+<td align="right">39.74</td>
+</tr>
+<tr>
+<td>直线，平均绝对值</td>
+<td align="right">1.11</td>
+<td align="right">1.98</td>
+<td align="right">6.60</td>
+<td align="right">11.14</td>
+<td align="right">55.73</td>
+</tr>
+<tr>
+<td>S 形，均方根</td>
+<td align="right">0.50</td>
+<td align="right">1.64</td>
+<td align="right">20.51</td>
+<td align="right">51.48</td>
+<td align="right">50.13</td>
+</tr>
+<tr>
+<td>S 形，均方根</td>
+<td align="right">0.80</td>
+<td align="right">1.88</td>
+<td align="right">20.51</td>
+<td align="right">49.22</td>
+<td align="right">62.37</td>
+</tr>
+<tr>
+<td>S 形，均方根</td>
+<td align="right">1.00</td>
+<td align="right">2.09</td>
+<td align="right">21.20</td>
+<td align="right">48.64</td>
+<td align="right">74.11</td>
+</tr>
+<tr>
+<td>双移线，均方根</td>
+<td align="right">0.50</td>
+<td align="right">1.97</td>
+<td align="right">11.59</td>
+<td align="right">17.97</td>
+<td align="right">34.84</td>
+</tr>
+<tr>
+<td>双移线，均方根</td>
+<td align="right">0.80</td>
+<td align="right">2.19</td>
+<td align="right">10.93</td>
+<td align="right">18.91</td>
+<td align="right">47.54</td>
+</tr>
+<tr>
+<td>双移线，均方根</td>
+<td align="right">1.00</td>
+<td align="right">2.28</td>
+<td align="right">11.75</td>
+<td align="right">20.80</td>
+<td align="right">61.12</td>
+</tr>
+</tbody></table></div>
+<p>车速补偿与航向比例微分方法主要为直线设计，曲率前馈为本地添加。三种非学习控制均由独立比例积分环调前进电流，参数在渐进制动开发组统一搜索并固定。单侧锁止下没有再次整定，超螺旋滑模还受角速度到开关时长的近似转换影响。<strong>数值大说明当前移植方案不匹配，不能据此宣称超过论文算法。</strong> 若准备发表，应在同一执行器、同样调参预算下重新整定，分开报告论文原始输入、本地开关输入及接口转换误差。<a href="summary/locklit_cases.csv">同条件记录</a> · <a href="summary/literature_cases.csv">渐进制动对照</a> · <a href="summary/tuning.csv">开发组搜索</a></p>
+<p>同样的四弯单侧锁止条件下，固定转向响应预测规划完程 32/48，几何纯追踪 34/48，车速补偿与航向比例微分 48/48，超螺旋滑模适配 24/48。只在各自与持续学习均完程的起点上比较，横偏均方根依次为 28.83 对 2.68、52.95 对 2.69、27.08 对 2.78、76.23 对 2.73 cm。这里的固定预测器也采用独立调速，不能代替仅冻结联合规划器参数的消融对照。<a href="summary/matched.csv">共同完程配对</a></p>
+<p>前次提到的两项拖拉机研究也可借鉴试验设计。<a href="https://www.sciencedirect.com/science/article/pii/S2772375525000772">横坡干扰下的数据驱动管束模型预测控制</a>结合坡度估计与鲁棒预测，可对照<a href="https://www.mdpi.com/1424-8220/26/15/4940">综述列出的横坡变化</a>。<a href="https://doi.org/10.1016/j.biosystemseng.2024.04.009">含比例积分微分项的无模型自适应预测控制</a>包含联合仿真和硬件在环，可参考<a href="https://www.mdpi.com/2076-3417/16/22/11431">掉头试验综述</a>。尚未找到可直接复用的完整底盘参数、原始轨迹和作者代码，两项均未列入实跑排名。</p>
+<h2 id="part9">9　下一步先辨识什么</h2>
+<ol>
+<li>从正常作业记录识别命令真正持续多久。对齐前进电流、左右开关实际下发和释放时刻、操作接管、导航时间、位置、航向、车身速度。保留原时间戳，区分上层请求和底层确认。记录轮式方向盘目标角、下发时刻、零位和符号，有角度回读再加入。无需把带速或后轮角设为必需输入。</li>
+<li>在有可比历史的片段中，分别估计左、右动作在不同速度与上一次释放间隔下的生效概率、延迟、累计航向变化和速度损失。用留出的车辆、作业时段与动作序列检验。自然记录只支持其覆盖的动作，缺少短脉冲或换向样本时明确报告不可辨识区间。</li>
+<li>让规划器预测尚未响应的命令、机构的释放与下一次动作共同造成的车身变化。把最短有效时长、方向盘可达角度和车速纳入同一决策。先对比单独学习响应与加入后续代价，再用同一实际命令接口重建固定模型预测控制、移动窗估计加模型预测控制。保留硬地反例、速度上限、连续两弯和工时检验，不将路线、种子或载荷真值做成控制触发条件。</li>
+</ol>
+<h2 id="part10">总结</h2>
+<p>原动作与用户可用接口存在实质偏差。改用电流、开关时长和方向盘目标角后，履带持续学习的收益集中在加载转软地。最短有效动作足以改变结论，价值学习的额外收益仍待证明。硬地持续跟踪和轮式高速掉头尚未解决。这一轮最值得带到实车的是命令与导航共同记录的验证方法，所有绝对精度仍属仿真。</p>
+</body></html>

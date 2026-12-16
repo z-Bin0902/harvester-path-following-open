@@ -1,0 +1,7322 @@
+[
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0001",
+  "case": {
+   "id": "s969937_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.638239,
+    "length": 42.852991,
+    "rowSpacing": 3.018519,
+    "transitionLength": 3.125601
+   },
+   "tire": 1.044632,
+   "wn": 2.619107,
+   "zeta": 0.837533,
+   "loads": [
+    770,
+    1373,
+    1899,
+    1481
+   ],
+   "side_values": [
+    0,
+    0,
+    248,
+    -45,
+    -226,
+    -67,
+    0,
+    0
+   ],
+   "force_n": 2469,
+   "slow_phase": 4.042997,
+   "fast_phase": 3.909439,
+   "ey_m": 0.097177,
+   "heading_deg": 6.55199,
+   "seed": 225095450,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 225095450,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0002",
+  "case": {
+   "id": "s969937_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.283104,
+    "length": 43.689647,
+    "rowSpacing": 3.171301,
+    "transitionLength": 3.015002
+   },
+   "tire": 1.004501,
+   "wn": 2.570292,
+   "zeta": 0.545837,
+   "loads": [
+    325,
+    587,
+    660,
+    600
+   ],
+   "side_values": [
+    0,
+    0,
+    48,
+    19,
+    -85,
+    39,
+    0,
+    0
+   ],
+   "force_n": 2244,
+   "slow_phase": 5.519135,
+   "fast_phase": 5.256411,
+   "ey_m": 0.385757,
+   "heading_deg": 2.047741,
+   "seed": 71283692,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 71283692,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0003",
+  "case": {
+   "id": "s969937_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.485663,
+    "length": 47.99541,
+    "rowSpacing": 3.254215,
+    "transitionLength": 3.071485
+   },
+   "tire": 1.177003,
+   "wn": 1.976088,
+   "zeta": 0.544279,
+   "loads": [
+    387,
+    1638,
+    1684,
+    1866
+   ],
+   "side_values": [
+    0,
+    0,
+    -494,
+    -745,
+    193,
+    -205,
+    0,
+    0
+   ],
+   "force_n": 1060,
+   "slow_phase": 4.695607,
+   "fast_phase": 0.546682,
+   "ey_m": -0.001702,
+   "heading_deg": -4.108791,
+   "seed": 441938102,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 441938102,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s969937_r0004",
+  "case": {
+   "id": "s969937_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.262635,
+    "length": 49.365175,
+    "rowSpacing": 3.319302,
+    "transitionLength": 2.742222
+   },
+   "tire": 1.094271,
+   "wn": 2.093901,
+   "zeta": 0.704238,
+   "loads": [
+    451,
+    726,
+    1655,
+    1372
+   ],
+   "side_values": [
+    0,
+    0,
+    738,
+    -644,
+    -199,
+    688,
+    0,
+    0
+   ],
+   "force_n": 1326,
+   "slow_phase": 0.985298,
+   "fast_phase": 5.97859,
+   "ey_m": -0.114135,
+   "heading_deg": -2.367899,
+   "seed": 33072829,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 33072829,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0001",
+  "case": {
+   "id": "s1159217_r0001",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.506155,
+    "length": 35.96009,
+    "rowSpacing": 3.107018,
+    "transitionLength": 2.797451
+   },
+   "tire": 1.173583,
+   "wn": 1.626748,
+   "zeta": 0.748722,
+   "loads": [
+    119,
+    130,
+    2090,
+    1533
+   ],
+   "side_values": [
+    0,
+    0,
+    -479,
+    739,
+    496,
+    -135,
+    0,
+    0
+   ],
+   "force_n": 1542,
+   "slow_phase": 3.23951,
+   "fast_phase": 4.642042,
+   "ey_m": 0.295486,
+   "heading_deg": 3.555761,
+   "seed": 353469711,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 353469711,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0002",
+  "case": {
+   "id": "s1159217_r0002",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.688269,
+    "length": 40.814747,
+    "rowSpacing": 3.154618,
+    "transitionLength": 2.739607
+   },
+   "tire": 1.070711,
+   "wn": 2.416164,
+   "zeta": 0.823632,
+   "loads": [
+    910,
+    1071,
+    1951,
+    136
+   ],
+   "side_values": [
+    0,
+    0,
+    375,
+    443,
+    -143,
+    314,
+    0,
+    0
+   ],
+   "force_n": 1946,
+   "slow_phase": 6.005558,
+   "fast_phase": 0.341244,
+   "ey_m": -0.445184,
+   "heading_deg": 2.455752,
+   "seed": 226658731,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 226658731,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0003",
+  "case": {
+   "id": "s1159217_r0003",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.347615,
+    "length": 38.76642,
+    "rowSpacing": 3.362646,
+    "transitionLength": 2.957743
+   },
+   "tire": 1.109107,
+   "wn": 1.904873,
+   "zeta": 0.673018,
+   "loads": [
+    897,
+    1947,
+    2056,
+    1030
+   ],
+   "side_values": [
+    0,
+    0,
+    -201,
+    -146,
+    214,
+    -267,
+    0,
+    0
+   ],
+   "force_n": 2109,
+   "slow_phase": 4.387803,
+   "fast_phase": 2.568256,
+   "ey_m": 0.138477,
+   "heading_deg": -3.19506,
+   "seed": 202850524,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 202850524,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "fixed",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "mhe",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rl",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlhold",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200051,
+  "mode": "rlmodel",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "fixed",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "mhe",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rl",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlhold",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200069,
+  "mode": "rlmodel",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "fixed",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "mhe",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rl",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlhold",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ },
+ {
+  "scene": "s1159217_r0004",
+  "case": {
+   "id": "s1159217_r0004",
+   "turns": 2,
+   "geometry": {
+    "radius": 5.774834,
+    "length": 53.256336,
+    "rowSpacing": 3.074113,
+    "transitionLength": 2.982349
+   },
+   "tire": 1.033807,
+   "wn": 1.75342,
+   "zeta": 0.648905,
+   "loads": [
+    117,
+    623,
+    814,
+    1091
+   ],
+   "side_values": [
+    0,
+    0,
+    -67,
+    -40,
+    50,
+    -13,
+    0,
+    0
+   ],
+   "force_n": 2038,
+   "slow_phase": 0.089435,
+   "fast_phase": 2.675866,
+   "ey_m": -0.190279,
+   "heading_deg": 5.173356,
+   "seed": 233810868,
+   "path": "compound_omega",
+   "load_fraction": [
+    0,
+    0.3,
+    0.68,
+    1
+   ],
+   "side_fraction": [
+    0,
+    0.16,
+    0.23,
+    0.34,
+    0.49,
+    0.67,
+    0.81,
+    1
+   ],
+   "offset_deg": 0
+  },
+  "seed": 3200101,
+  "mode": "rlmodel",
+  "route": 233810868,
+  "cohort": "wheel",
+  "pattern": "wheel"
+ }
+]

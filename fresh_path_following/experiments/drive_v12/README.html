@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.14</header><h1>带速与转向联合规划的代码与复核</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">中文图文报告</a> · <a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.md">正文</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">逐条原始记录</a> · <a href="protocol.md">正式计划</a> · <a href="fork.md">首次分叉</a> · <a href="parts.md">拆分参数</a> · <a href="interaction.md">四组对照</a></p>
+<p>本目录为双履带研究入口。没有更改生产入口。主试验 720 趟，开发 80 趟，原起伏路线复查 48 趟，诊断 420 条。原始轨迹、日志保留在本机。外部校验只能核对仓库中的表、图与代码。运行时仍需同一工作副本中的 decision_v11、latent_v10 和先前的基础库。</p>
+<nav><a href="#part1">名称与实现</a><a href="#part2">核验与重算</a><a href="#part3">数据字典</a><a href="#part4">总结</a></nav><h2 id="part1">1　名称与实现</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>文件中的标识</th>
+<th>报告中的控制方式</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>linked</td>
+<td>带速与转向联合规划（持续学习）</td>
+<td>物理与学习两个模型共用平均带速计划和首个转向动作，对两拍转向需求的对数超额量取均方根生成速度参考</td>
+</tr>
+<tr>
+<td>freeze</td>
+<td>带速与转向联合规划（60 秒后停止学习）</td>
+<td>满 300 次交互后停止更新两路学习统计、价值和速度学习参数，保持物理估参、当前状态和按情境查询</td>
+</tr>
+<tr>
+<td>rl、rlhold</td>
+<td>独立强化学习转向（持续学习、60 秒后停止学习）</td>
+<td>直接执行模型和价值规划所得转向。先用随机小增益起步，未使用物理模型的转向提议</td>
+</tr>
+<tr>
+<td>mhe、fixed</td>
+<td>滚动估计转向参数、固定转向参数的模型预测控制</td>
+<td>同一个受限规划器，用最近十拍拟合横摆增益和偏置或保持参数不变</td>
+</tr>
+<tr>
+<td>separate</td>
+<td>目标恒为 2 m/s、带速独立调节</td>
+<td>同样使用双模型、滑移反馈和学习驱动预测，固定平均带速修正为零</td>
+</tr>
+<tr>
+<td>split</td>
+<td>预留转向余量、带速独立调节</td>
+<td>同主方案速度参考规则，固定平均带速修正为零</td>
+</tr>
+<tr>
+<td>kinematic</td>
+<td>仅保留带速对进度的影响</td>
+<td>保留平均带速对车速和路径进度的影响，取消带速到横向状态、转向到纵速的直接导数</td>
+</tr>
+<tr>
+<td>meanrisk</td>
+<td>按平均转向需求联合规划</td>
+<td>超额量取算术平均，缓和预减速</td>
+</tr>
+</tbody></table></div>
+<p><a href="trial12.m">仿真驱动</a>负责施加场景和噪声。轮式车未纳入本目录。学习支路基于<a href="../decision_v11/+joint11/Learner.m">转向响应学习</a>、<a href="../decision_v11/+joint11/Core.m">速度与价值规划</a>和<a href="../decision_v11/+joint11/identify.m">带情境的局部驱动响应</a>。快速修正逐拍计算，长期转向和速度回归每 10 个交互重新拟合。12 步价值目标最早第 40 个交互更新，以后每 10 个交互更新。五状态局部模型在每次双模型决策时按当前测量重新查询。</p>
+<p><a href="+drive12/Policy.m">控制器</a>起步 21 拍使用物理基线，同时学习。随后先在 2 m/s 做前瞻，调用<a href="+drive12/reference.m">转向余量与速度参考</a>，再形成名义序列。若局部增益固定且曲率随距离线性变化，转向变化需求近似随车速平方变化。对两拍净变化除以每拍可用的 0.105 m/s，取超过 1 的部分的半对数，按两模型近期可信度加权。15 个数的均方根记为 r，速度参考取 max(1.6, 2 exp(−r)) m/s。这是局部近似，不能保证下一拍一定可达。</p>
+<p><a href="+drive12/linearize.m">动力学线性化</a>利用滚动测量、实发指令和左右驱动误差的三种衰减记忆，预测横摆率、横向速度、实际带速半差、车速和实际平均带速。每个候选动作都能改变未来驱动记忆。<a href="+drive12/cost.m">跟踪代价</a>同时考虑速度引起的参考曲率与进度改变，按样本支持程度减小远期预测影响。<a href="+drive12/plan.m">求解器</a>中两条 16 步转向计划共用本拍，另有 10 步平均带速修正，共 41 个变量。相对比例积分调速器的修正和变化率受罚，当前没有独立的全程工时硬约束。左右命令等于平均带速减、加速度半差，平均带速范围 1.3–2.7 m/s，每拍变化不超过 0.09 m/s，半差绝对值不超过 1.05 m/s，每拍变化不超过 0.105 m/s。</p>
+<h2 id="part2">2　核验与重算</h2>
+<p>在本目录使用 Python 3.11 及以上版本，关闭优化模式。第一条不需要 MATLAB、科学计算库或本地原始轨迹。第二条增加本机原始轨迹、身份与散列校验。</p>
+<pre><code class="language-sh">python3 -B check.py
+python3 -B check.py --raw
+</code></pre>
+<p>重算需要 NumPy、SciPy、pandas、Matplotlib 和中文字体。建议复制源码到临时目录并链接本机记录，这样保留原始汇总。分段重算依赖相邻 decision_v11 中的原始记录。仅重放本轮而没有历史轨迹时，可给 audit12.py 加 --skip-history 跳过历史重算。</p>
+<pre><code class="language-sh">export P=&quot;$(cd ../.. &amp;&amp; pwd)&quot;
+here=&quot;$(pwd)&quot;
+work=&quot;$(mktemp -d)&quot;
+cp -R +drive12 +parts12 +both12 *.m *.py *.json *.sh *.css *.md *.mjs *.sha256 &quot;$work/&quot;
+cd &quot;$work&quot;
+mkdir -p figures summary
+ln -s &quot;$here/runs&quot; runs
+</code></pre>
+<p>若从零生成 MATLAB 记录，跳过最后一行软链接。使用本项目已有的 MATLAB、Optimization Toolbox、C++17 MEX 编译环境或本机编译缓存。可按实际位置设置 MATLAB_BIN。主分析只需要 bench 和 test，以下完整链包含开发和诊断。仅在新目录运行。dev 的早期实现等价于使用 2 m/s 常量，不走新增的预减速分支。dev 与 risk 清单是已见的小样本开发对照。用于生成诊断专用驱动的脚本为 fork12.py、separate12.py、interaction12.py，生成后的源码已随目录保存。</p>
+<pre><code class="language-sh">bash launch.sh bench 8
+bash launch.sh test 8
+bash launch.sh repeat 2
+bash launch.sh dev 4
+bash launch.sh risk 4
+bash fork.sh forks 5
+bash parts.sh parts 5
+bash both.sh combination 4
+</code></pre>
+<p>从原始轨迹重算汇总与图表。在已装 marked 的 Node.js 环境运行最后一步，可用 MARKED_PATH 指向本机的 marked.esm.js。结果正文对应归档的原始数据，重新运行的计时和文件散列会不同。</p>
+<pre><code class="language-sh">python3 -B audit12.py
+python3 -B exam12.py
+python3 -B aggregate.py
+python3 -B score_forks.py
+python3 -B score_forks.py --parts
+python3 -B score_forks.py --both
+python3 -B fig12.py
+python3 -B detail12.py
+python3 -B evidence12.py
+node render.mjs
+</code></pre>
+<p><a href="registration.sha256">主试验散列</a>在四个独立控制器已知完程数后、六个双模型控制器开始前生成。本机记录只用于复核，未做外部登记。三批诊断均在观察到结果后追加，分别使用 fork.sha256、parts.sha256 与 interaction.sha256。不能将同一批起点的多次分叉视为新的车辆。</p>
+<h2 id="part3">3　数据字典</h2>
+<ul>
+<li><a href="summary/cases.csv">每趟</a> 的 raw 为本目录相对路径。每趟的 trajectory.mat 与 outcome.json 位于 runs/批次/工况/路线/种子/控制器/。记录中的 trace 以 names 对应列顺序，位置、站距和横偏用 m，速度用 m/s，时间用 s。汇总表中的误差均为 cm。全程误差字段只对完程有值。切换后固定距离窗每 0.1 m 插值。跨趟比较不按轨迹长度加权。</li>
+<li><a href="summary/performance.csv">各组汇总</a> 中 cm 为六种方法共同完程的 36 趟。full_cm 用各自完程的样本，分母不等时不可直接排名。stable 在每趟表仅指首次切换。<a href="summary/events.csv">事件表</a>保留全部切换。<a href="summary/paired.csv">配对差值</a>中误差和时长均为左侧方法减对照，负数代表更小。time_pct 为各自用时差除以该起点对照用时再乘 100。<a href="summary/effects.csv">汇总</a>按工况、路线和种子拆开。</li>
+<li>drive 按 MATLAB 列号 1–8 是名义及最终平均带速、状态码、目标、迭代次数、上拍平均带速、基线和最终转向。9–18 为名义平均带速，19–28 为优化后平均带速，29–38 为样本杠杆值，39–48 为预测纵速，49–58 和 59–68 为计划变化方向上的纵速和横摆预测一阶变化，69–78 为混合纵速预测。choices 依次保留速度参考、物理模型可信度、15 个超额量和起始目标。可信度不等于实际转向权占比。</li>
+<li><a href="summary/predictions.csv">独立计算复核</a>在 432 趟双模型正式试验每趟取 35 个时点，从历史命令和测量重建局部响应及名义轨迹，再用非线性推进的中心差分校验所选方向上的预测导数。总计 15,120 个时点，对比浮点绝对容差 0.000003，加相对容差 0.00000002。它不验证真实车辆模型是否准确。</li>
+<li><a href="summary/learning.csv">固定动作测验</a>用独立测验轨迹，持续或停止学习的两种独立控制考查三维响应模型和预测车速，双模型方法考查五维驱动预测。只评估未来一秒的侧向位移，不能替代割台闭环成绩。测试动作固定平均带速 2 m/s，尚未覆盖所有纵向候选。</li>
+<li><a href="score_forks.py">分叉复核</a>逐点比较加载前缀、首次改变地面时的动作、下一拍响应和整段噪声。诊断只在仿真驱动中选择时刻。hold_drive 停止加驱动样本，hold_rl 停止强化学习和调速斜率更新，hold_mean 去掉平均带速优化，change_ref 改用均值。hold_fast、hold_slow、hold_slope、hold_value、hold_both 依次表示保留近期修正、长期转向映射、速度斜率、价值权重及两组转向参数。详情见<a href="summary/factorial.csv">四格对照</a>。</li>
+</ul>
+<h2 id="part4">总结</h2>
+<p>先查正式试验、共同完程精度与回带，再核对阶段误差、工时和分叉结果。原始控制器入口、既有记录与本次诊断分开保存。</p>
+</body></html>

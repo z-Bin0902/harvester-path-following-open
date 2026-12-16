@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复现实验 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　速度与角速度请求仿真　/　2026.12.15</header><h1>统一隐状态学习与控制　复核说明</h1>
+<p><a href="%E7%BB%93%E6%9E%9C%E6%8A%A5%E5%91%8A.html">图文报告</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">原始记录索引</a> · <a href="protocol.md">主试验方案</a> · <a href="supplement.md">补充试验</a> · <a href="summary/comparisons.csv">配对结果</a> · <a href="summary/future.csv">同状态预测</a></p>
+<p>本目录为独立仿真实验。上位机只收路径、目标作业速度、割台导航位置、航向、车身前进速度、自身上次发出的请求和本拍是否发送。每 0.2 秒发出一对车身前进速度和偏航角速度请求。所有控制器共用速度预瞄与反馈、同一初始低阶先验和物理限制，不接受任何车型标签。未修改工程默认控制器。</p>
+<nav><a href="#part1">控制器与代码对照</a><a href="#part2">状态和决策如何工作</a><a href="#part3">仿真假设与评分</a><a href="#part4">如何复跑</a><a href="#part5">总结</a></nav><h2 id="part1">控制器与代码对照</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>文件名中的标识</th>
+<th>中文名称与实现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>fixed</td>
+<td>固定参数模型预测控制。固定转向响应、速度一阶响应和割台等效距离，不更新参数或代价。始终用新测量反馈。</td>
+</tr>
+<tr>
+<td>window</td>
+<td>移动窗估计加模型预测控制。最近 20 次交互用带到达代价的最小二乘联合估计初始航向、速度、响应系数、偏置和等效距离。航向增量与累计航向共同约束，滚动规划，不学价值。</td>
+</tr>
+<tr>
+<td>online</td>
+<td>平滑响应与价值持续学习，前 4 秒沿用先验控制并采样，随后用拟合响应。</td>
+</tr>
+<tr>
+<td>adaptive</td>
+<td>平滑响应与价值持续学习，按证据调权。根据旧预测相对误差、请求激励和初步候选的回归方差调节转向模型。</td>
+</tr>
+<tr>
+<td>state</td>
+<td>隐状态响应与价值持续学习，按证据调权。与上一行的差异是允许用候选隐状态另行评价和选择转向计划。</td>
+</tr>
+<tr>
+<td>novalue</td>
+<td>隐状态响应持续学习，关闭后续价值学习，终端仍保留固定代价。</td>
+</tr>
+<tr>
+<td>freeze</td>
+<td>隐状态与价值学满 60 秒停更。完成 300 次交互后锁定学习参数和匹配评分，仍推进历史、隐状态和反馈，候选覆盖度仍会变化。</td>
+</tr>
+<tr>
+<td>gate4</td>
+<td>隐状态响应与价值持续学习。起步 4 秒沿用固定先验，之后使用拟合响应和离散响应证据。</td>
+</tr>
+<tr>
+<td>begin / after</td>
+<td>仅前 4 秒或仅 4 秒以后按证据调权，其他阶段遵循上一行。前期都记录可信度统计。</td>
+</tr>
+<tr>
+<td>checked</td>
+<td>隐状态预测先复核再参与规划。与固定 4 秒起用的隐状态方案共用算法，额外要求最近两秒滚动预测的历史成绩支持使用它。</td>
+</tr>
+</tbody></table></div>
+<p>固定和移动窗基线均为本实验上层接口的低阶物理实现。历史专用高阶底盘控制器没有直接迁入，原厂下层控制器没有实测标定。不能把这里的结果推广到所有物理控制器。上位控制没有独立执行器学习阶段。</p>
+<h2 id="part2">状态和决策如何工作</h2>
+<ul>
+<li><a href="public.hpp">接口</a>与<a href="core.cpp">平滑响应和规划</a>用 14 拍角速度请求、6 个归一化时延基函数和偏置表示平滑响应。最近车速、请求和转向幅值拟合纵向速度变化。航向增量及割台横向运动更新等效距离。平滑规划器用线性化的割台运动学优化 21 拍。速度调节器用路径曲率、变化率、行驶进度需求、测量速度和模型预估修正请求。速度范围 0.55–2.65 m/s，每拍最多改变 0.125 m/s。偏航角速度范围 ±0.415 rad/s，每拍最多改变 0.048 rad/s。</li>
+<li><a href="latent.hpp">隐状态</a>并行推进 261 个累积假设与 87 个滞回假设。累积量子为 0.100–0.360 rad，步长 0.001 rad。滞回启动幅值为 0.03–0.31 rad/s，释放比例 0.40、0.65、0.90。候选族参考了两种模拟响应，属于有结构的先验。下层标定、阀状态、真实延迟和真实开关值不参与。按偏航变化和速度损失匹配 4 种延迟。以最近 112 拍估计转向与掉速的 7 拍响应、自回归和速度项，递推正则保留稀疏转向经历。这是参数辨识和隐状态推断。</li>
+<li><a href="replan.cpp">规划器</a>以物理规划和上一拍计划为起点，为转向构造受限候选。每条候选按两种较可信的记忆分别推算 16 拍，比较割台横偏、航向、速度、平顺性和终端代价。期间把本拍速度请求视为常值，实走每拍重新计算速度。未做速度与转向全序列联合优化。只下发第一拍。平滑模型权重与间歇响应匹配权重处于两个步骤，均不代表接管概率。</li>
+<li><a href="math.hpp">强化学习部分</a>根据已发生的跟踪、航向和动作变化代价，用 12 步时间差分、折扣 0.975 和缓慢更新的目标参数拟合二次终端价值，影响规划。代价参数从零开始。响应回归本身不算强化学习。各趟独立初始化，起步有车速，不做跨趟训练。按证据调权时首拍等同先验，后续速度和等效距离可以先于转向权重更新。</li>
+<li><a href="validation.hpp">补充复核</a>复制预测开始时的模型，逐拍只注入实发请求，10 拍后用位移、航向和速度检验。以折扣均值减去考虑窗口重叠的波动惩罚决定参与。两个候选模型的分歧与惩罚都未做概率校准。这个检验仅覆盖实际走过的动作，没验证每条未来候选。</li>
+</ul>
+<h2 id="part3">仿真假设与评分</h2>
+<p><a href="plant.hpp">车辆与下层</a>和<a href="sim.cpp">试验循环</a>独立编译调用上位核心。后轮转向使用方向盘目标角和液压动态，差速履带用连续驱动，单侧制动用开关和保持。请求、下层寄存器、运输后的实际驱动和导航响应分别记录。首套下层在收到信号时累积请求，第二套有启停滞回，第三套含记忆泄漏、前速耦合和时间漂移。命令未更新时寄存器保持。速度、液压滞后、驱动力、坡度、滑移、载荷、换地条件和标定均有变化。轮式和履带物理参数随工况变化。使用现有工程两套物理仿真源文件生成计算内核。主路线命令延迟取 0.10、0.26、0.42 秒，追加路线各增加 0.04 秒，复核的新参数组再增加 0.05 秒。</p>
+<p>每条路线四次掉头，初速为目标速度的 82%。导航位置、航向和车速各自标准差 0.004 m、0.0014 rad、0.008 m/s。第三弯入口后 1.6 m 载荷由 200 kg 增到 2100 kg，硬地保持或同步转软地。每种主尺度每底盘 2 条原型 × 2 方向 × 3 种子 × 2 地面去向。软硬配对在加载前可以完全相同，早期 24 个起点至多 12 条不同历史。种子与物理参数和延迟组合变化，不能单独解释成噪声效应。</p>
+<p><a href="score.py">逐趟复算</a>以真实割台位置投影到参考线，左正右负。连续 6 拍横偏超过 2 m 或航向偏差超过 90° 判越界，另有超时、积分异常停止。未完程的全程均方根留空。回带在完整掉头结束后采样 6 秒，末 6 点须连续在 ±5 cm，包括区间两端，未到出口算失败。加载后第 6–20 秒共 71 点全部在带才算持续。第一次连续 1 秒或 5 秒的确认时间从起步或加载起算，最多观察 20 秒。有效转向经历采用保持请求绝对值至少 0.04 rad/s 的拍数作描述量，不作为控制规则。完整配对见<a href="aggregate.py">汇总程序</a>。</p>
+<h2 id="part4">如何复跑</h2>
+<p>在本目录中使用 Python 3、NumPy、pandas、Matplotlib、中文字体和支持 C++17 的 clang++。渲染网页另外需要 Node.js 和 marked，可用环境变量 MARKED_PATH 指向其模块文件。默认用项目相对路径，建设临时副本时可用 P 指向 fresh_path_following。已存在的轨迹文件默认跳过。需从零复跑时请使用单独副本，避免覆盖本地证据。</p>
+<pre><code class="language-sh">python3 -B build.py
+python3 -B run.py wide tight straight fast hold fresh alternate drift
+python3 -B supplement.py
+python3 -B score.py wide tight straight fast hold fresh alternate drift test_wide test_tight test_alternate test_drift new_fresh new_alternate new_drift
+python3 -B aggregate.py
+python3 -B diagnose.py
+python3 -B closed.py
+python3 -B figures.py
+python3 -B index.py
+node render.mjs
+python3 -B check.py --raw --docs --smoke
+</code></pre>
+<p><a href="design.py">试验清单生成</a>取相邻历史目录的起点描述，复跑可直接用已附清单。<a href="supplement.py">补充组生成与构建</a>把变更仅应用在构建目录。主试验 2,124 趟，补充试验 1,800 趟，其中部分是对照复演。另有 24 趟开发调试未计入。每种转换与路线有固定清单，同源条件不得当作独立车辆。散列用于本地复核，跨平台数值和随机数实现可能不同。只核查公开文件可执行 python3 -B check.py --docs。轨迹在本地 runs 目录，构建文件不进版本库。</p>
+<p><a href="fork.hpp">未来动作分叉</a>的六个方向与速度组合以斜坡趋向 −0.145、0、+0.145 rad/s 和目标速度 ±0.18 m/s，后续每拍发送，复制原有在途队列。以真实初始位姿为局部坐标原点，只比较相对运动。先在起点内平均 6 个分支，再等权平均。速度误差为末速绝对误差，等价于同一初速下掉速量的绝对误差。指标的三种时域来自同一组未来轨迹。</p>
+<p><a href="diagnose.py">计划分叉</a>与<a href="closed.py">闭环分叉</a>是看到结果后的机制诊断。复跑单侧制动的 120 趟，每 25 拍在距离终点超过 12 m 且复核允许的时刻复制。两支各 16 拍，误差不含初始点。前者保持当拍请求速度、照各自角速度计划执行。后者两支逐拍重算，允许组沿用复核，暂缓组持续用已学平滑模型和价值。噪声抽样相同。原闭环轨迹散列相同，分叉允许组对齐至原停止点。首拍转向差大于 0.000001 rad/s 的 5,597 对用于主表。未切换、未入选的时刻不在这个估计范围内。</p>
+<h2 id="part5">总结</h2>
+<p>先核对完程和共同分母，再区分运动预测、固定计划与逐拍闭环的证据。控制器学习的统计权重和时间不能直接解释为真实接管能力。</p>
+</body></html>

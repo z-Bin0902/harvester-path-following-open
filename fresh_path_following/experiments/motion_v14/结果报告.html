@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>统一的上位机控制与在线学习 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　速度与角速度请求仿真　/　2026.12.15</header><h1>一套只发速度与角速度的上位机，换底盘后多久能学会转向？</h1>
+<p><strong>同一学习核心已在三种模拟底盘上运行。</strong> 较缓的四弯中，起步 4 秒后，轮式和差速履带预测新动作的航向变化已有改善，单侧制动多数起点变差。持续学习带来的全程跟踪改善在前两种底盘能够重复。要达到三种底盘都能快速适应的目标，还需要解决离散转向、突变后的持续跟踪及急弯可行性。</p>
+<p><a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">本机轨迹索引</a> · <a href="README.html">实现与复算</a> · <a href="protocol.md">主试验</a> · <a href="supplement.md">补充对照</a> · <a href="summary/totals.csv">分组成绩</a> · <a href="summary/paired.csv">逐趟配对</a></p>
+<nav><a href="#part1">同一条作业路线</a><a href="#part2">控制器怎样学</a><a href="#part3">跟踪效果和作业效率</a><a href="#part4">四秒钟学到了什么</a><a href="#part5">下层保持上一条命令意味着什么</a><a href="#part6">为何相同的上层控制在单侧制动时困难更大</a><a href="#part7">哪些结论能跨工况重复</a><a href="#part8">下一步的核心问题</a><a href="#part9">总结</a></nav><h2 id="part1">1　同一条作业路线，三种实际响应</h2>
+<p>参考路径与导航 → 上位机结合历史命令和运动测量预测不同动作的结果 → 发期望前进速度和车身偏航角速度 → 底层保持最新收到的请求并按内部逻辑换算 → 车辆实际运动 → 用新测量更新学习核心。</p>
+<p>下面是同一条路线、同一个种子和同一附加延迟下的三个案例。每个底盘比较持续更新和学习 60 秒后停止更新。两种控制器在 60 秒以前完全一致。控制器依据割台横偏、航向和参考曲率规划未来运动，每次只下发一对请求。</p>
+<p><img src="figures/path.png" alt="等比例割台实走路线和分底盘误差"></p>
+<p>第三弯进入软地并加载。轮式和差速履带持续学习后偏差缩小，单侧制动仍频繁来回偏移。实际路径的横纵轴等比例，横偏图各用自己的纵轴。图中路线按三种底盘全程误差排名偏离各自中位数的总量最小选取，未按改善大小筛选。<a href="runs/wide/063/online.csv">轮式原始轨迹</a> · <a href="runs/wide/064/online.csv">差速履带</a> · <a href="runs/wide/065/online.csv">单侧制动</a></p>
+<p><strong>用户确认的约束。</strong> 上位机可把速度和角速度作为理想请求，下层收到新命令前保持上一条。履带没有可靠的左右带速反馈，轮式经方向盘和液压机构转向。没有可靠的实车转换程序或标定表。本次构造了可重复试验的假想转换，不能当成实车规律。早期仿真的两个正目标带速不能据此推断真实履带没有单侧制动。</p>
+<h2 id="part2">2　控制器怎样学，谁在起步时控制</h2>
+<ul>
+<li><strong>共同的低阶运动学基线。</strong> 用一个有滞后的单位转向增益和近似割台力臂起步。前 4 秒独占决策，同时记录 20 次运动响应。对照组可全程只用它，不更新模型。</li>
+<li><strong>持续在线学习的速度与角速度控制器。</strong> 每趟重新初始化。用最近的实发请求、位置、航向和车速学习转向响应、车速变化和等效力臂。另用 12 步跟踪代价及自举目标学习后续代价。第 4 秒起，用学到的模型滚动预测，速度环依据误差及曲率调节速度，规划器受约束地选择角速度序列。预测窗口 4.2 秒。价值只用于角速度规划的终端代价。</li>
+<li><strong>停止学习的对照。</strong> 分别在第 4、12 或 60 秒固定学习参数，对应 20、60、300 次交互。导航、历史输入、速度反馈和滚动决策保持工作。</li>
+<li><strong>只持续学习车辆响应的控制器。</strong> 同样学习转向与车速响应，关闭终端价值学习。另设从首拍就使用学习模型的对照，检验基线起步的影响。</li>
+</ul>
+<p>没有独立的执行器学习模块。控制器不读底盘标签、履带速度、后轮角、方向盘角、压力、土壤、载荷或延迟真值。上位机的控制先验、模型结构与参数跨车型不变。模拟器在接口之后保留不同转换、车辆和地面模型。当前研究核心由物理先验起步，用在线辨识加价值学习做决策，未接入旧版两支路仲裁器。</p>
+<h2 id="part3">3　跟踪效果和作业效率</h2>
+<p>每种底盘用 2 条原型路线及镜像、3 个种子和 2 种加载条件，共 24 个配对起点，四次掉头。第一弯从 5.6 m 开始，第三弯入口过 1.6 m 后，载荷由 200 增至 2,100 kg。硬地组保持硬地，软地组同时换地。这里将原型路线等比例放大 1.5 倍以降低曲率，原尺度结果在后文单列。作业速度目标为 1.2 m/s，真正速度由底盘响应决定。</p>
+<p><img src="figures/performance.png" alt="三种底盘控制器性能对比"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>持续学习与 60 秒停更，均为 24 对共同完程</th>
+<th align="right">全程均方根 cm</th>
+<th align="right">持续学习更准</th>
+<th align="right">第三弯转出 cm</th>
+<th align="right">第四弯转出 cm</th>
+<th align="right">回带次数，各 96</th>
+<th align="right">平均用时 s</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后轮转向轮式</td>
+<td align="right">4.36 / 8.57</td>
+<td align="right">24/24</td>
+<td align="right">7.82 / 14.10</td>
+<td align="right">5.83 / 12.33</td>
+<td align="right">96 / 61</td>
+<td align="right">455.46 / 460.61</td>
+</tr>
+<tr>
+<td>差速双履带</td>
+<td align="right">3.71 / 8.81</td>
+<td align="right">24/24</td>
+<td align="right">7.10 / 13.45</td>
+<td align="right">4.53 / 13.09</td>
+<td align="right">84 / 72</td>
+<td align="right">451.78 / 457.81</td>
+</tr>
+<tr>
+<td>单侧制动双履带</td>
+<td align="right">18.85 / 18.84</td>
+<td align="right">11/24</td>
+<td align="right">15.97 / 18.80</td>
+<td align="right">15.90 / 18.06</td>
+<td align="right">5 / 3</td>
+<td align="right">524.85 / 524.83</td>
+</tr>
+</tbody></table></div>
+<p>每格左边为持续学习，右边为 60 秒停更。三种底盘的持续学习组用时分别变化 −1.12%、−1.32%、+0.003%。横偏均方根先按各趟时间序列算，再跨起点等权平均。完整掉头结束后观察 6 秒，末 1 秒六个采样点全部在 ±5 cm 内计回带。未到达的出口算失败。<a href="summary/wide_cases.csv">逐趟</a> · <a href="summary/wide_turns.csv">逐弯</a></p>
+<p><strong>路线、种子和地面。</strong> 轮式和差速履带在两条原型路线各 12/12、三个种子各 8/8 对都改善。单侧制动在两条路上分别改善 7/12、4/12，三个种子分别为 3/8、4/8、4/8。硬地仅 1/12，平均由 17.90 升到 19.77 cm，软地 10/12，由 19.78 降到 17.93 cm。没有跨条件一致的净收益。<a href="summary/comparisons.csv">配对检验</a> · <a href="summary/soil.csv">分地面</a></p>
+<p><strong>基线与价值消融。</strong> 从不学习的固定模型，轮式完程 20/24，差速和单侧制动各 24/24。共同完程的起点上，持续学习与固定模型的全程误差依次为 4.32 对 16.89、3.71 对 10.28、18.85 对 23.17 cm。只学响应、不学后续代价时均完程，误差为 4.35、3.73、18.99 cm。加入价值后分别有 3、24、14 对改善，各 24 对，幅度不足以证明价值学习带来普遍收益。该固定模型基线不是传统完整车辆模型预测控制的复现。</p>
+<p><strong>全程均值不能代表加载后的稳定性。</strong> 加载后第 6–20 秒的 71 个采样点全部保持在 ±5 cm 以内，持续学习组分别只有 0/24、8/24、0/24 趟。三组最大绝对横偏为 45.04、33.16、177.72 cm，实际速度范围为 0.83–1.41、0.81–1.54、0.04–2.09 m/s。单侧制动的 6–20 秒均方根甚至从停更组 17.61 升到 37.05 cm，需要单独报告。<a href="runs/wide/068/online.csv">单侧制动最大偏差记录</a></p>
+<h2 id="part4">4　四秒钟学到了什么</h2>
+<p>从每趟持续学习控制器的真实仿真状态复制车辆、内部记忆和延迟队列。左转、直行、右转各配加速和减速，一共六条未来命令。初始模型和当时的学习模型在同一起点预测相同的请求序列。每条预测持续 2 秒，分叉数据不回写学习器。</p>
+<p><img src="figures/learning.png" alt="不同学习时间的新动作预测"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>底盘</th>
+<th align="right">第 4 秒，20 次交互</th>
+<th align="right">改善起点</th>
+<th align="right">第 16 秒，80 次交互</th>
+<th align="right">改善起点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>后轮转向轮式</td>
+<td align="right">3.65° → 3.11°</td>
+<td align="right">22/24</td>
+<td align="right">4.72° → 2.33°</td>
+<td align="right">22/24</td>
+</tr>
+<tr>
+<td>差速双履带</td>
+<td align="right">1.05° → 0.77°</td>
+<td align="right">18/24</td>
+<td align="right">1.80° → 0.52°</td>
+<td align="right">24/24</td>
+</tr>
+<tr>
+<td>单侧制动双履带</td>
+<td align="right">3.25° → 5.42°</td>
+<td align="right">2/24</td>
+<td align="right">3.79° → 4.41°</td>
+<td align="right">10/24</td>
+</tr>
+</tbody></table></div>
+<p>箭头从初始模型指向学习模型，指标是 2 秒后累计航向变化的平均绝对预测误差。每个起点先平均六个动作。各时间点所处状态不同，应比较同一列内的配对。4 秒时，对未来车速序列的均方根预测误差分别从 0.050 到 0.085、0.097 到 0.060、0.308 到 0.352 m/s。此时学习带来的改善主要体现在轮式与差速的转向预测。<a href="summary/future.csv">所有时间点</a> · <a href="summary/wide_forks.csv">每个起点</a></p>
+<p><strong>时间和有效经验有区别。</strong> 把首次转弯推迟到 42 m，在配对的 12 个起点上，第 16 秒时轮式预测误差从初始 3.33° 降为 2.85°，先进入弯道的对应组从 4.72° 降至 2.33°。差速履带的两项分别是 1.09° 到 0.86°，1.80° 到 0.52°。路径改变还改变了测试时的状态，由此不能单独估计转向激励的因果效应。<a href="summary/lead_in.csv">短直线和长直线配对</a></p>
+<p><strong>起步兜底的边界。</strong> 有基线起步时，宽弯 72/72 趟完成前 4 秒，三组起步最大横偏分别为 16.21、12.65、43.26 cm。首拍就使用更新模型分别为 20.69、12.65、49.99 cm。两者的初始预测相同，差异从新数据进入后开始。起步时已具有目标速度的 82%，未测试静止启动、侧翻或实车安全。4 秒是实验切换时间，尚未得到跨底盘统一接管时刻。</p>
+<h2 id="part5">5　下层保持上一条命令意味着什么</h2>
+<p><img src="figures/hold.png" alt="寄存器命令与车身响应"></p>
+<p>例中 43.0 秒发出 1.620 m/s 和 +0.155 rad/s。43.2、43.4 秒没有发送新命令，两个请求与底层左转状态持续保持，43.6 秒新指令到达后才切换。该例队列延迟为 0.1 秒。车身速度和角速度在保持期间仍然变化。<a href="runs/hold/002/online.csv">原始记录</a></p>
+<p>持续学习组每底盘 12 个起点，分别出现 1,828、1,812、2,103 拍未发新命令。单侧制动有 224 拍原开关仍处于转向状态。核对每拍寄存器、队列与锁止时长，均符合保持规则。相同起点与连续发送相比，轮式 4.40 → 4.53 cm，差速 3.68 → 3.68 cm，单侧制动 18.74 → 20.48 cm。上位机知道自己的发送时刻，此处未模拟它不知情的通信丢包。上位机没有输出毫秒时长。<a href="summary/hold_cases.csv">逐趟核查</a></p>
+<h2 id="part6">6　为何相同的上层控制在单侧制动时困难更大</h2>
+<p>第一套转换会累计角速度请求，达到一定量才转为一侧制动，并保留余量。第二套依据请求幅值及原开关状态决定开关，两套都保持到下一指令。上位机不能直接看到余量、阀状态或待生效的制动。相同的请求值可能对应直行、转向或延迟后的持续转向。</p>
+<p><img src="figures/mapping.png" alt="仅替换速度或开关转换的分叉"></p>
+<p>在同一状态、同一历史、同一未来请求下，只在底层把速度输入缩小 8%，2 秒后的航向变化平均相差 0.23°。只替换开关转换则相差 9.75°。原尺度急弯和追加较缓路线分别为 10.06°、8.92°。每组 24 个起点 × 6 个时间点 × 6 条动作序列，共 864 组配对。两种干预强度并不等价，这些数值证明本次转换假设能显著改变结果，不能用来标定实车或断言所有速度标定误差都不重要。<a href="summary/isolate.csv">单因素分叉数据</a></p>
+<p><strong>用历史预测表现调整信任度的追加试验。</strong> 只利用已结束的测量，评估初始与学习模型对最近 1、5、10 拍累计航向的预测偏差，按在线拟合系数混合转向预测。单侧制动原宽弯均方根 18.85 降至 17.87 cm，但回带从 5/96 降到 4/96。急弯均方根从 17.68 降到 16.94 cm，回带从 2/96 升到 13/96。追加路线更换转换后完程由 22 增至 24 趟，但共同完程的 22 对误差由 36.89 升至 37.01 cm，工时增加 1.06%。轮式宽弯也略回退。保留该实验，不将这个系数当成通用接管规则。</p>
+<h2 id="part7">7　哪些结论能跨工况重复</h2>
+<ul>
+<li><strong>原尺度急弯。</strong> 持续学习依次完程 21/24、24/24、24/24。轮式 3 趟都在第三弯加载后越界。轮式以 60 秒停更为对照，共同完程 20 对，持续学习与停更为 18.22 和 18.04 cm，未重复宽弯优势。差速为 4.82 和 9.85 cm，单侧制动为 17.68 和 18.22 cm。三种持续学习方案的出口回带分别为 36、80、2 次，各 96 个。<a href="summary/tight_cases.csv">急弯记录</a></li>
+<li><strong>新路线和新转换。</strong> 追加两条原型及镜像、更换车辆参数、种子、延迟和相位。第一套转换下，轮式与差速持续学习相对 60 秒停更分别为 4.36 对 8.29、3.76 对 8.89 cm，均为 24/24 对改善。第二套转换下分别是 4.68 对 8.98、4.12 对 9.78 cm，也均为 24/24 对改善。单侧制动在第一套仅 8/24 对改善，第二套在共同完程的 22 对中有 21 对改善，但持续学习完程 22/24，停更为 24/24，且前者共同完程用时增加 1.01%。<a href="summary/fresh_cases.csv">第一套</a> · <a href="summary/alternate_cases.csv">第二套</a></li>
+<li><strong>提速到 2.0 m/s。</strong> 每种 12 趟较缓路线均完程，均方根分别为 11.66、5.73、21.94 cm，回带 27、40、1 次，各 48 个。目标速度提高并不保证实际速度或作业精度。<a href="summary/fast_cases.csv">提速试验</a></li>
+</ul>
+<h2 id="part8">8　下一步的核心问题</h2>
+<p>当前输入输出模型将最近的角速度请求作平滑加权，能学到某些低阶延迟响应，却容易把“当前没转、过一会儿突然转”平均成“每拍都稍微转”。同状态分叉说明转换差异足以影响结论。模型缺少对运动模式和未完成响应的记忆，是下一步要检验的解释，尚未证明是唯一原因。</p>
+<ol>
+<li>保留速度和角速度接口，在一个共享响应模型内，从请求历史、速度变化、航向增量和割台移动估计隐状态。让模型能表达短时无响应、连续转向和离散转向多种可能。不得按车型选择学习器，也不要读开关真值。</li>
+<li>先在完全相同的未来命令上比较 0.2、1、2 秒的累计转角、掉速与割台位移，确认改善来自可验证的预测能力。再用已有轨迹对比不同经验预算，分别保留直行、转弯、反向和加载后的数据。</li>
+<li>以候选动作附近的历史证据和多步预测不确定性决定学习模型能参与多少。保留低阶基线，验证冷启动、正常跟踪、恢复阶段和无可行动作时的边界。不能从单次成功直接得出实车保护保证。</li>
+<li>在统一的上位机指令接口上补齐固定物理模型预测控制、移动窗估计加模型预测控制等对照。把响应辨识的增益和价值学习增益分开。记录首次持续达标的秒数、交互、转向经历，连同未达标起点及工时一起报告。</li>
+</ol>
+<h2 id="part9">总结</h2>
+<p>现有证据支持保留统一上位机接口及持续在线学习。轮式和差速履带几秒内已能改善部分转向预测，单侧制动尚未实现可靠的快速适应。能预测、能完成、能全程保持精度是三项独立检验。当前只验证了若干模拟底盘和自建底层转换，未进行实车标定或部署。</p>
+</body></html>

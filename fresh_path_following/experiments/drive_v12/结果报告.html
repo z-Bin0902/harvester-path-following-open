@@ -1,0 +1,328 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>带速与转向联合规划 · 收获机路径跟踪</title><style>
+:root{color-scheme:light}
+body{font:17px/1.79 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0 auto;padding:32px 4.5vw 56px;max-width:1120px;color:#20384d;background:#fff;font-variant-numeric:tabular-nums}
+header{color:#006d6a;letter-spacing:.025em;font-weight:650;font-size:15px;margin-bottom:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;margin-bottom:30px}
+a{color:#0b6286;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#9d4216}
+h1,h2,h3{font-weight:660;line-height:1.39;color:#17304b;text-wrap:balance}
+h1{font-size:clamp(24px,3.2vw,35px)}h2{font-size:clamp(21px,2.55vw,26px);border-top:2px solid #c5dbe3;margin:44px 0 18px;padding-top:21px;scroll-margin-top:12px}
+h3{font-size:20px;margin:28px 0 14px}
+p,li{margin:12px 0;overflow-wrap:anywhere}strong{color:#075b5c;font-weight:650}
+ul,ol{padding-left:28px}li::marker{color:#007574;font-weight:650}
+.grid{overflow-x:auto;width:100%;margin:22px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55}
+th,td{border-bottom:1px solid #d6e3ec;text-align:left;padding:10px 13px;vertical-align:top;min-width:55px}
+th{background:#e8f1f4;color:#123851;font-weight:640}
+tr:hover td{background:#f4f8fb}td:first-child{min-width:86px}table.wide td{min-width:200px}table.wide td:nth-child(2){min-width:300px}
+h1+p{font-size:18px}main img{display:block;width:100%;height:auto}
+small{color:#597287;font-size:14px}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;background:#eff5f8;border-radius:3px;padding:2px}
+@media print{body{font-size:11pt}nav{display:none}.grid{overflow:visible}th,td{font-size:9pt;min-width:0!important;padding:5px}img,tr{break-inside:avoid}h2,h3{break-after:avoid}}
+img{display:block;width:100%;height:auto}pre{overflow:auto;background:#eff5f8;padding:16px}table td:not(:first-child){white-space:nowrap;text-align:right}table th:not(:first-child){text-align:right}
+table{font-variant-numeric:tabular-nums}
+td:first-child{white-space:normal} .grid{scrollbar-width:thin} h1+ p{padding:12px 18px;background:#eef7f4;border-left:4px solid #008577}blockquote{margin:15px 0;padding:6px 16px;border-left:3px solid #177974;background:#eef7f6} nav{border-block:1px solid #d8e4e8;padding:12px 0;font-size:15px} details{padding:.6em 0;border-bottom:1px solid #d8e4e8} summary{cursor:pointer;color:#075b5c;font-weight:600}code{word-break:break-word} .raw{font-size:15px}
+</style></head><body><header>收获机路径跟踪　/　双履带仿真　/　2026.12.14</header><h1>双履带收获机怎样在载荷变化时同时控速和转向</h1>
+<p><strong>持续学习值得保留。</strong> 72 个新起点上，让同一套带速与转向联合规划控制器在开车满 60 秒后继续学习，全部 72 对的割台横偏均方根误差都下降，均值由 2.2920 降至 0.8455 cm。给转向留出调整时间后，平坦和起伏硬地加载各 12/12 趟持续达标。与同样持续学习、目标固定在 2 m/s 的双模型控制相比，工时增加 1.88%，右转出略有回退。保留为研究方案。</p>
+<p><a href="README.html">复现与字段</a> · <a href="%E8%AE%B0%E5%BD%95%E7%B4%A2%E5%BC%95.html">每一趟的原始轨迹</a> · <a href="protocol.md">试验计划</a> · <a href="summary/cases.csv">每趟成绩</a> · <a href="summary/turns.csv">每个弯</a> · <a href="summary/events.csv">每次载荷或地面变化</a></p>
+<nav><a href="#part1">每个控制器具体做什么</a><a href="#part2">先看割台实际轨迹与误差</a><a href="#part3">同一批起点怎样比较</a><a href="#part4">同时规划带速和转向</a><a href="#part5">学会新地面的响应需要多久</a><a href="#part6">一趟偏出 38.8 cm 的原因</a><a href="#part7">论文中的仿真误差通常是多少</a><a href="#part8">证据边界和计算开销</a><a href="#part9">总结</a></nav><h2 id="part1">1　每个控制器具体做什么</h2>
+<p>图表用“谁决定转向、谁决定速度、何时停止学习”区分方法。所有方法使用相同的双履带车辆、起点、测量噪声序列、控制周期与动作约束。每趟独立初始化，关闭主动微探测。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>图例中的名称</th>
+<th>谁决定转向</th>
+<th>谁决定带速</th>
+<th>学习期间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带速与转向联合规划（持续学习）</td>
+<td>物理模型和强化学习模型共同预测，要求第一步转向一致</td>
+<td>同一次优化决定两履带平均速度和速度半差</td>
+<td>全程更新响应、驱动记忆、价值与车速估计</td>
+</tr>
+<tr>
+<td>带速与转向联合规划（60 秒后停止学习）</td>
+<td>同上，继续用实测状态查询已有知识</td>
+<td>与上一行相同</td>
+<td>完成 300 次交互后固定学习参数和新样本写入，物理支路继续估参</td>
+</tr>
+<tr>
+<td>独立强化学习转向（持续学习）</td>
+<td>仅由在线学到的转向响应、后续代价和车速预测规划</td>
+<td>独立比例积分调速，目标 2 m/s</td>
+<td>从首拍独立控制，持续更新</td>
+</tr>
+<tr>
+<td>独立强化学习转向（60 秒后停止学习）</td>
+<td>同上，60 秒后仍查询已有模型</td>
+<td>同上</td>
+<td>前 300 次交互学习，之后停止更新</td>
+</tr>
+<tr>
+<td>滚动估计转向参数的模型预测控制</td>
+<td>用最近 10 拍估计横摆增益和偏置，再预测受约束的转向</td>
+<td>独立调速，目标 2 m/s</td>
+<td>物理参数持续估计，无强化学习</td>
+</tr>
+<tr>
+<td>固定转向参数的模型预测控制</td>
+<td>使用固定的横摆增益 0.85 和偏置 0 预测转向</td>
+<td>独立调速，目标 2 m/s</td>
+<td>没有参数更新</td>
+</tr>
+</tbody></table></div>
+<p>“独立强化学习转向”才代表单独让学习器开车。联合规划包含物理模型、学习模型、滑移反馈和主动调速。停止学习对照保留前 60 秒经验。整个更新包的收益不能归给价值函数一项。</p>
+<h2 id="part2">2　先看割台实际轨迹与误差</h2>
+<p><img src="figures/path.png" alt="平坦硬地第 3 和 4 弯，真实割台位置和横偏"></p>
+<p>上下图的横向误差均按仿真器的割台实际位置计算，单位为 cm。XY 图保持相同比例。下方曲线按路径里程对齐，车辆左偏为正。示例取预先排列的第一个短程路线与种子。<a href="runs/test/hard/r25000387/4511083/linked/trajectory.mat">加载后两弯原始记录</a></p>
+<p><img src="figures/bends.png" alt="镜像长路第 19 和 20 弯，实际轨迹和带符号误差"></p>
+<p>镜像长路同样取第一个路线与种子。蓝虚线的控制器已停止学习，在软地上能完程，但在两弯之间仍有持续偏差。另三种方法都在持续学习，转出放大图可辨认它们的细小差别。<a href="runs/test/mirror/r26002560/4511083/linked/trajectory.mat">末次软地原始记录</a></p>
+<h2 id="part3">3　同一批起点怎样比较</h2>
+<p><img src="figures/performance.png" alt="六种控制方式完程数与共同完程误差"></p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>控制方式</th>
+<th align="right">完程 / 72 趟</th>
+<th align="right">回带 / 816 个计划出口</th>
+<th align="right">共同 36 趟均方根（cm）</th>
+<th align="right">共同 36 趟每趟峰值的平均（cm）</th>
+<th align="right">共同 36 趟用时（s/趟）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带速与转向联合规划（持续学习）</td>
+<td align="right">72</td>
+<td align="right">816</td>
+<td align="right">0.908</td>
+<td align="right">13.02</td>
+<td align="right">346.88</td>
+</tr>
+<tr>
+<td>带速与转向联合规划（60 秒后停止学习）</td>
+<td align="right">72</td>
+<td align="right">816</td>
+<td align="right">1.918</td>
+<td align="right">23.06</td>
+<td align="right">347.07</td>
+</tr>
+<tr>
+<td>独立强化学习转向（持续学习）</td>
+<td align="right">45</td>
+<td align="right">345</td>
+<td align="right">3.912</td>
+<td align="right">23.76</td>
+<td align="right">337.93</td>
+</tr>
+<tr>
+<td>独立强化学习转向（60 秒后停止学习）</td>
+<td align="right">46</td>
+<td align="right">345</td>
+<td align="right">4.452</td>
+<td align="right">25.12</td>
+<td align="right">337.99</td>
+</tr>
+<tr>
+<td>滚动估计转向参数的模型预测控制</td>
+<td align="right">36</td>
+<td align="right">288</td>
+<td align="right">6.734</td>
+<td align="right">51.30</td>
+<td align="right">339.23</td>
+</tr>
+<tr>
+<td>固定转向参数的模型预测控制</td>
+<td align="right">39</td>
+<td align="right">295</td>
+<td align="right">13.578</td>
+<td align="right">45.79</td>
+<td align="right">341.41</td>
+</tr>
+</tbody></table></div>
+<p><strong>共同 36 趟只覆盖平坦硬地、起伏硬地和混合地块各 12 趟。</strong> 软地和 22 弯长路没有六种方法全部完成的起点。完整掉头后观察 6 秒，窗末连续 6 个采样点都在 ±5 cm 内才算回带。没到达的出口保留在分母。全部未完程均因脱离路径提前结束。全程误差只对完整轨迹计算，先按每趟等时间采样取均方根，再对各趟等权平均。</p>
+<ul>
+<li>只比较两种联合规划的学习方式，72/72 对都完程并改善。全程 2.2920 降到 0.8455 cm，下降 63.1%。全程用时 642.16 和 639.92 秒，配对平均变化 −0.23%。8 个路线编号的平均值均改善，三个种子各 24/24 对都改善。</li>
+<li>只比较独立强化学习转向，45 趟共同完程，持续学习在 43/45 对误差更小，均值从 10.728 降到 9.439 cm。持续学习少完成一趟。原向长路只完成 0/12 趟，镜像长路完成 3/12 趟。</li>
+<li>联合规划持续学习的 72 趟中，直行、完整掉头、转出均值依次为 0.773、0.919、0.601 cm。每趟最大绝对横偏的平均为 13.37 cm，最大单点为 38.80 cm。230,444 个采样点里有 742 个超过 ±5 cm。及时回带也可能伴随较大的瞬时偏离。</li>
+</ul>
+<p><a href="summary/common.csv">共同完程清单</a> · <a href="summary/performance.csv">十种方式汇总</a> · <a href="summary/cohorts.csv">分组</a> · <a href="summary/paired.csv">逐对差值</a> · <a href="summary/effects.csv">各路线和种子</a></p>
+<h2 id="part4">4　同时规划带速和转向，收益来自哪里</h2>
+<p>连续两弯可能出现相同的矛盾。车身继续前进，参考曲率在变化，左右履带却来不及建立所需速度差。车速越高，每拍推进越远。若延迟一拍，余下的动作幅度可能无法及时纠偏。用单独调速器追赶 2 m/s 会忽略这种约束。</p>
+<p>主方案先估计若错过一次调整，下一拍能否追上计划。对未来 15 组两拍转向需求，按可用单拍变化量归一化，汇总超出部分的对数比，连续生成 1.6–2.0 m/s 的速度参考。随后把实际带速滞后、车速、参考曲率位置、左右驱动记忆和横向响应放入同一轮规划。平均带速允许偏离独立调速器的建议。每 0.2 秒只下发第一对命令。控制器不读取土壤、载荷、真实驱动力或弯号。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>使用相同学习支路的控制方式</th>
+<th align="right">全程均方根，72 趟（cm）</th>
+<th align="right">平坦硬地达标 /12</th>
+<th align="right">起伏达标 /12</th>
+<th align="right">软地首 6 秒（cm）</th>
+<th align="right">72 趟用时均值（s/趟）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标保持 2 m/s，带速独立调节</td>
+<td align="right">1.0917</td>
+<td align="right">7</td>
+<td align="right">2</td>
+<td align="right">4.161</td>
+<td align="right">627.97</td>
+</tr>
+<tr>
+<td>预留转向余量，带速独立调节</td>
+<td align="right">0.8870</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">2.645</td>
+<td align="right">639.96</td>
+</tr>
+<tr>
+<td>预留转向余量，带速与转向联合规划</td>
+<td align="right">0.8455</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">2.627</td>
+<td align="right">639.92</td>
+</tr>
+<tr>
+<td>联合规划中只保留带速对进度的影响</td>
+<td align="right">0.8591</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">2.655</td>
+<td align="right">639.93</td>
+</tr>
+<tr>
+<td>联合规划按平均转向需求预减速</td>
+<td align="right">0.8449</td>
+<td align="right">12</td>
+<td align="right">10</td>
+<td align="right">2.786</td>
+<td align="right">636.34</td>
+</tr>
+</tbody></table></div>
+<p><strong>主要可重复收益来自提前调速。</strong> 第一行和第二行都保留滑移补偿。只改变目标速度规则就能恢复平坦硬地和起伏硬地达标数。再让平均带速直接进入同一次优化，65/72 对误差下降，均值下降 0.0415 cm，中位数仅下降 0.0027 cm。两个镜像起点贡献了总下降量约 84%。每趟平均带速修正的绝对值再平均仅 0.00071 m/s。两种方法的速度参考规则相同，闭环状态不同后目标序列允许不同。</p>
+<p><strong>效率仍未通过。</strong> 相对固定 2 m/s 目标的双模型控制，联合规划每趟平均多 11.95 秒，逐对计算增幅再平均为 1.88%，超过预设 1%。改用平均需求后为 1.32%，起伏组也损失 2 趟持续达标。主方案在 70/72 趟降低全程误差，回退的是混合地块 25000387、种子 4511083 和镜像长路 26002560、种子 4511111。三个种子分别改善 23、23、24 趟，各 24 趟。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>首次加载工况，各 12 趟</th>
+<th>6–20 秒持续达标</th>
+<th>6–20 秒均方根（cm）</th>
+<th>加载后 10–30 m 均方根（cm）</th>
+<th>第三弯转出均方根（cm）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平坦硬地</td>
+<td>7 → 12</td>
+<td>1.625 → 0.825</td>
+<td>0.923 → 0.881</td>
+<td>2.741 → 0.744</td>
+</tr>
+<tr>
+<td>起伏硬地</td>
+<td>2 → 12</td>
+<td>2.013 → 1.046</td>
+<td>1.157 → 1.020</td>
+<td>3.408 → 0.975</td>
+</tr>
+<tr>
+<td>软地</td>
+<td>12 → 12</td>
+<td>0.856 → 0.889</td>
+<td>0.848 → 0.826</td>
+<td>3.774 → 0.620</td>
+</tr>
+</tbody></table></div>
+<p>箭头从目标 2 m/s 且带速独立调节，指向持续学习的带速与转向联合规划。加载后的 6–20 秒须 71 个采样点始终在 ±5 cm 内。软地首 6 秒有改善，后续时间窗均值略差，固定距离结果略好。新起伏路线以外，已见的 12 个起伏起点重新仿真，主方案与提前调速的独立调速器均 12/12 达标，包含原来三个异常点。复查与新试验分开计算。<a href="summary/repeat_cases.csv">复查记录</a></p>
+<p><img src="figures/direction.png" alt="原向与镜像按实际转向方向归类"></p>
+<p>末次进软地的第 19、20 弯与停止学习相比，原向和镜像各 12/12 对两弯同时改善。与固定目标、持续学习的双模型控制相比，仅 5/12 和 3/12 对同时改善。按参考曲率方向重排，左转出 24/24 对改善，均值从 1.143 降至 0.552 cm。右转出 8/24 对改善，均值从 0.374 升到 0.407 cm。差值约 0.33 mm，当前分辨能力和田间意义需另行验证。左右不对称与地面、车辆、路径和实际动作共同变化，尚不能据此归因给某一侧履带。<a href="summary/direction.csv">按方向重新计分</a> · <a href="summary/bend_effect.csv">分组配对</a></p>
+<h2 id="part5">5　学会新地面的响应需要多久</h2>
+<p><img src="figures/learning.png" alt="联合规划的独立预测与实际跟踪"></p>
+<p>每个时点用另一组预设动作，考查未来 1 秒的侧向位移预测。每次有 156 个重叠起点，全部测试样本不回写训练。从首次改变地面后 10 秒内，预测均方根误差连续 6 个采样点不超过 5 cm 的末点作为确认时刻。每 0.2 秒一次真实闭环交互，重叠测试窗口不算作独立车辆或训练交互。</p>
+<ul>
+<li>短程软地 12/12 趟在 10 秒内确认，中位 4.5 秒，实际每趟为 18–27 次交互，中间两趟为 22 和 23 次。预测均方根误差的跨趟均值由切换时的 15.38 降至第 6 秒 0.81、第 20 秒 0.73 cm。停止学习组 0/12 确认，第 20 秒仍为 14.96 cm。</li>
+<li>平坦硬地两种联合控制都已在切换时具备一定预测能力，中位确认 1 秒即 5 次交互，正好是最短观察窗。第 20 秒持续学习为 1.86 cm，停止学习为 3.67 cm。</li>
+<li>软地独立调速、固定目标的双模型控制中位 4.2 秒即 21 次交互。联合规划多 0.3 秒。开车后的首次割台持续回到 ±5 cm 中位 2.6 秒即 13 次交互，包含物理模型起步。这三个指标回答不同问题。</li>
+<li>独立强化学习转向在硬地第 20 秒的模型测试误差更小，但闭环精度较差。转向约束、速度规划和预测动作分布都会影响闭环效果。独立强化学习在软地只有 6/12 趟提供完整的 20 秒记录，不能把失效起点从成功率分母中去掉。</li>
+</ul>
+<p><a href="figures/learning_all.png">包括独立强化学习的四组曲线</a> · <a href="summary/learning.csv">学习时序</a> · <a href="summary/exam.csv">每次预测确认</a> · <a href="summary/prediction_summary.csv">预测汇总</a></p>
+<h2 id="part6">6　一趟偏出 38.8 cm 的原因</h2>
+<p><img src="figures/fork.png" alt="同状态更新与车速分叉"></p>
+<p>在镜像长路 26002560、种子 4511111，首次进入软地后，车辆约 0.8 秒时下发速度半差 0.33 m/s，随后降至 0.23 m/s 左右，割台向右偏离。约 2.6 秒时车身速度降到约 1.07 m/s，横偏接近 −39 cm。全程采用另一种按平均需求预减速的方法，首 6 秒峰值仅 2.8 cm。它更早抵达软地，学习历史、车辆状态和噪声时序都已不同。</p>
+<p>为了区分这些影响，诊断程序在加载当拍仍执行原命令，直到第一条新响应到达才改变一处计算。<strong>相同历史下临时改用平均需求调速，首 6 秒峰值升至 61.18 cm。</strong> 取消平均带速修正为 55.34 cm，停止添加驱动模型样本为 13.90 cm，暂停强化学习支路及调速斜率更新为 7.46 cm。后者在原向长路却将持续达标从 12/12 降到 5/12，短程软地从 12/12 降到 1/12。单独停止价值更新时异常点仍为 38.80 cm，单独锁住调速斜率为 38.57 cm。</p>
+<p><img src="figures/factorial.png" alt="两种转向响应参数的更新组合"></p>
+<p>再把转向响应分为两部分。长期映射按滑移情境调用整趟积累的知识，近期修正用最近的测量纠正偏差。其余模块都照常学习，对 36 个软地起点做相同历史的四组检验。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>进入软地后的处理</th>
+<th align="right">异常点首 6 秒最大绝对横偏（cm）</th>
+<th align="right">36 趟 6–20 秒均方根（cm）</th>
+<th align="right">6–20 秒持续达标 /36</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长期与近期都更新</td>
+<td align="right">38.80</td>
+<td align="right">0.940</td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>只锁住近期修正</td>
+<td align="right">57.76</td>
+<td align="right">1.605</td>
+<td align="right">30</td>
+</tr>
+<tr>
+<td>只锁住长期映射</td>
+<td align="right">30.32</td>
+<td align="right">1.051</td>
+<td align="right">35</td>
+</tr>
+<tr>
+<td>长期与近期都锁住</td>
+<td align="right">7.76</td>
+<td align="right">1.985</td>
+<td align="right">21</td>
+</tr>
+</tbody></table></div>
+<p>该异常点的四组峰值交互差为 −41.51 cm，计算为两者都锁住减去分别锁住的结果再加持续更新结果。这个值包含后续命令和车辆反馈的共同作用，不能证明某个系数估错。锁住两组后挽回 1 个起点，同时损失 15 个原本通过的起点。锁住近期修正使 20/36 个起点首 6 秒误差下降，但在 6–20 秒只剩 2/36 个。停止五状态驱动模型的新样本写入会使 36 个软地起点全部无法持续达标。</p>
+<p><strong>下一步的可检验假设。</strong> 现有近期修正用当前情境的长期映射解释过去多拍的响应。换地时历史样本可能来自不同滑移情境，基准与残差同时移动。可以把每条已完成转移按当时的情境计算残差，用共享的历史统计量在长期模型更新后重新投影，再让候选动作预测查询一致的状态。先按同一动作做多步预测，检查换地瞬态和后续稳定窗，再上未参与分析的车辆和起伏相位。效率方面将路径进度损失直接纳入优化，保持原 1% 工时限制。现有分叉还没有证明这个新假设，不用弯号、载荷真值或固定停学时长触发控制。</p>
+<p><a href="summary/interventions.csv">首轮干预 240 条</a> · <a href="summary/parts_interventions.csv">参数拆分 144 条</a> · <a href="summary/combination_interventions.csv">补齐两组同时锁住 36 条</a> · <a href="summary/factorial.csv">四种组合</a> · <a href="runs/test/mirror/r26002560/4511111/linked/trajectory.mat">异常点原始记录</a></p>
+<h2 id="part7">7　论文中的仿真误差通常是多少</h2>
+<p>以下是量级参照，未进行文献总体统计。几毫米到几厘米都见于农业车辆路径跟踪研究。速度、曲率、测量点、路面扰动、是否包含起步和计分窗口会显著影响结果。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>研究与试验条件</th>
+<th>横向均方根误差</th>
+<th>与本项目的区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.mdpi.com/2077-0472/16/15/1589">差速履带农机 S 形跟踪，表 2 和实车试验</a></td>
+<td>仿真速度从 0.5 增至 1.0 m/s，误差从 0.236 增至 1.682 cm。实车对应 3.934 和 10.20 cm</td>
+<td>车辆和控制点不同，实车另列</td>
+</tr>
+<tr>
+<td><a href="https://www.mdpi.com/1424-8220/26/15/4940">拖拉机四种横坡扰动仿真，综述中汇总的 Wang 等试验</a></td>
+<td>0.4–2.3 cm</td>
+<td>恒定、渐变、快速变化及阶跃横坡</td>
+</tr>
+<tr>
+<td><a href="https://www.mdpi.com/2076-3417/16/22/11431">拖拉机掉头，综述中第 78 篇研究</a></td>
+<td>均方根 5.5 cm，最大 16.3 cm</td>
+<td>联合仿真和硬件在环，单列参考</td>
+</tr>
+</tbody></table></div>
+<p><strong>如何理解被问到的 0.824 cm。</strong> 它来自在 2.0、1.8、1.6 m/s 三档中选速、由物理与学习两模型共同规划转向并持续学习的双履带控制器。对原来同一批 72 趟重新按位置分段，全程 0.8239、直行 0.6976、完整掉头 0.9663、转出 0.9422 cm。145,293/232,501 个采样点属于直行，约 62.5%。每趟绝对横偏第 95 百分位的平均为 1.326 cm，每趟最大值的平均为 12.062 cm。该组同结构 60 秒后停止学习的全程误差为 1.7617 cm。这里解释原数字的含义，不与新路线排名。<a href="summary/original72.csv">原始 72 对的分段重算</a></p>
+<p>0.824 cm 相当于 8.24 mm，是较小的仿真均方根误差。论文应同时交代测量点在割台、仿真速度、路线构成、峰值、完程率与学习耗时。均方根很小不能保证每时每刻的偏差都很小，更不能据此推断田间精度。</p>
+<h2 id="part8">8　证据边界和计算开销</h2>
+<p>四条六弯路线和四条长路线各配三个种子。六弯覆盖硬地、起伏、软地和混合地块，22 弯覆盖原向及镜像。每种方式 48 趟短程加 24 趟长程。路线与底盘参数绑定，不能把 816 个出口当作 816 辆车。720 趟正式闭环与 80 趟开发、48 趟复查分列。事后诊断的 420 条分支只跑到加载后 20 秒。短程软地与两种长路的首次进软地构成 36 个起点，分支共享历史，不能视为独立试验。</p>
+<p>导航正常，位置测量各轴标准差 4 mm，航向 0.0014 rad。载荷从 200 kg 增至 2100 kg，再卸回。软地另改附着、滚阻和左右不对称。起伏硬地有周期 9 秒的滚阻起伏及 13 秒的纵坡变化。主方案实测车身纵速范围为 1.065–2.140 m/s，每趟均速再平均为 1.917 m/s。包含主动调速与被动波动。全部结论限于双履带仿真，轮式底盘需要重建后轮转角和纵向驱动的执行接口。</p>
+<p>主方案控制计算每趟均值再平均为 3.63 ms。230,444 拍中有 2 拍超过 200 ms，均在前 21 拍。正式 432 趟双模型试验求解状态均正常。计时来自并发仿真，不承诺实车实时性。控制器不跨趟继承训练参数。</p>
+<h2 id="part9">总结</h2>
+<p>持续学习能提高完整作业的跟踪精度。提前给转向留出调整时间对硬地加载帮助明确。直接联合求解带速的平均增益集中在少数起点。右转出、软地换地瞬态与工时仍需在同一目标下进一步验证。</p>
+</body></html>

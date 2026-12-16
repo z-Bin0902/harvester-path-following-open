@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐场对照 · 收获机作业内学习</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:#17394a;background:#fafcfb;padding:22px 4%}a{color:#006f68}h1{font-size:25px;margin:14px 0 3px}
+p{margin:4px 0 8px;color:#536875;font-size:14px}.controls{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}select{padding:7px 10px;color:inherit;background:#fff;border:1px solid #acbec5;border-radius:6px;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.choice{display:inline-flex;align-items:center;gap:4px}.choice span{width:20px;height:4px}input{accent-color:#007769}
+canvas{width:100%;display:block;height:242px;background:white;margin:12px 0}canvas#xy{height:290px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px;border-bottom:1px solid #d8e2e7}td:first-child,th:first-child{text-align:left}section{margin-top:20px}
+@media(max-width:580px){body{padding:11px 3%;font-size:14px}td,th{padding:4px;font-size:12px}label{min-height:38px}canvas{height:220px}}
+</style></head><body>
+<a href="结果报告.html">返回报告</a>　<a href="记录索引.html">打开原始轨迹索引</a>
+<h1>同一起点的控制器对照</h1>
+<p>曲线展示一个完整掉头及附近直行段。全程成绩见表格，点击控制器名称可打开本机 MAT 记录。</p>
+<div class="controls"><label>工况 <select id="env"></select></label><label>路线 <select id="road"></select></label><label>种子 <select id="seed"></select></label></div>
+<div class="row" id="switches"></div>
+<section><b id="notice" aria-live="polite">正在读取本地曲线…</b>
+<canvas id="xy" aria-label="等比例割台实际路径和虚线参考路径"></canvas>
+<canvas id="err" aria-label="带符号横偏"></canvas>
+<canvas id="vel" aria-label="实际车身纵向速度"></canvas>
+</section>
+<table><thead><tr><th>控制器</th><th>全程 RMS<br>cm</th><th>回带<br>次</th><th>运行时间<br>s</th></tr></thead><tbody id="rows"></tbody></table>
+<p>横偏沿参考方向左正右负。未到达的区段没有轨迹，未完程的记录不计算全程 RMS。全部数据来自仿真。</p>
+<script id="packed" type="application/octet-stream">DATA_STREAM</script>
+<script>
+const el=id=>document.getElementById(id)
+const env=el('env'),road=el('road'),seed=el('seed')
+let data,record,selected=new Set(['fixed','mhe','rl','freeze','joint'])
+function choices(select,keys,labels){
+  const old=select.value
+  select.replaceChildren(...keys.map(k=>new Option(labels?labels[k]:String(k),String(k))))
+  if(keys.map(String).includes(old)) select.value=old
+}
+const unique=x=>[...new Set(x)]
+function routes(){choices(road,unique(data.cases.filter(c=>c.co===env.value).map(c=>c.id)));seeds()}
+function seeds(){choices(seed,unique(data.cases.filter(c=>c.co===env.value&&c.id===road.value).map(c=>c.seed)));loadCase()}
+function loadCase(){
+ record=data.cases.find(c=>c.co===env.value&&c.id===road.value&&String(c.seed)===seed.value)
+ el('switches').replaceChildren()
+ for(const key of Object.keys(data.arms)){
+  if(!record.arms[key])continue
+  const lab=document.createElement('label'),box=document.createElement('input'),dot=document.createElement('span')
+  lab.className='choice';box.type='checkbox';box.checked=selected.has(key);dot.style.backgroundColor=data.palette[key]
+  box.onchange=()=>{if(box.checked)selected.add(key);else selected.delete(key);paint()}
+  lab.append(box,dot,data.arms[key]);el('switches').append(lab)
+ }
+ paint()
+}
+function paint(){
+ const lines=Object.keys(data.arms).filter(k=>record.arms[k]&&selected.has(k))
+ const absent=lines.filter(k=>!record.arms[k][4].length)
+ el('notice').textContent='第 '+record.turn+' 弯 · 灰色虚线为参考路径，浅绿区为 ±5 cm'+(absent.length?'　未到达本段（'+absent.map(k=>data.arms[k]).join('、')+'）':'')
+ if(!lines.length)el('notice').textContent='请选择需要比较的控制器'
+ el('rows').replaceChildren()
+ for(const k of lines){
+   const [path,rms,ok,total,a,time]=record.arms[k];let row=document.createElement('tr'),link=document.createElement('a')
+   link.href=path;link.textContent=data.arms[k];row.insertCell().append(link)
+   for(const v of [rms===null?'中止':rms.toFixed(2),ok+' / '+total,time.toFixed(1)])row.insertCell().textContent=v
+   el('rows').append(row)
+ }
+ for(const type of ['xy','err','vel']) draw(type,lines)
+}
+function draw(type,lines){
+ const c=el(type),g=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1
+ c.width=w*dpr;c.height=h*dpr;g.scale(dpr,dpr)
+ const xy=type==='xy',x=xy?1:0,y=xy?2:type==='err'?3:4
+ const all=lines.flatMap(k=>record.arms[k][4])
+ const xs=all.map(p=>p[x]),ys=all.map(p=>p[y])
+ if(xy){xs.push(...record.ref.map(r=>r[0]));ys.push(...record.ref.map(r=>r[1]))}
+ g.fillStyle='#18394a';g.font='bold 14px system-ui';g.fillText(xy?'割台实际路径    X / Y（m），等比例':type==='err'?'带符号横偏（cm），左正右负':'车身纵速（m/s）',12,21)
+ if(!xs.length)return
+ if(type==='err')ys.push(-5,5)
+ const L=58,T=34,W=w-76,H=h-78
+ let a=Math.min(...xs),b=Math.max(...xs),u=Math.min(...ys),v=Math.max(...ys)
+ let dx=Math.max(.01,b-a)*1.07,dy=Math.max(.01,v-u)*1.12
+ if(xy){const r=Math.max(dx/W,dy/H);dx=W*r;dy=H*r}
+ a=(a+b-dx)/2;u=(u+v-dy)/2
+ const X=t=>L+W*(t-a)/dx,Y=t=>T+H*(1-(t-u)/dy)
+ if(type==='err'){g.fillStyle='#e5f6ef';g.fillRect(L,Y(5),W,Y(-5)-Y(5))}
+ g.font='12px system-ui';g.fillStyle='#506877';g.strokeStyle='#dce6ea';g.lineWidth=1
+ let nx=w<520?3:7
+ for(let i=0;i<=nx;i++){const t=a+dx*i/nx;g.beginPath();g.moveTo(X(t),T);g.lineTo(X(t),T+H);g.stroke();g.textAlign='center';g.fillText(t.toFixed(1),X(t),T+H+15)}
+ for(let i=0;i<=4;i++){const t=u+dy*i/4;g.beginPath();g.moveTo(L,Y(t));g.lineTo(L+W,Y(t));g.stroke();g.textAlign='right';g.fillText(t.toFixed(2),L-6,Y(t)+4)}
+ g.fillText(xy?'X（m）':'参考站距（m）',L+W,h-6)
+ function plot(arr,i,j,col,dash){g.beginPath();g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=1.9;arr.forEach((p,k)=>k?g.lineTo(X(p[i]),Y(p[j])):g.moveTo(X(p[i]),Y(p[j])));g.stroke()}
+ for(const k of lines)plot(record.arms[k][4],x,y,data.palette[k],['freeze','rlhold','fixed'].includes(k)?[6,3]:[])
+ if(xy)plot(record.ref,0,1,'#243d4a',[2,4])
+}
+async function start(){
+ const bytes=Uint8Array.from(atob(el('packed').textContent),x=>x.charCodeAt(0))
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))
+ data=JSON.parse(await new Response(stream).text())
+ choices(env,Object.keys(data.keys),data.keys);env.onchange=routes;road.onchange=seeds;seed.onchange=loadCase
+ routes();window.addEventListener('resize',paint)
+}
+start().catch(e=>{el('notice').textContent='无法读取曲线。请使用支持解压缩流的现代浏览器。';console.error(e)})
+</script></body></html>
